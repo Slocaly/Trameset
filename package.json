@@ -8,7 +8,7 @@
     "test": "turbo run test",
     "lint": "oxlint",
     "format": "oxfmt",
-    "check": "node .github/scripts/no-comments.ts && oxfmt --check && pnpm lint && tsc && knip && turbo run typecheck test build"
+    "check": "node .github/scripts/no-comments.ts && node .github/scripts/agent-files.ts && oxfmt --check && pnpm lint && tsc && knip && turbo run typecheck test build"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
