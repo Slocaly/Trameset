@@ -1,4 +1,4 @@
-# Kestion: project plan
+# Trameset: project plan
 
 Status: draft, waiting for review (2026-12-11)
 
@@ -111,7 +111,7 @@ Unrelated global skills and tools are switched off for this project.
 
 ### 1. Gate
 
-- [x] You create the GitHub App (`kestion-bot`) and install it on the repo
+- [x] You create the GitHub App (`trameset-agent`) and install it on the repo
 - [x] The agent is set up to push and open PRs as the app
 - [x] `CODEOWNERS` and a minimal CI workflow, including the PR size check
 - [x] Branch rules on `main`

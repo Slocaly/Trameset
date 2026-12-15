@@ -8,6 +8,6 @@ describe('app', () => {
 
     render(<App />)
 
-    expect(screen.getByRole('heading', { name: 'Kestion' })).toBeDefined()
+    expect(screen.getByRole('heading', { name: 'Trameset' })).toBeDefined()
   })
 })
