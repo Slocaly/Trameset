@@ -9,6 +9,14 @@ const meta = {
   },
   args: { children: 'Save interview', disabled: false, size: 'md', variant: 'primary' },
   component: Button,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Triggers an action. Use primary for the one main action on a screen, secondary for the others and ghost for quiet actions. Pick the size from the three on offer. It cannot be restyled.',
+      },
+    },
+  },
   title: 'Button',
 } satisfies Meta<typeof Button>
 

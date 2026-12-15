@@ -13,6 +13,14 @@ const meta = {
     placeholder: 'Candidate name',
   },
   component: Input,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A single-line text field. It works inside a Base UI Field, shows the danger border when aria-invalid is set, and always needs a label or an aria-label. It cannot be restyled.',
+      },
+    },
+  },
   title: 'Input',
 } satisfies Meta<typeof Input>
 

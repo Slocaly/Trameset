@@ -24,6 +24,7 @@ const preview: Preview = {
   },
   initialGlobals: { theme: 'light' },
   parameters: { layout: 'centered' },
+  tags: ['autodocs'],
 }
 
 export default preview

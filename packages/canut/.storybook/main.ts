@@ -3,7 +3,7 @@ import { mergeConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
 const config: StorybookConfig = {
-  addons: ['@storybook/addon-a11y'],
+  addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
   core: { disableTelemetry: true },
   framework: '@storybook/react-vite',
   stories: ['../src/**/*.stories.tsx'],
