@@ -1,21 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { RadioGroup } from './RadioGroup.tsx'
 import { RadioOption } from './RadioOption.tsx'
+import type { ReactElement } from 'react'
 
 const meta = {
   argTypes: {
-    children: { control: false },
     disabled: { control: 'boolean' },
     legend: { control: 'text' },
   },
   args: {
-    children: (
-      <>
-        <RadioOption value="strong-yes">Strong yes</RadioOption>
-        <RadioOption value="maybe">Maybe</RadioOption>
-        <RadioOption value="no-hire">No hire</RadioOption>
-      </>
-    ),
     defaultValue: 'maybe',
     disabled: false,
     legend: 'Decision',
@@ -29,9 +22,16 @@ const meta = {
       },
     },
   },
+  render: (args): ReactElement => (
+    <RadioGroup {...args}>
+      <RadioOption value="strong-yes">Strong yes</RadioOption>
+      <RadioOption value="maybe">Maybe</RadioOption>
+      <RadioOption value="no-hire">No hire</RadioOption>
+    </RadioGroup>
+  ),
   title: 'Radio group',
 } satisfies Meta<typeof RadioGroup>
 
 export default meta
 
-export const Playground: StoryObj<typeof meta> = {}
+export const Playground: StoryObj<typeof RadioGroup> = {}

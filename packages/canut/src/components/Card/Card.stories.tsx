@@ -6,17 +6,9 @@ import type { ReactElement } from 'react'
 
 const meta = {
   argTypes: {
-    children: { control: false },
     variant: { control: 'inline-radio', options: ['default', 'muted'] },
   },
   args: {
-    children: (
-      <>
-        <CardTitle level="h3">System design</CardTitle>
-        <CardDescription>45 minutes, with Priya.</CardDescription>
-        <p className="text-sm">Strong on trade-offs, thin on failure handling.</p>
-      </>
-    ),
     variant: 'default',
   },
   component: Card,
@@ -35,6 +27,13 @@ const meta = {
       },
     },
   },
+  render: (args): ReactElement => (
+    <Card {...args}>
+      <CardTitle level="h3">System design</CardTitle>
+      <CardDescription>45 minutes, with Priya.</CardDescription>
+      <p className="text-sm">Strong on trade-offs, thin on failure handling.</p>
+    </Card>
+  ),
   title: 'Card',
 } satisfies Meta<typeof Card>
 

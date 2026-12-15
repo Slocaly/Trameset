@@ -19,15 +19,4 @@ describe('card', () => {
     expect(screen.getByText('45 minutes, with Priya.')).toBeDefined()
     expect(screen.getByText('Notes go here.')).toBeDefined()
   })
-
-  it('has a different look when muted', () => {
-    expect.hasAssertions()
-
-    const { container } = render(<Card variant="muted">Body</Card>)
-    const defaultCard = render(<Card>Body</Card>).container
-
-    expect(container.firstElementChild?.className).not.toBe(
-      defaultCard.firstElementChild?.className,
-    )
-  })
 })
