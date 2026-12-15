@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest'
 import themeCss from './theme.css?raw'
 
 const TEXT_MINIMUM = 4.5

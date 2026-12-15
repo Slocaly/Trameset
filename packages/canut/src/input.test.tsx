@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { Input } from './input.tsx'
+import userEvent from '@testing-library/user-event'
 
 describe('input', () => {
   it('renders a text box with its label', () => {
@@ -11,15 +11,14 @@ describe('input', () => {
     expect(screen.getByRole('textbox', { name: 'Candidate' })).toBeDefined()
   })
 
-  it('reports typed values', () => {
+  it('reports typed values', async () => {
     expect.hasAssertions()
 
+    const user = userEvent.setup()
     const onValueChange = vi.fn<(value: string) => void>()
     render(<Input aria-label="Candidate" onValueChange={onValueChange} />)
-    fireEvent.change(screen.getByRole('textbox', { name: 'Candidate' }), {
-      target: { value: 'Ada' },
-    })
+    await user.type(screen.getByRole('textbox', { name: 'Candidate' }), 'Ada')
 
-    expect(onValueChange).toHaveBeenCalledWith('Ada', expect.anything())
+    expect(onValueChange).toHaveBeenLastCalledWith('Ada', expect.anything())
   })
 })

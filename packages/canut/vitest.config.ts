@@ -6,6 +6,7 @@ export default defineConfig({
     css: { include: [/theme\.css/u] },
     environment: 'happy-dom',
     expect: { requireAssertions: true },
+    globals: true,
     setupFiles: ['./src/test-setup.ts'],
   },
 })

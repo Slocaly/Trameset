@@ -1,36 +1,30 @@
-import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { Button } from './button.tsx'
+import userEvent from '@testing-library/user-event'
 
 describe('button', () => {
-  it('renders a button with its name', () => {
+  it('calls onClick when pressed', async () => {
     expect.hasAssertions()
 
-    render(<Button>Save</Button>)
-
-    expect(screen.getByRole('button', { name: 'Save' })).toBeDefined()
-  })
-
-  it('calls onClick when pressed', () => {
-    expect.hasAssertions()
-
+    const user = userEvent.setup()
     const onClick = vi.fn<() => void>()
     render(<Button onClick={onClick}>Save</Button>)
-    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await user.click(screen.getByRole('button', { name: 'Save' }))
 
     expect(onClick).toHaveBeenCalledOnce()
   })
 
-  it('does not call onClick when disabled', () => {
+  it('does not call onClick when disabled', async () => {
     expect.hasAssertions()
 
+    const user = userEvent.setup()
     const onClick = vi.fn<() => void>()
     render(
       <Button disabled onClick={onClick}>
         Save
       </Button>,
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Save' }))
+    await user.click(screen.getByRole('button', { name: 'Save' }))
 
     expect(onClick).not.toHaveBeenCalled()
   })

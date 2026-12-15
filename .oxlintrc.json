@@ -32,6 +32,23 @@
   "rules": {
     "eslint/func-style": ["error", "declaration", { "allowArrowFunctions": true }],
     "eslint/no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "@testing-library/react",
+            "importNames": ["fireEvent"],
+            "message": "Use userEvent from @testing-library/user-event."
+          },
+          {
+            "name": "@testing-library/dom",
+            "importNames": ["fireEvent"],
+            "message": "Use userEvent from @testing-library/user-event."
+          }
+        ]
+      }
+    ],
     "eslint/no-ternary": "off",
     "eslint/no-undefined": "off",
     "eslint/one-var": "off",
@@ -39,6 +56,7 @@
     "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
     "import/prefer-default-export": "off",
     "oxc/no-async-await": "off",
+    "oxc/no-barrel-file": ["error", { "threshold": 0 }],
     "oxc/no-optional-chaining": "off",
     "oxc/no-rest-spread-properties": "off",
     "react/jsx-filename-extension": ["error", { "extensions": [".tsx"] }],
@@ -47,8 +65,8 @@
     "typescript/prefer-readonly-parameter-types": "off",
     "unicorn/filename-case": ["error", { "cases": { "kebabCase": true, "pascalCase": true } }],
     "vitest/no-hooks": "off",
-    "vitest/no-importing-vitest-globals": "off",
     "vitest/prefer-called-times": "off",
+    "vitest/prefer-importing-vitest-globals": "off",
     "vitest/require-hook": "off",
     "vitest/require-test-timeout": "off",
     "vitest/require-top-level-describe": "off"
@@ -74,6 +92,15 @@
       }
     },
     {
+      "files": ["**/test-setup.ts"],
+      "env": {
+        "vitest": true
+      },
+      "rules": {
+        "vitest/require-top-level-describe": "off"
+      }
+    },
+    {
       "files": ["packages/canut/src/**"],
       "rules": {
         "react/forbid-component-props": "off",
@@ -81,13 +108,16 @@
       }
     },
     {
-      "files": ["packages/canut/src/index.test.ts"],
+      "files": ["packages/canut/src/no-overrides.test.ts"],
       "rules": {
         "import/no-namespace": "off"
       }
     },
     {
       "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "env": {
+        "vitest": true
+      },
       "rules": {
         "vitest/require-hook": "error",
         "vitest/require-top-level-describe": "error"
