@@ -11,6 +11,7 @@
     "./input": "./src/components/Input/Input.tsx",
     "./popover": "./src/components/Popover/Popover.tsx",
     "./radio-group": "./src/components/RadioGroup/RadioGroup.tsx",
+    "./radio-option": "./src/components/RadioGroup/RadioOption.tsx",
     "./select": "./src/components/Select/Select.tsx",
     "./select-option": "./src/components/Select/SelectOption.tsx",
     "./switch": "./src/components/Switch/Switch.tsx",

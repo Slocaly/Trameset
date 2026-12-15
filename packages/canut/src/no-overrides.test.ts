@@ -5,6 +5,7 @@ import type * as field from './components/Field/Field.tsx'
 import type * as input from './components/Input/Input.tsx'
 import type * as popover from './components/Popover/Popover.tsx'
 import type * as radioGroup from './components/RadioGroup/RadioGroup.tsx'
+import type * as radioOption from './components/RadioGroup/RadioOption.tsx'
 import type * as select from './components/Select/Select.tsx'
 import type * as selectOption from './components/Select/SelectOption.tsx'
 import type * as switchControl from './components/Switch/Switch.tsx'
@@ -20,6 +21,7 @@ type Exports =
   | (typeof input)[keyof typeof input]
   | (typeof popover)[keyof typeof popover]
   | (typeof radioGroup)[keyof typeof radioGroup]
+  | (typeof radioOption)[keyof typeof radioOption]
   | (typeof select)[keyof typeof select]
   | (typeof selectOption)[keyof typeof selectOption]
   | (typeof switchControl)[keyof typeof switchControl]
