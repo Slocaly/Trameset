@@ -52,7 +52,7 @@
   },
   "overrides": [
     {
-      "files": [".claude/scripts/**", ".github/scripts/**"],
+      "files": [".claude/scripts/**", ".claude/hooks/**", ".github/scripts/**"],
       "env": {
         "node": true
       },

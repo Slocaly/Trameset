@@ -3,7 +3,7 @@
   "treatConfigHintsAsErrors": true,
   "workspaces": {
     ".": {
-      "entry": [".claude/scripts/*.ts"]
+      "entry": [".claude/scripts/*.ts", ".claude/hooks/*.ts"]
     }
   }
 }
