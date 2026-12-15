@@ -3,6 +3,7 @@ import type * as checkbox from './checkbox.tsx'
 import type * as field from './field.tsx'
 import type * as input from './input.tsx'
 import type * as radioGroup from './radio-group.tsx'
+import type * as select from './select.tsx'
 import type * as switchControl from './switch.tsx'
 
 type Overrides = 'className' | 'style'
@@ -13,6 +14,7 @@ type Exports =
   | (typeof field)[keyof typeof field]
   | (typeof input)[keyof typeof input]
   | (typeof radioGroup)[keyof typeof radioGroup]
+  | (typeof select)[keyof typeof select]
   | (typeof switchControl)[keyof typeof switchControl]
 
 type AcceptingOverrides<Export> = Export extends (props: infer Props) => unknown
@@ -37,6 +39,7 @@ describe('canut components', () => {
       './field.tsx',
       './input.tsx',
       './radio-group.tsx',
+      './select.tsx',
       './switch.tsx',
     ])
   })
