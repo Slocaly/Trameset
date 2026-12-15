@@ -35,6 +35,7 @@
     "eslint/no-undefined": "off",
     "eslint/one-var": "off",
     "import/no-named-export": "off",
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
     "import/prefer-default-export": "off",
     "oxc/no-async-await": "off",
     "oxc/no-optional-chaining": "off",
