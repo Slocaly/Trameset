@@ -28,6 +28,7 @@ The two scripts in `.claude/scripts/` are independent of Claude Code and only li
 | Skill layout | `.claude/skills/<name>/` as a plugin: manifest, skill, evals. Checked by `.github/scripts/skills.ts`. | The tool's own skill folder, and a loader for the same skill file |
 | Skill evaluation | `pnpm skills:eval`, which wraps `claude plugin eval`. The case and grader file format is Claude's. | Another eval tool, and a translation of the cases |
 | Skill usage | `/skill-doctor`, used for the monthly cleanup | The tool's own usage report |
+| Cleanup reminder | `.claude/settings.json`, `.claude/hooks/skill-cleanup-reminder.ts` | A session-start message. Without it, the monthly routine relies on someone remembering it. |
 
 ## On your machine only, not in the repository
 

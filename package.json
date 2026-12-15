@@ -8,6 +8,7 @@
     "test": "turbo run test",
     "lint": "oxlint",
     "format": "oxfmt",
+    "skills:cleaned": "node .claude/hooks/skill-cleanup-reminder.ts --done",
     "skills:eval": "node .claude/scripts/eval-skill.ts",
     "skills:report": "claude -p /skill-doctor < /dev/null",
     "check": "node .github/scripts/no-comments.ts && node .github/scripts/agent-files.ts && node .github/scripts/skills.ts && oxfmt --check && pnpm lint && tsc && knip && turbo run typecheck test build"
