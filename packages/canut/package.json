@@ -6,6 +6,7 @@
   "exports": {
     "./button": "./src/button.tsx",
     "./checkbox": "./src/checkbox.tsx",
+    "./field": "./src/field.tsx",
     "./input": "./src/input.tsx",
     "./switch": "./src/switch.tsx",
     "./theme.css": "./src/theme.css"

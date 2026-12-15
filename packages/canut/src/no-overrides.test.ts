@@ -1,5 +1,6 @@
 import type * as button from './button.tsx'
 import type * as checkbox from './checkbox.tsx'
+import type * as field from './field.tsx'
 import type * as input from './input.tsx'
 import type * as switchControl from './switch.tsx'
 
@@ -8,6 +9,7 @@ type Overrides = 'className' | 'style'
 type Exports =
   | (typeof button)[keyof typeof button]
   | (typeof checkbox)[keyof typeof checkbox]
+  | (typeof field)[keyof typeof field]
   | (typeof input)[keyof typeof input]
   | (typeof switchControl)[keyof typeof switchControl]
 
@@ -30,6 +32,7 @@ describe('canut components', () => {
     expect(componentFiles).toStrictEqual([
       './button.tsx',
       './checkbox.tsx',
+      './field.tsx',
       './input.tsx',
       './switch.tsx',
     ])
