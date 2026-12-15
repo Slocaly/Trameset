@@ -20,6 +20,15 @@ Interview companion app: a local-first React single-page app in a pnpm and Turbo
 - Every month, run `pnpm skills:report`. Ignore skills that are not in `.claude/skills/`. Delete each project skill with no use in the last 30 days, and re-run `pnpm skills:eval <name>` on the others. Delete any that no longer beat the baseline. Then run `pnpm skills:cleaned`; a reminder appears at the start of a session once a month has passed.
 - Run `pnpm skills:eval <name>`. It fails unless the skill beats the same run without it. It uses your plan's usage, with a ceiling of 2 USD of list price. It is tied to Claude Code; `docs/HARNESS.md` lists everything that is.
 
+## Canut
+
+Canut is the design system. It lives in `packages/canut`, as the package `@trameset/canut`.
+
+- Every change under `packages/canut` needs the owner's direct approval, permanently. Never turn on auto-merge for it, and never remove it from `.github/CODEOWNERS`. A check enforces the ownership lines.
+- Canut cannot be overridden. No component accepts a `className` or `style` prop.
+- Variants are built with cva. Components are styled with Tailwind from Canut's own tokens, on top of Base UI primitives.
+- Storybook is the gallery. Every component has a story.
+
 ## Code style
 
 - Write no comments at all, in any file: source, tests, scripts, config and CI workflows. Make names and structure explain the code.

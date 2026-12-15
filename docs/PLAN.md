@@ -76,6 +76,7 @@ This is opt-in: you turn it on when you feel the harness is good enough. The age
 - Dependencies: `package.json` (all of them), `pnpm-lock.yaml`, `pnpm-workspace.yaml`
 - Check configs: `tsconfig*.json`, `.oxlintrc*.json`, `.oxfmtrc.json`, `vite.config.ts`, `vitest.config.ts`, `turbo.json`, `knip.json`
 - The harness: `.github/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`
+- The design system: `packages/canut/`. This one stays protected for good, even when approval is narrowed to protected files. A check fails if `CODEOWNERS` loses any of these paths.
 - Sensitive code: authentication, database migrations
 
 ## Deterministic checks
@@ -143,11 +144,18 @@ Unrelated global skills and tools are switched off for this project.
 
 **Done when:** a skill can be added with a measured score and a usage count.
 
-### 5. Design system
+### 5. Canut, the design system
 
-Built before any feature, so the first screens are made from it. Its scope is decided in its own proposal.
+Built before any feature, so the first screens are made from it. It lives in `packages/canut`.
 
-**Done when:** a page made only of the system's components passes the accessibility checks.
+- **Opinionated:** no component accepts `className` or `style`, so it cannot be overridden. Variants are built with `cva`.
+- **Foundations:** Base UI primitives for accessible behavior, Tailwind for styling, and design tokens as CSS variables with light and dark themes. The look is clean and neutral.
+- **Gallery:** Storybook, with an accessibility check on every story.
+- **Approval:** every change needs your direct approval, forever.
+
+Order: the rules and protection first, then Tailwind and tokens with a contrast test, then the package with its first components, then Storybook, then the remaining components.
+
+**Done when:** a page made only of Canut components passes the accessibility checks.
 
 ### 6. First feature
 
