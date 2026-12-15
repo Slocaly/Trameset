@@ -27,7 +27,7 @@ Instructions only guide an AI. Anything that must be guaranteed is enforced wher
 
 | Layer | Tools | Role |
 |---|---|---|
-| Guide | `CLAUDE.md`, skills | Helps the agent get it right |
+| Guide | `AGENTS.md`, skills | Helps the agent get it right |
 | Check | Types, lint, tests, local hooks | Fast, deterministic feedback |
 | Enforce | GitHub branch rules, CI, your approval | Can't be bypassed by the agent |
 
@@ -63,7 +63,7 @@ Runs locally: an open Claude Code session watches the PR (`/steward`).
 
 1. The agent opens a PR.
 2. You approve it or request changes.
-3. On a change request, the agent fixes the code **and** adds what prevents the mistake next time: a lint rule if possible, otherwise a line in `CLAUDE.md`, otherwise a skill.
+3. On a change request, the agent fixes the code **and** adds what prevents the mistake next time: a lint rule if possible, otherwise a line in `AGENTS.md`, otherwise a skill.
 4. Once you approve and checks pass, the PR is merged.
 
 GitHub Actions could later run this loop with your laptop closed. Not now, because of the cost of API tokens.
@@ -74,7 +74,7 @@ This is opt-in: you turn it on when you feel the harness is good enough. The age
 
 - Dependencies: `package.json` (all of them), `pnpm-lock.yaml`, `pnpm-workspace.yaml`
 - Check configs: `tsconfig*.json`, `.oxlintrc*.json`, `.oxfmtrc.json`, `vite.config.ts`, `vitest.config.ts`, `turbo.json`, `knip.json`
-- The harness: `.github/`, `.claude/`, `CLAUDE.md`
+- The harness: `.github/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`
 - Sensitive code: authentication, database migrations
 
 ## Deterministic checks
@@ -100,7 +100,7 @@ Hooks run lint after each edit and stop the agent from finishing while `pnpm che
 
 Start with zero.
 
-- **Created** only after the agent fails at the same thing twice, and only if neither a lint rule nor a line in `CLAUDE.md` solves it
+- **Created** only after the agent fails at the same thing twice, and only if neither a lint rule nor a line in `AGENTS.md` solves it
 - **Evaluated** with `claude plugin eval`, comparing results with and without the skill
 - **Tracked** by two Claude Code hooks: `PreToolUse` on the `Skill` tool (the agent uses a skill) and `UserPromptExpansion` (you type `/name`). Both append the skill name, who triggered it and the date to a local, uncommitted log. A report command shows use count and last use per skill.
 - **Deleted** when unused, or when the model does as well without it
@@ -121,13 +121,13 @@ Unrelated global skills and tools are switched off for this project.
 ### 2. Checks
 
 - [x] Move to the monorepo layout (pnpm workspaces and Turborepo)
-- [ ] Add every check above behind `pnpm check`
+- [x] Add every check above behind `pnpm check`
 
 **Done when:** deliberately bad code fails each check.
 
 ### 3. Agent setup
 
-- [ ] Short `CLAUDE.md`
+- [x] Short `AGENTS.md`, read by every agent, with `CLAUDE.md` importing it for Claude Code
 - [ ] Hooks and permissions
 - [ ] Sandbox that blocks access to your personal GitHub credentials
 
