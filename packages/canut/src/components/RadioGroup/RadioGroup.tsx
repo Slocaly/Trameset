@@ -1,29 +1,20 @@
+import type { ReactElement, ReactNode } from 'react'
 import { radioGroupLegendStyles, radioGroupStyles } from './RadioGroup.styles.ts'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
-import { RadioOption } from './RadioOption.tsx'
-import type { RadioOptionProps } from './RadioOption.tsx'
-import type { ReactElement } from 'react'
 import { useId } from 'react'
 
 export type RadioGroupProps = Omit<
   BaseRadioGroup.Props,
-  | 'aria-labelledby'
-  | 'children'
-  | 'className'
-  | 'defaultValue'
-  | 'onValueChange'
-  | 'render'
-  | 'style'
-  | 'value'
+  'aria-labelledby' | 'className' | 'defaultValue' | 'onValueChange' | 'render' | 'style' | 'value'
 > & {
+  readonly children: ReactNode
   readonly defaultValue?: string | undefined
   readonly legend: string
   readonly onValueChange?: ((value: string) => void) | undefined
-  readonly options: readonly RadioOptionProps[]
   readonly value?: string | undefined
 }
 
-export function RadioGroup({ legend, options, ...props }: RadioGroupProps): ReactElement {
+export function RadioGroup({ children, legend, ...props }: RadioGroupProps): ReactElement {
   const legendId = useId()
 
   return (
@@ -31,9 +22,7 @@ export function RadioGroup({ legend, options, ...props }: RadioGroupProps): Reac
       <span className={radioGroupLegendStyles} id={legendId}>
         {legend}
       </span>
-      {options.map((option) => (
-        <RadioOption key={option.value} {...option} />
-      ))}
+      {children}
     </BaseRadioGroup>
   )
 }

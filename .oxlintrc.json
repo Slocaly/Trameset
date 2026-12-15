@@ -118,6 +118,7 @@
     {
       "files": ["packages/canut/src/no-overrides.test.ts"],
       "rules": {
+        "import/max-dependencies": "off",
         "import/no-namespace": "off"
       }
     },
