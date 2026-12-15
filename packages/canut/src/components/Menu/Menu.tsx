@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react'
+import { menuPopupStyles, menuPositionerStyles } from './Menu.styles.ts'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
-import { MenuPopup } from './MenuPopup.tsx'
 
 export interface MenuProps {
   readonly children: ReactNode
@@ -11,10 +11,18 @@ export interface MenuProps {
 }
 
 export function Menu({ children, trigger, ...props }: MenuProps): ReactElement {
+  const popup = (
+    <BaseMenu.Portal>
+      <BaseMenu.Positioner align="start" className={menuPositionerStyles} sideOffset={4}>
+        <BaseMenu.Popup className={menuPopupStyles}>{children}</BaseMenu.Popup>
+      </BaseMenu.Positioner>
+    </BaseMenu.Portal>
+  )
+
   return (
     <BaseMenu.Root {...props}>
       <BaseMenu.Trigger render={trigger} />
-      <MenuPopup>{children}</MenuPopup>
+      {popup}
     </BaseMenu.Root>
   )
 }
