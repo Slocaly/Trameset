@@ -1,5 +1,6 @@
 import type * as button from './components/Button/Button.tsx'
 import type * as checkbox from './components/Checkbox/Checkbox.tsx'
+import type * as dialog from './components/Dialog/Dialog.tsx'
 import type * as field from './components/Field/Field.tsx'
 import type * as input from './components/Input/Input.tsx'
 import type * as popover from './components/Popover/Popover.tsx'
@@ -13,6 +14,7 @@ type Overrides = 'className' | 'style'
 type Exports =
   | (typeof button)[keyof typeof button]
   | (typeof checkbox)[keyof typeof checkbox]
+  | (typeof dialog)[keyof typeof dialog]
   | (typeof field)[keyof typeof field]
   | (typeof input)[keyof typeof input]
   | (typeof popover)[keyof typeof popover]
@@ -42,6 +44,7 @@ describe('canut components', () => {
     expect(componentFiles).toStrictEqual([
       './components/Button/Button.tsx',
       './components/Checkbox/Checkbox.tsx',
+      './components/Dialog/Dialog.tsx',
       './components/Field/Field.tsx',
       './components/Input/Input.tsx',
       './components/Popover/Popover.tsx',
