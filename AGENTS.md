@@ -26,7 +26,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 
 - Every change under `packages/canut` needs the owner's direct approval, permanently. Never turn on auto-merge for it, and never remove it from `.github/CODEOWNERS`. A check enforces the ownership lines.
 - Canut cannot be overridden. No component accepts a `className` or `style` prop.
-- `apps/web` may not use `className` or `style` anywhere, on DOM elements or on components. A lint rule enforces it. All styling and layout come from Canut. If something is missing, propose it as its own Canut pull request.
+- Canut has no layout components, such as a grid or flex container, for now. `apps/web` lays itself out with Tailwind classes that use Canut's tokens.
 - Variants are built with cva. Components are styled with Tailwind from Canut's own tokens, on top of Base UI primitives.
 - Storybook is the gallery. Every component has a story.
 

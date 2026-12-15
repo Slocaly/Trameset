@@ -148,7 +148,7 @@ Unrelated global skills and tools are switched off for this project.
 
 Built before any feature, so the first screens are made from it. It lives in `packages/canut`.
 
-- **Opinionated:** no component accepts `className` or `style`, so it cannot be overridden, and `apps/web` may not use them at all. All styling and layout come from Canut. Variants are built with `cva`.
+- **Opinionated:** no component accepts `className` or `style`, so it cannot be overridden. Variants are built with `cva`. There are no layout components for now: the app lays itself out with Tailwind classes that use Canut's tokens.
 - **Foundations:** Base UI primitives for accessible behavior, Tailwind for styling, and design tokens as CSS variables with light and dark themes. The look is clean and neutral.
 - **Gallery:** Storybook, with an accessibility check on every story.
 - **Approval:** every change needs your direct approval, forever.
