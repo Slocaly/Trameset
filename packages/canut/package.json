@@ -8,10 +8,12 @@
     "./checkbox": "./src/components/Checkbox/Checkbox.tsx",
     "./field": "./src/components/Field/Field.tsx",
     "./input": "./src/components/Input/Input.tsx",
+    "./popover": "./src/components/Popover/Popover.tsx",
     "./radio-group": "./src/components/RadioGroup/RadioGroup.tsx",
     "./select": "./src/components/Select/Select.tsx",
     "./switch": "./src/components/Switch/Switch.tsx",
-    "./theme.css": "./src/theme.css"
+    "./theme.css": "./src/theme.css",
+    "./tooltip": "./src/components/Tooltip/Tooltip.tsx"
   },
   "scripts": {
     "build": "storybook build -o dist",
