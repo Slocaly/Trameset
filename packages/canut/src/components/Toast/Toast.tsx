@@ -10,7 +10,9 @@ export function ToastProvider({ children }: ToastProviderProps): ReactElement {
   return (
     <BaseToast.Provider>
       {children}
-      <ToastViewport />
+      <BaseToast.Portal>
+        <ToastViewport />
+      </BaseToast.Portal>
     </BaseToast.Provider>
   )
 }
