@@ -20,6 +20,10 @@
     "./select": "./src/components/Select/Select.tsx",
     "./separator": "./src/components/Separator/Separator.tsx",
     "./switch": "./src/components/Switch/Switch.tsx",
+    "./tab": "./src/components/Tabs/Tab.tsx",
+    "./tab-list": "./src/components/Tabs/TabList.tsx",
+    "./tab-panel": "./src/components/Tabs/TabPanel.tsx",
+    "./tabs": "./src/components/Tabs/Tabs.tsx",
     "./theme.css": "./src/theme.css",
     "./tooltip": "./src/components/Tooltip/Tooltip.tsx"
   },

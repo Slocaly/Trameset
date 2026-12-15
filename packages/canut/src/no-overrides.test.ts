@@ -14,6 +14,10 @@ import type * as radioOption from './components/RadioGroup/RadioOption.tsx'
 import type * as select from './components/Select/Select.tsx'
 import type * as separator from './components/Separator/Separator.tsx'
 import type * as switchControl from './components/Switch/Switch.tsx'
+import type * as tab from './components/Tabs/Tab.tsx'
+import type * as tabList from './components/Tabs/TabList.tsx'
+import type * as tabPanel from './components/Tabs/TabPanel.tsx'
+import type * as tabs from './components/Tabs/Tabs.tsx'
 import type * as tooltip from './components/Tooltip/Tooltip.tsx'
 
 type Overrides = 'className' | 'style'
@@ -32,6 +36,10 @@ type Exports =
   | (typeof select)[keyof typeof select]
   | (typeof switchControl)[keyof typeof switchControl]
   | (typeof tooltip)[keyof typeof tooltip]
+  | (typeof tab)[keyof typeof tab]
+  | (typeof tabList)[keyof typeof tabList]
+  | (typeof tabPanel)[keyof typeof tabPanel]
+  | (typeof tabs)[keyof typeof tabs]
   | (typeof card)[keyof typeof card]
   | (typeof cardDescription)[keyof typeof cardDescription]
   | (typeof cardTitle)[keyof typeof cardTitle]
@@ -68,6 +76,7 @@ describe('canut components', () => {
       './components/Select/Select.tsx',
       './components/Separator/Separator.tsx',
       './components/Switch/Switch.tsx',
+      './components/Tabs/Tabs.tsx',
       './components/Tooltip/Tooltip.tsx',
     ])
   })
