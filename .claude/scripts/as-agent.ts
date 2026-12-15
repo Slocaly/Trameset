@@ -118,6 +118,8 @@ function agentEnvironment(token: string, { email, name }: BotIdentity): NodeJS.P
     GIT_CONFIG_KEY_1: 'credential.https://github.com.helper',
     GIT_CONFIG_VALUE_0: CLEAR_PERSONAL_CREDENTIAL_HELPERS,
     GIT_CONFIG_VALUE_1: APP_TOKEN_CREDENTIAL_HELPER,
+    GIT_SSH_COMMAND: 'false',
+    SSH_AUTH_SOCK: '',
   }
 }
 

@@ -65,7 +65,13 @@
       "Read(~/.config/gh/**)",
       "Read(~/.config/kestion-agent/**)",
       "Read(~/.config/trameset-agent/**)",
-      "Read(~/.ssh/**)"
+      "Read(~/.ssh/**)",
+      "Bash(ssh*)",
+      "Bash(scp*)",
+      "Bash(sftp*)",
+      "Bash(rsync*)",
+      "Bash(ssh-add*)",
+      "Bash(ssh-agent*)"
     ]
   }
 }
