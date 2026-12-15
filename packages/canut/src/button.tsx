@@ -1,11 +1,11 @@
 import { Button as BaseButton } from '@base-ui/react/button'
 import type { ReactElement } from 'react'
 import type { VariantProps } from 'class-variance-authority'
-import { button } from './button.styles.ts'
+import { buttonStyles } from './button.styles.ts'
 
 export type ButtonProps = Omit<BaseButton.Props, 'className' | 'render' | 'style'> &
-  VariantProps<typeof button>
+  VariantProps<typeof buttonStyles>
 
 export function Button({ size, variant, ...props }: ButtonProps): ReactElement {
-  return <BaseButton {...props} className={button({ size, variant })} />
+  return <BaseButton {...props} className={buttonStyles({ size, variant })} />
 }
