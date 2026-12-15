@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process'
 
 const APP_ID = '6169520'
 const REPO_OWNER = 'Slocaly'
-const REPO_NAME = 'Kestion'
+const REPO_NAME = 'Trameset'
 const KEY_PATH = path.join(homedir(), '.config/kestion-agent/private-key.pem')
 const OWNER_CO_AUTHOR = 'Co-authored-by: Audart Lucas <48870153+Slocaly@users.noreply.github.com>'
 const MILLISECONDS_PER_SECOND = 1000
@@ -67,7 +67,7 @@ async function github(endpoint: string, token: string, init: RequestInit = {}): 
     headers: {
       accept: 'application/vnd.github+json',
       authorization: `Bearer ${token}`,
-      'user-agent': 'kestion-agent',
+      'user-agent': 'trameset-agent',
     },
   })
   if (!response.ok) {
