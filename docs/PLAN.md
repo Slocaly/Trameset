@@ -101,7 +101,7 @@ Hooks run lint after each edit and stop the agent from finishing while `pnpm che
 Start with zero.
 
 - **Created** only after the agent fails at the same thing twice, and only if neither a lint rule nor a line in `AGENTS.md` solves it
-- **Evaluated** with `pnpm skills:eval <name>`, which wraps `claude plugin eval`: three runs with the skill and three without, a 2 USD ceiling, and a failure unless the skill beats the baseline. A skill is a plugin folder under `.claude/skills/`, because the eval only accepts plugins.
+- **Evaluated** with `pnpm skills:eval <name>`, which wraps `claude plugin eval`: three runs with the skill and three without, a 2 USD ceiling, and a failure unless the skill beats the baseline. A skill is a plugin folder under `.claude/skills/`, because the eval only accepts plugins. It is tied to Claude Code on purpose, for its AI judge and cost ceiling. `docs/HARNESS.md` lists what depends on Claude Code and what does not.
 - **Tracked** by two Claude Code hooks: `PreToolUse` on the `Skill` tool (the agent uses a skill) and `UserPromptExpansion` (you type `/name`). Both append the skill name, who triggered it and the date to a local, uncommitted log. A report command shows use count and last use per skill.
 - **Deleted** when unused, or when the model does as well without it
 
