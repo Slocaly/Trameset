@@ -1,6 +1,6 @@
 import { cva } from 'class-variance-authority'
 
-export const button = cva(
+const buttonStyles = cva(
   'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
   {
     defaultVariants: { size: 'md', variant: 'primary' },
@@ -18,3 +18,5 @@ export const button = cva(
     },
   },
 )
+
+export { buttonStyles }

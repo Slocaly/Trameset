@@ -1,7 +1,7 @@
+import { checkboxIndicatorStyles, checkboxStyles } from './checkbox.styles.ts'
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
 import { CheckboxIcon } from './parts/checkbox-icon.tsx'
 import type { ReactElement } from 'react'
-import { checkboxStyles } from './checkbox.styles.ts'
 
 export type CheckboxProps = Omit<
   BaseCheckbox.Root.Props,
@@ -10,8 +10,8 @@ export type CheckboxProps = Omit<
 
 export function Checkbox(props: CheckboxProps): ReactElement {
   return (
-    <BaseCheckbox.Root {...props} className={checkboxStyles.root}>
-      <BaseCheckbox.Indicator className={checkboxStyles.indicator}>
+    <BaseCheckbox.Root {...props} className={checkboxStyles}>
+      <BaseCheckbox.Indicator className={checkboxIndicatorStyles}>
         <CheckboxIcon />
       </BaseCheckbox.Indicator>
     </BaseCheckbox.Root>

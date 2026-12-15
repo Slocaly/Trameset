@@ -1,9 +1,9 @@
 import { Input as BaseInput } from '@base-ui/react/input'
-import { INPUT_CLASS } from './input.styles.ts'
 import type { ReactElement } from 'react'
+import { inputStyles } from './input.styles.ts'
 
 export type InputProps = Omit<BaseInput.Props, 'className' | 'render' | 'style'>
 
 export function Input(props: InputProps): ReactElement {
-  return <BaseInput {...props} className={INPUT_CLASS} />
+  return <BaseInput {...props} className={inputStyles} />
 }
