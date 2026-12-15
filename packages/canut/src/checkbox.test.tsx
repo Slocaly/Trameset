@@ -14,6 +14,18 @@ describe('checkbox', () => {
     expect(onCheckedChange).toHaveBeenCalledWith(true, expect.anything())
   })
 
+  it('is named by its visible label and toggles when the label is pressed', async () => {
+    expect.hasAssertions()
+
+    const user = userEvent.setup()
+    const onCheckedChange = vi.fn<(checked: boolean) => void>()
+    render(<Checkbox label="Strong yes" onCheckedChange={onCheckedChange} />)
+    await user.click(screen.getByText('Strong yes'))
+
+    expect(screen.getByRole('checkbox', { name: 'Strong yes' })).toBeDefined()
+    expect(onCheckedChange).toHaveBeenCalledWith(true, expect.anything())
+  })
+
   it('does not change when disabled', async () => {
     expect.hasAssertions()
 

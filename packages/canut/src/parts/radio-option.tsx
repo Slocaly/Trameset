@@ -1,6 +1,7 @@
-import { radioIndicatorStyles, radioOptionStyles, radioStyles } from './radio-option.styles.ts'
+import { radioIndicatorStyles, radioStyles } from './radio-option.styles.ts'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import type { ReactElement } from 'react'
+import { choiceLabelStyles } from './choice-label.styles.ts'
 
 export interface RadioOptionProps {
   readonly disabled?: boolean | undefined
@@ -10,7 +11,7 @@ export interface RadioOptionProps {
 
 export function RadioOption({ disabled, label, value }: RadioOptionProps): ReactElement {
   return (
-    <label className={radioOptionStyles}>
+    <label className={choiceLabelStyles}>
       <BaseRadio.Root className={radioStyles} disabled={disabled} value={value}>
         <BaseRadio.Indicator className={radioIndicatorStyles} />
       </BaseRadio.Root>

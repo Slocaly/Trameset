@@ -5,14 +5,15 @@ const meta = {
   argTypes: {
     defaultChecked: { control: 'boolean' },
     disabled: { control: 'boolean' },
+    label: { control: 'text' },
   },
-  args: { 'aria-label': 'Share notes', defaultChecked: false, disabled: false },
+  args: { defaultChecked: false, disabled: false, label: 'Share notes' },
   component: Switch,
   parameters: {
     docs: {
       description: {
         component:
-          'A control that turns a setting on or off right away. Use a checkbox instead when the choice is applied later, on submit. It always needs a label or an aria-label. It cannot be restyled.',
+          'A control that turns a setting on or off right away. Use a checkbox instead when the choice is applied later, on submit. The label shows beside the switch. Use aria-label instead of label only where the surrounding text already names it. It cannot be restyled.',
       },
     },
   },

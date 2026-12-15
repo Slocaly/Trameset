@@ -14,6 +14,18 @@ describe('switch', () => {
     expect(control.getAttribute('aria-checked')).toBe('true')
   })
 
+  it('is named by its visible label and turns on when the label is pressed', async () => {
+    expect.hasAssertions()
+
+    const user = userEvent.setup()
+    render(<Switch label="Share notes" />)
+    await user.click(screen.getByText('Share notes'))
+
+    expect(screen.getByRole('switch', { name: 'Share notes' }).getAttribute('aria-checked')).toBe(
+      'true',
+    )
+  })
+
   it('does not change when disabled', async () => {
     expect.hasAssertions()
 
