@@ -13,6 +13,7 @@ Status: draft, waiting for review (2026-12-11)
 - **Web:** React SPA (Vite, TypeScript, React Compiler), local-first with TanStack DB
 - **Data, first features:** TanStack DB with QueryCollection over a simple backend. A sync engine comes later.
 - **Backend:** authentication, validation of user input, later the sync engine
+- **Validation:** Zod, with the schemas shared between the app and the backend
 - **Layout:** monorepo with pnpm workspaces and Turborepo
 
 ```
@@ -142,7 +143,13 @@ Unrelated global skills and tools are switched off for this project.
 
 **Done when:** a skill can be added with a measured score and a usage count.
 
-### 5. First feature
+### 5. Design system
+
+Built before any feature, so the first screens are made from it. Its scope is decided in its own proposal.
+
+**Done when:** a page made only of the system's components passes the accessibility checks.
+
+### 6. First feature
 
 **Done when:** it is merged through the whole pipeline.
 
@@ -152,4 +159,3 @@ Unrelated global skills and tools are switched off for this project.
 - Sync engine (not needed for the first features)
 - Authentication solution
 - Backend framework and hosting
-- Schema validation library: Zod (recommended) or Valibot
