@@ -20,6 +20,7 @@ import type * as tab from './components/Tabs/Tab.tsx'
 import type * as tabList from './components/Tabs/TabList.tsx'
 import type * as tabPanel from './components/Tabs/TabPanel.tsx'
 import type * as tabs from './components/Tabs/Tabs.tsx'
+import type * as toast from './components/Toast/Toast.tsx'
 import type * as tooltip from './components/Tooltip/Tooltip.tsx'
 
 type Overrides = 'className' | 'style'
@@ -38,6 +39,7 @@ type Exports =
   | (typeof select)[keyof typeof select]
   | (typeof switchControl)[keyof typeof switchControl]
   | (typeof tooltip)[keyof typeof tooltip]
+  | (typeof toast)[keyof typeof toast]
   | (typeof progress)[keyof typeof progress]
   | (typeof spinner)[keyof typeof spinner]
   | (typeof tab)[keyof typeof tab]
@@ -83,6 +85,7 @@ describe('canut components', () => {
       './components/Spinner/Spinner.tsx',
       './components/Switch/Switch.tsx',
       './components/Tabs/Tabs.tsx',
+      './components/Toast/Toast.tsx',
       './components/Tooltip/Tooltip.tsx',
     ])
   })
