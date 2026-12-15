@@ -9,6 +9,7 @@
     "./dialog": "./src/components/Dialog/Dialog.tsx",
     "./field": "./src/components/Field/Field.tsx",
     "./input": "./src/components/Input/Input.tsx",
+    "./menu": "./src/components/Menu/Menu.tsx",
     "./popover": "./src/components/Popover/Popover.tsx",
     "./radio-group": "./src/components/RadioGroup/RadioGroup.tsx",
     "./select": "./src/components/Select/Select.tsx",
