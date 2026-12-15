@@ -1,21 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@trameset/canut/button'
 import { Menu } from './Menu.tsx'
-
-function doNothing(): void {}
+import { MenuItem } from './MenuItem.tsx'
 
 const meta = {
   argTypes: {
-    actions: { control: 'object' },
+    children: { control: false },
     trigger: { control: false },
   },
   args: {
-    actions: [
-      { label: 'Rename', onSelect: doNothing },
-      { label: 'Duplicate', onSelect: doNothing },
-      { disabled: true, label: 'Export', onSelect: doNothing },
-      { destructive: true, label: 'Delete', onSelect: doNothing },
-    ],
+    children: (
+      <>
+        <MenuItem>Rename</MenuItem>
+        <MenuItem>Duplicate</MenuItem>
+        <MenuItem disabled>Export</MenuItem>
+        <MenuItem variant="destructive">Delete</MenuItem>
+      </>
+    ),
     trigger: <Button variant="secondary">Actions</Button>,
   },
   component: Menu,
@@ -23,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A list of actions that opens from a button. Each action has a label and runs when chosen, then the menu closes. Arrow keys move between actions, typing jumps to one, and Escape closes it. Mark an action destructive when it deletes something. Labels must be unique within a menu. Use a select to choose a value, not an action. It cannot be restyled.',
+          'A list of actions that opens from a button. Put one MenuItem per action inside the Menu. Each item runs its onClick when chosen, then the menu closes. Arrow keys move between items, typing jumps to one, and Escape closes it. Give an item variant="destructive" when it deletes something. Use a select to choose a value, not an action. It cannot be restyled.',
       },
     },
   },

@@ -103,7 +103,6 @@
     {
       "files": ["packages/canut/.storybook/*", "packages/canut/src/**/*.stories.tsx"],
       "rules": {
-        "eslint/no-empty-function": "off",
         "import/exports-last": "off",
         "import/group-exports": "off",
         "import/no-default-export": "off"

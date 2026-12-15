@@ -1,26 +1,11 @@
-import { menuDestructiveItemStyles, menuItemStyles } from './MenuItem.styles.ts'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
 import type { ReactElement } from 'react'
+import type { VariantProps } from 'class-variance-authority'
+import { menuItemStyles } from './MenuItem.styles.ts'
 
-interface MenuAction {
-  readonly destructive?: boolean | undefined
-  readonly disabled?: boolean | undefined
-  readonly label: string
-  readonly onSelect: () => void
+export type MenuItemProps = Omit<BaseMenu.Item.Props, 'className' | 'render' | 'style'> &
+  VariantProps<typeof menuItemStyles>
+
+export function MenuItem({ variant, ...props }: MenuItemProps): ReactElement {
+  return <BaseMenu.Item {...props} className={menuItemStyles({ variant })} />
 }
-
-export function MenuItem({ action }: { readonly action: MenuAction }): ReactElement {
-  const { destructive, disabled, label, onSelect: handleSelect } = action
-
-  return (
-    <BaseMenu.Item
-      className={destructive === true ? menuDestructiveItemStyles : menuItemStyles}
-      disabled={disabled}
-      onClick={handleSelect}
-    >
-      {label}
-    </BaseMenu.Item>
-  )
-}
-
-export type { MenuAction }
