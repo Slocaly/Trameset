@@ -59,7 +59,7 @@ A PR can change at most **300 lines** (added plus removed, tests included).
 
 ### Review loop
 
-Runs locally: an open Claude Code session watches the PR (`/steward`).
+Runs locally: an open Claude Code session watches the PR with `.claude/scripts/wait-for-pr.ts`, which polls as the GitHub App every 30 seconds. It is a plain script, so waiting costs no tokens. GitHub's own event stream is not available to app tokens.
 
 1. The agent opens a PR.
 2. You approve it or request changes.
