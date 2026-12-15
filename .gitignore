@@ -24,3 +24,4 @@ dist-ssr
 
 .claude/settings.local.json
 .agent-state/
+.claude/skills/*/evals/results/

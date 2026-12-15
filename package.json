@@ -8,6 +8,7 @@
     "test": "turbo run test",
     "lint": "oxlint",
     "format": "oxfmt",
+    "skills:eval": "node .claude/scripts/eval-skill.ts",
     "check": "node .github/scripts/no-comments.ts && node .github/scripts/agent-files.ts && oxfmt --check && pnpm lint && tsc && knip && turbo run typecheck test build"
   },
   "devDependencies": {

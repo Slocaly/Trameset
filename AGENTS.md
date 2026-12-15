@@ -13,6 +13,12 @@ Interview companion app: a local-first React single-page app in a pnpm and Turbo
 - Never print, copy or commit credentials.
 - When a review asks for a change, fix it and add what prevents the mistake: a lint rule first, then a line in this file, then a skill.
 
+## Skills
+
+- There are none yet. Create one only after failing at the same thing twice, when neither a lint rule nor a line in this file solves it.
+- A skill is a plugin folder: `.claude/skills/<name>/` holds `.claude-plugin/plugin.json`, `skills/<name>/SKILL.md` and `evals/`, where each case has a `prompt.md` and a `graders/` folder.
+- Run `pnpm skills:eval <name>`. It fails unless the skill beats the same run without it. It uses your plan's usage, with a ceiling of 2 USD of list price. It is tied to Claude Code; `docs/HARNESS.md` lists everything that is.
+
 ## Code style
 
 - Write no comments at all, in any file: source, tests, scripts, config and CI workflows. Make names and structure explain the code.
