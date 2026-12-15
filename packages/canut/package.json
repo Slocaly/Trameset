@@ -8,6 +8,7 @@
     "./checkbox": "./src/checkbox.tsx",
     "./field": "./src/field.tsx",
     "./input": "./src/input.tsx",
+    "./radio-group": "./src/radio-group.tsx",
     "./switch": "./src/switch.tsx",
     "./theme.css": "./src/theme.css"
   },
