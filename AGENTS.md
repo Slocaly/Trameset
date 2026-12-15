@@ -17,6 +17,7 @@ Interview companion app: a local-first React single-page app in a pnpm and Turbo
 
 - There are none yet. Create one only after failing at the same thing twice, when neither a lint rule nor a line in this file solves it.
 - A skill is a plugin folder: `.claude/skills/<name>/` holds `.claude-plugin/plugin.json`, `skills/<name>/SKILL.md` and `evals/`, where each case has a `prompt.md` and a `graders/` folder.
+- Every month, run `pnpm skills:report`. Ignore skills that are not in `.claude/skills/`. Delete each project skill with no use in the last 30 days, and re-run `pnpm skills:eval <name>` on the others. Delete any that no longer beat the baseline.
 - Run `pnpm skills:eval <name>`. It fails unless the skill beats the same run without it. It uses your plan's usage, with a ceiling of 2 USD of list price. It is tied to Claude Code; `docs/HARNESS.md` lists everything that is.
 
 ## Code style

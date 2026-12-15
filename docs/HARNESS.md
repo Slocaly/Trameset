@@ -25,7 +25,7 @@ The two scripts in `.claude/scripts/` are independent of Claude Code and only li
 | Edit hook | `.claude/settings.json`, `.claude/hooks/after-edit.ts` | A hook or editor setting that formats and lints after each edit. Without it, `pnpm check` catches the same problems later. |
 | Finish gate | `.claude/settings.json`, `.claude/hooks/before-finish.ts` | A way to stop the agent finishing while `pnpm check` fails. Without it, CI blocks the merge. |
 | Permissions | `permissions` in `.claude/settings.json` | The tool's own allow and deny rules. They are advisory anyway, since the branch rules are the real enforcement. |
-| Skill layout | `.claude/skills/<name>/` as a plugin: manifest, skill, evals | The tool's own skill folder, and a loader for the same skill file |
+| Skill layout | `.claude/skills/<name>/` as a plugin: manifest, skill, evals. Checked by `.github/scripts/skills.ts`. | The tool's own skill folder, and a loader for the same skill file |
 | Skill evaluation | `pnpm skills:eval`, which wraps `claude plugin eval`. The case and grader file format is Claude's. | Another eval tool, and a translation of the cases |
 | Skill usage | `/skill-doctor`, used for the monthly cleanup | The tool's own usage report |
 

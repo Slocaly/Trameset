@@ -102,8 +102,8 @@ Start with zero.
 
 - **Created** only after the agent fails at the same thing twice, and only if neither a lint rule nor a line in `AGENTS.md` solves it
 - **Evaluated** with `pnpm skills:eval <name>`, which wraps `claude plugin eval`: three runs with the skill and three without, a 2 USD ceiling, and a failure unless the skill beats the baseline. A skill is a plugin folder under `.claude/skills/`, because the eval only accepts plugins. It is tied to Claude Code on purpose, for its AI judge and cost ceiling. `docs/HARNESS.md` lists what depends on Claude Code and what does not.
-- **Tracked** by two Claude Code hooks: `PreToolUse` on the `Skill` tool (the agent uses a skill) and `UserPromptExpansion` (you type `/name`). Both append the skill name, who triggered it and the date to a local, uncommitted log. A report command shows use count and last use per skill.
-- **Deleted** when unused, or when the model does as well without it
+- **Tracked** by Claude Code's own `/skill-doctor`, run with `pnpm skills:report`. It counts every use, whether the agent triggered it or you typed `/name`, and shows the last use and the context cost of each skill. It reads recent session history, so use counts only reach back about a month. I tested that it counts both kinds of use and decided against building a custom log.
+- **Deleted** when unused for a month, or when the model does as well without it. A check in `pnpm check` keeps every skill well formed: a manifest, a `SKILL.md` with a matching name and a description, and at least one eval case.
 
 Unrelated global skills and tools are switched off for this project.
 
@@ -136,9 +136,9 @@ Unrelated global skills and tools are switched off for this project.
 
 ### 4. Skill loop
 
-- [ ] Usage log
+- [x] Usage tracking, with `/skill-doctor`
 - [x] Eval setup
-- [ ] Monthly cleanup
+- [x] Monthly cleanup, in `AGENTS.md`
 
 **Done when:** a skill can be added with a measured score and a usage count.
 
