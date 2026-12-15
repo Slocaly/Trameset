@@ -31,6 +31,7 @@
   },
   "rules": {
     "eslint/func-style": ["error", "declaration", { "allowArrowFunctions": true }],
+    "eslint/no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
     "eslint/no-ternary": "off",
     "eslint/no-undefined": "off",
     "eslint/one-var": "off",
@@ -47,6 +48,7 @@
     "unicorn/filename-case": ["error", { "cases": { "kebabCase": true, "pascalCase": true } }],
     "vitest/no-hooks": "off",
     "vitest/no-importing-vitest-globals": "off",
+    "vitest/prefer-called-times": "off",
     "vitest/require-hook": "off",
     "vitest/require-test-timeout": "off",
     "vitest/require-top-level-describe": "off"
@@ -69,6 +71,19 @@
       "files": ["**/*.config.ts"],
       "rules": {
         "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["packages/canut/src/**"],
+      "rules": {
+        "react/forbid-component-props": "off",
+        "react/jsx-props-no-spreading": "off"
+      }
+    },
+    {
+      "files": ["packages/canut/src/index.test.ts"],
+      "rules": {
+        "import/no-namespace": "off"
       }
     },
     {
