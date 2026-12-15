@@ -76,7 +76,7 @@ This is opt-in: you turn it on when you feel the harness is good enough. The age
 - Dependencies: `package.json` (all of them), `pnpm-lock.yaml`, `pnpm-workspace.yaml`
 - Check configs: `tsconfig*.json`, `.oxlintrc*.json`, `.oxfmtrc.json`, `vite.config.ts`, `vitest.config.ts`, `turbo.json`, `knip.json`
 - The harness: `.github/`, `.claude/`, `AGENTS.md`, `CLAUDE.md`
-- The design system: `packages/canut/`. This one stays protected for good, even when approval is narrowed to protected files. A check fails if `CODEOWNERS` loses any of these paths.
+- The design system: `packages/canut/`. This one stays protected for good, even when approval is narrowed to protected files. Removing it from `CODEOWNERS` means editing `.github/`, which needs your approval too.
 - Sensitive code: authentication, database migrations
 
 ## Deterministic checks
