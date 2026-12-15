@@ -4,4 +4,7 @@ const switchStyles =
 const switchThumbStyles =
   'size-5 rounded-full bg-surface shadow-sm transition-transform data-[checked]:translate-x-5'
 
-export { switchStyles, switchThumbStyles }
+const switchLabelStyles =
+  'inline-flex items-center gap-2 text-sm text-fg has-data-[disabled]:cursor-not-allowed has-data-[disabled]:opacity-50'
+
+export { switchLabelStyles, switchStyles, switchThumbStyles }

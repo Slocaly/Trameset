@@ -3,4 +3,7 @@ const radioStyles =
 
 const radioIndicatorStyles = 'size-2.5 rounded-full bg-accent'
 
-export { radioIndicatorStyles, radioStyles }
+const radioOptionStyles =
+  'inline-flex items-center gap-2 text-sm text-fg has-data-[disabled]:cursor-not-allowed has-data-[disabled]:opacity-50'
+
+export { radioIndicatorStyles, radioOptionStyles, radioStyles }

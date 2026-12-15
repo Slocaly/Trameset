@@ -1,7 +1,7 @@
 import { CheckboxControl } from './CheckboxControl.tsx'
 import type { CheckboxControlProps } from './CheckboxControl.tsx'
 import type { ReactElement } from 'react'
-import { choiceLabelStyles } from '#internal/ChoiceLabel.styles.ts'
+import { checkboxLabelStyles } from './Checkbox.styles.ts'
 
 export type CheckboxProps = Omit<CheckboxControlProps, 'aria-label' | 'aria-labelledby'> &
   (
@@ -15,7 +15,7 @@ export function Checkbox({ label, ...props }: CheckboxProps): ReactElement {
   }
 
   return (
-    <label className={choiceLabelStyles}>
+    <label className={checkboxLabelStyles}>
       <CheckboxControl {...props} />
       {label}
     </label>
