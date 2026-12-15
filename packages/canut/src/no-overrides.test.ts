@@ -3,6 +3,8 @@ import type * as checkbox from './components/Checkbox/Checkbox.tsx'
 import type * as dialog from './components/Dialog/Dialog.tsx'
 import type * as field from './components/Field/Field.tsx'
 import type * as input from './components/Input/Input.tsx'
+import type * as menu from './components/Menu/Menu.tsx'
+import type * as menuItem from './components/Menu/MenuItem.tsx'
 import type * as popover from './components/Popover/Popover.tsx'
 import type * as radioGroup from './components/RadioGroup/RadioGroup.tsx'
 import type * as radioOption from './components/RadioGroup/RadioOption.tsx'
@@ -18,6 +20,8 @@ type Exports =
   | (typeof dialog)[keyof typeof dialog]
   | (typeof field)[keyof typeof field]
   | (typeof input)[keyof typeof input]
+  | (typeof menu)[keyof typeof menu]
+  | (typeof menuItem)[keyof typeof menuItem]
   | (typeof popover)[keyof typeof popover]
   | (typeof radioGroup)[keyof typeof radioGroup]
   | (typeof radioOption)[keyof typeof radioOption]
@@ -49,6 +53,7 @@ describe('canut components', () => {
       './components/Dialog/Dialog.tsx',
       './components/Field/Field.tsx',
       './components/Input/Input.tsx',
+      './components/Menu/Menu.tsx',
       './components/Popover/Popover.tsx',
       './components/RadioGroup/RadioGroup.tsx',
       './components/Select/Select.tsx',
