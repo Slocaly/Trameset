@@ -4,13 +4,13 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./button": "./src/button.tsx",
-    "./checkbox": "./src/checkbox.tsx",
-    "./field": "./src/field.tsx",
-    "./input": "./src/input.tsx",
-    "./radio-group": "./src/radio-group.tsx",
-    "./select": "./src/select.tsx",
-    "./switch": "./src/switch.tsx",
+    "./button": "./src/components/Button/Button.tsx",
+    "./checkbox": "./src/components/Checkbox/Checkbox.tsx",
+    "./field": "./src/components/Field/Field.tsx",
+    "./input": "./src/components/Input/Input.tsx",
+    "./radio-group": "./src/components/RadioGroup/RadioGroup.tsx",
+    "./select": "./src/components/Select/Select.tsx",
+    "./switch": "./src/components/Switch/Switch.tsx",
     "./theme.css": "./src/theme.css"
   },
   "scripts": {
