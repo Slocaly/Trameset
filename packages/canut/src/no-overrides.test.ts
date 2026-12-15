@@ -4,8 +4,12 @@ import type * as cardDescription from './components/Card/CardDescription.tsx'
 import type * as cardTitle from './components/Card/CardTitle.tsx'
 import type * as checkbox from './components/Checkbox/Checkbox.tsx'
 import type * as dialog from './components/Dialog/Dialog.tsx'
+import type * as emptyState from './components/EmptyState/EmptyState.tsx'
+import type * as emptyStateDescription from './components/EmptyState/EmptyStateDescription.tsx'
+import type * as emptyStateTitle from './components/EmptyState/EmptyStateTitle.tsx'
 import type * as field from './components/Field/Field.tsx'
 import type * as input from './components/Input/Input.tsx'
+import type * as loadingState from './components/LoadingState/LoadingState.tsx'
 import type * as menu from './components/Menu/Menu.tsx'
 import type * as menuItem from './components/Menu/MenuItem.tsx'
 import type * as popover from './components/Popover/Popover.tsx'
@@ -39,6 +43,10 @@ type Exports =
   | (typeof select)[keyof typeof select]
   | (typeof switchControl)[keyof typeof switchControl]
   | (typeof tooltip)[keyof typeof tooltip]
+  | (typeof emptyState)[keyof typeof emptyState]
+  | (typeof emptyStateDescription)[keyof typeof emptyStateDescription]
+  | (typeof emptyStateTitle)[keyof typeof emptyStateTitle]
+  | (typeof loadingState)[keyof typeof loadingState]
   | (typeof toast)[keyof typeof toast]
   | (typeof progress)[keyof typeof progress]
   | (typeof spinner)[keyof typeof spinner]
@@ -63,31 +71,35 @@ const componentFiles = Object.keys(import.meta.glob('./components/*/*.tsx'))
   .filter((file) => PUBLIC_COMPONENT.test(file))
   .toSorted()
 
+const EXPECTED_COMPONENT_FILES = [
+  './components/Button/Button.tsx',
+  './components/Card/Card.tsx',
+  './components/Checkbox/Checkbox.tsx',
+  './components/Dialog/Dialog.tsx',
+  './components/EmptyState/EmptyState.tsx',
+  './components/Field/Field.tsx',
+  './components/Input/Input.tsx',
+  './components/LoadingState/LoadingState.tsx',
+  './components/Menu/Menu.tsx',
+  './components/Popover/Popover.tsx',
+  './components/Progress/Progress.tsx',
+  './components/RadioGroup/RadioGroup.tsx',
+  './components/Select/Select.tsx',
+  './components/Separator/Separator.tsx',
+  './components/Spinner/Spinner.tsx',
+  './components/Switch/Switch.tsx',
+  './components/Tabs/Tabs.tsx',
+  './components/Toast/Toast.tsx',
+  './components/Tooltip/Tooltip.tsx',
+]
+
 describe('canut components', () => {
   it('accept no className or style and are all covered by that check', () => {
     expect.hasAssertions()
 
     expectTypeOf<AcceptingOverrides<Exports>>().toBeNever()
 
-    expect(componentFiles).toStrictEqual([
-      './components/Button/Button.tsx',
-      './components/Card/Card.tsx',
-      './components/Checkbox/Checkbox.tsx',
-      './components/Dialog/Dialog.tsx',
-      './components/Field/Field.tsx',
-      './components/Input/Input.tsx',
-      './components/Menu/Menu.tsx',
-      './components/Popover/Popover.tsx',
-      './components/Progress/Progress.tsx',
-      './components/RadioGroup/RadioGroup.tsx',
-      './components/Select/Select.tsx',
-      './components/Separator/Separator.tsx',
-      './components/Spinner/Spinner.tsx',
-      './components/Switch/Switch.tsx',
-      './components/Tabs/Tabs.tsx',
-      './components/Toast/Toast.tsx',
-      './components/Tooltip/Tooltip.tsx',
-    ])
+    expect(componentFiles).toStrictEqual(EXPECTED_COMPONENT_FILES)
   })
 
   it('each have a story', () => {
