@@ -23,5 +23,57 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pnpm check)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm format)",
+      "Bash(pnpm test)",
+      "Bash(pnpm build)",
+      "Bash(pnpm exec oxfmt*)",
+      "Bash(pnpm exec oxlint*)",
+      "Bash(pnpm exec tsc*)",
+      "Bash(pnpm exec knip*)",
+      "Bash(node .claude/scripts/as-agent.ts *)",
+      "Bash(node .github/scripts/*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git branch*)",
+      "Bash(git switch*)",
+      "Bash(git add*)",
+      "Bash(git fetch*)",
+      "Bash(git merge --ff-only*)",
+      "Bash(git grep*)",
+      "Bash(git ls-files*)",
+      "Bash(git rev-parse*)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr checks*)",
+      "Bash(gh pr list*)",
+      "Bash(gh run view*)",
+      "Bash(gh run list*)",
+      "Bash(gh event listen*)"
+    ],
+    "deny": [
+      "Bash(git push*)",
+      "Bash(git commit*)",
+      "Bash(git config*)",
+      "Bash(git credential*)",
+      "Bash(gh auth*)",
+      "Bash(gh pr create*)",
+      "Bash(gh pr merge*)",
+      "Bash(gh pr review*)",
+      "Bash(gh pr edit*)",
+      "Bash(gh pr close*)",
+      "Bash(gh pr ready*)",
+      "Bash(security *)",
+      "Bash(*private-key*)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.config/kestion-agent/**)",
+      "Read(~/.config/trameset-agent/**)",
+      "Read(~/.ssh/**)"
+    ]
   }
 }
