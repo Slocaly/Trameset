@@ -1,7 +1,7 @@
-import { switchStyles, switchThumbStyles } from './switch.styles.ts'
+import { switchStyles, switchThumbStyles } from './Switch.styles.ts'
 import { Switch as BaseSwitch } from '@base-ui/react/switch'
 import type { ReactElement } from 'react'
-import { choiceLabelStyles } from './parts/choice-label.styles.ts'
+import { choiceLabelStyles } from '#internal/ChoiceLabel.styles.ts'
 
 export type SwitchProps = Omit<
   BaseSwitch.Root.Props,

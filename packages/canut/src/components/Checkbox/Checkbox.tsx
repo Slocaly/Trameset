@@ -1,7 +1,7 @@
-import { CheckboxControl } from './parts/checkbox-control.tsx'
-import type { CheckboxControlProps } from './parts/checkbox-control.tsx'
+import { CheckboxControl } from './CheckboxControl.tsx'
+import type { CheckboxControlProps } from './CheckboxControl.tsx'
 import type { ReactElement } from 'react'
-import { choiceLabelStyles } from './parts/choice-label.styles.ts'
+import { choiceLabelStyles } from '#internal/ChoiceLabel.styles.ts'
 
 export type CheckboxProps = Omit<CheckboxControlProps, 'aria-label' | 'aria-labelledby'> &
   (

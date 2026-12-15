@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { Checkbox } from './checkbox.tsx'
+import { Checkbox } from './Checkbox.tsx'
 import userEvent from '@testing-library/user-event'
 
 describe('checkbox', () => {

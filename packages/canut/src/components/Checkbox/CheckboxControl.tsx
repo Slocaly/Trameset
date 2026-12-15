@@ -1,6 +1,6 @@
-import { checkboxIndicatorStyles, checkboxStyles } from './checkbox-control.styles.ts'
+import { checkboxIndicatorStyles, checkboxStyles } from './CheckboxControl.styles.ts'
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
-import { CheckboxIcon } from './checkbox-icon.tsx'
+import { CheckboxIcon } from './CheckboxIcon.tsx'
 import type { ReactElement } from 'react'
 
 export type CheckboxControlProps = Omit<

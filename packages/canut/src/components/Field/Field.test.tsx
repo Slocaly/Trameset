@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
-import { Field } from './field.tsx'
-import { Input } from './input.tsx'
+import { Field } from './Field.tsx'
+import { Input } from '@trameset/canut/input'
 
 describe('field', () => {
   it('labels its control', () => {

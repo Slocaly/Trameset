@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { Button } from './button.tsx'
+import { Button } from './Button.tsx'
 import userEvent from '@testing-library/user-event'
 
 describe('button', () => {

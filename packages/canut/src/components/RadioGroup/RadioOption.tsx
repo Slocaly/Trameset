@@ -1,7 +1,7 @@
-import { radioIndicatorStyles, radioStyles } from './radio-option.styles.ts'
+import { radioIndicatorStyles, radioStyles } from './RadioOption.styles.ts'
 import { Radio as BaseRadio } from '@base-ui/react/radio'
 import type { ReactElement } from 'react'
-import { choiceLabelStyles } from './choice-label.styles.ts'
+import { choiceLabelStyles } from '#internal/ChoiceLabel.styles.ts'
 
 export interface RadioOptionProps {
   readonly disabled?: boolean | undefined

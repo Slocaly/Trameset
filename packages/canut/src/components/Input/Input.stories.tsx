@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Input } from './input.tsx'
+import { Input } from './Input.tsx'
 
 const meta = {
   argTypes: {

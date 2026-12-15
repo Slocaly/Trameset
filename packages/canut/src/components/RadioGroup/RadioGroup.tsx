@@ -1,7 +1,7 @@
-import { radioGroupLegendStyles, radioGroupStyles } from './radio-group.styles.ts'
+import { radioGroupLegendStyles, radioGroupStyles } from './RadioGroup.styles.ts'
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group'
-import { RadioOption } from './parts/radio-option.tsx'
-import type { RadioOptionProps } from './parts/radio-option.tsx'
+import { RadioOption } from './RadioOption.tsx'
+import type { RadioOptionProps } from './RadioOption.tsx'
 import type { ReactElement } from 'react'
 import { useId } from 'react'
 

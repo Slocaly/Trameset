@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Field } from './field.tsx'
-import { Input } from './input.tsx'
+import { Field } from './Field.tsx'
+import { Input } from '@trameset/canut/input'
 
 const meta = {
   argTypes: {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { RadioGroup } from './radio-group.tsx'
+import { RadioGroup } from './RadioGroup.tsx'
 
 const meta = {
   argTypes: {

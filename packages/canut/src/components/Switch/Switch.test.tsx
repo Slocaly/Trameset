@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { Switch } from './switch.tsx'
+import { Switch } from './Switch.tsx'
 import userEvent from '@testing-library/user-event'
 
 describe('switch', () => {

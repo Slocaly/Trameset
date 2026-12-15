@@ -4,7 +4,7 @@ import {
   fieldErrorStyles,
   fieldLabelStyles,
   fieldStyles,
-} from './field.styles.ts'
+} from './Field.styles.ts'
 import { Field as BaseField } from '@base-ui/react/field'
 
 export type FieldProps = Omit<

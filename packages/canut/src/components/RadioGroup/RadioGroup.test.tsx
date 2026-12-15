@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { RadioGroup } from './radio-group.tsx'
+import { RadioGroup } from './RadioGroup.tsx'
 import userEvent from '@testing-library/user-event'
 
 const options = [

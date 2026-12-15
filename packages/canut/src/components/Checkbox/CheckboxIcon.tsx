@@ -1,4 +1,4 @@
-import { checkMarkStyles, checkboxIconStyles, dashStyles } from './checkbox-icon.styles.ts'
+import { checkMarkStyles, checkboxIconStyles, dashStyles } from './CheckboxIcon.styles.ts'
 import type { ReactElement } from 'react'
 
 export function CheckboxIcon(): ReactElement {
