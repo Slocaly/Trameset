@@ -8,6 +8,7 @@ export default mergeConfig(
       allowOnly: false,
       environment: 'happy-dom',
       expect: { requireAssertions: true },
+      globals: true,
       setupFiles: ['./src/test-setup.ts'],
     },
   }),
