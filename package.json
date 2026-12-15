@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "format": "oxfmt",
     "skills:eval": "node .claude/scripts/eval-skill.ts",
-    "check": "node .github/scripts/no-comments.ts && node .github/scripts/agent-files.ts && oxfmt --check && pnpm lint && tsc && knip && turbo run typecheck test build"
+    "skills:report": "claude -p /skill-doctor < /dev/null",
+    "check": "node .github/scripts/no-comments.ts && node .github/scripts/agent-files.ts && node .github/scripts/skills.ts && oxfmt --check && pnpm lint && tsc && knip && turbo run typecheck test build"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
