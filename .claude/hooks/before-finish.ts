@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import path from 'node:path'
 
@@ -35,10 +35,8 @@ function lastLines(text: string): string {
   return text.trim().split('\n').slice(-LAST_LINES).join('\n')
 }
 
-const stateFile = path.resolve(
-  projectRoot,
-  git(['rev-parse', '--git-path', 'trameset-check-passed']).trim(),
-)
+const stateFolder = path.join(projectRoot, '.agent-state')
+const stateFile = path.join(stateFolder, 'check-passed')
 const current = fingerprint()
 const alreadyPassed = existsSync(stateFile) && readFileSync(stateFile, 'utf8') === current
 
@@ -49,6 +47,7 @@ if (!alreadyPassed) {
     maxBuffer: MAX_OUTPUT_BYTES,
   })
   if (result.status === SUCCESS) {
+    mkdirSync(stateFolder, { recursive: true })
     writeFileSync(stateFile, current)
   } else {
     console.error(
