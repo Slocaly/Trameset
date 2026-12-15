@@ -27,7 +27,9 @@
     "./tab-panel": "./src/components/Tabs/TabPanel.tsx",
     "./tabs": "./src/components/Tabs/Tabs.tsx",
     "./theme.css": "./src/theme.css",
-    "./tooltip": "./src/components/Tooltip/Tooltip.tsx"
+    "./toast": "./src/components/Toast/Toast.tsx",
+    "./tooltip": "./src/components/Tooltip/Tooltip.tsx",
+    "./use-toast": "./src/components/Toast/use-toast.ts"
   },
   "scripts": {
     "build": "storybook build -o dist",
