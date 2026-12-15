@@ -11,14 +11,38 @@ type AcceptingOverrides<Export> = Export extends (props: infer Props) => unknown
     : Export
   : never
 
+const componentFiles = Object.keys(
+  import.meta.glob(['./*.tsx', '!./*.test.tsx', '!./*.stories.tsx']),
+).toSorted()
+
 describe('canut components', () => {
   it('accept no className or style and are all covered by that check', () => {
     expect.hasAssertions()
 
     expectTypeOf<AcceptingOverrides<Exports>>().toBeNever()
 
-    const components = Object.keys(import.meta.glob(['./*.tsx', '!./*.test.tsx'])).toSorted()
+    expect(componentFiles).toStrictEqual(['./button.tsx', './input.tsx'])
+  })
 
-    expect(components).toStrictEqual(['./button.tsx', './input.tsx'])
+  it('each have a story', () => {
+    expect.hasAssertions()
+
+    const stories = Object.keys(import.meta.glob('./*.stories.tsx')).toSorted()
+
+    expect(stories).toStrictEqual(
+      componentFiles.map((file) => file.replace('.tsx', '.stories.tsx')),
+    )
+  })
+
+  it('have one Playground story each, with no story per variant', () => {
+    expect.hasAssertions()
+
+    const modules = Object.values(
+      import.meta.glob<Record<string, unknown>>('./*.stories.tsx', { eager: true }),
+    )
+
+    expect(modules.map((storyModule) => Object.keys(storyModule).toSorted())).toStrictEqual(
+      modules.map(() => ['Playground', 'default']),
+    )
   })
 })

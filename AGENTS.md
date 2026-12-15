@@ -29,7 +29,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - Canut cannot be overridden. No component accepts a `className` or `style` prop.
 - Canut has no layout components, such as a grid or flex container, for now. `apps/web` lays itself out with Tailwind classes that use Canut's tokens.
 - Variants are built with cva. Components are styled with Tailwind from Canut's own tokens, on top of Base UI primitives.
-- Storybook is the gallery. Every component has a story.
+- Storybook is the gallery. Every component has exactly one story, named `Playground`, with controls for its variants and states. Never add a story per variant.
 - Keep Tailwind class strings and cva definitions in a `<component>.styles.ts` file next to the component, never in the component file.
 - Canut has no barrel file. Import each component by its own path, such as `@trameset/canut/button`, and add a line to the package's `exports` for each new component.
 

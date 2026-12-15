@@ -101,6 +101,14 @@
       }
     },
     {
+      "files": ["packages/canut/.storybook/*", "packages/canut/src/*.stories.tsx"],
+      "rules": {
+        "import/exports-last": "off",
+        "import/group-exports": "off",
+        "import/no-default-export": "off"
+      }
+    },
+    {
       "files": ["packages/canut/src/**"],
       "rules": {
         "react/forbid-component-props": "off",
