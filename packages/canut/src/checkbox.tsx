@@ -1,19 +1,23 @@
-import { checkboxIndicatorStyles, checkboxStyles } from './checkbox.styles.ts'
-import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox'
-import { CheckboxIcon } from './parts/checkbox-icon.tsx'
+import { CheckboxControl } from './parts/checkbox-control.tsx'
+import type { CheckboxControlProps } from './parts/checkbox-control.tsx'
 import type { ReactElement } from 'react'
+import { choiceLabelStyles } from './parts/choice-label.styles.ts'
 
-export type CheckboxProps = Omit<
-  BaseCheckbox.Root.Props,
-  'children' | 'className' | 'render' | 'style'
->
+export type CheckboxProps = Omit<CheckboxControlProps, 'aria-label' | 'aria-labelledby'> &
+  (
+    | { readonly 'aria-label'?: never; readonly label: string }
+    | { readonly 'aria-label': string; readonly label?: never }
+  )
 
-export function Checkbox(props: CheckboxProps): ReactElement {
+export function Checkbox({ label, ...props }: CheckboxProps): ReactElement {
+  if (label === undefined) {
+    return <CheckboxControl {...props} />
+  }
+
   return (
-    <BaseCheckbox.Root {...props} className={checkboxStyles}>
-      <BaseCheckbox.Indicator className={checkboxIndicatorStyles}>
-        <CheckboxIcon />
-      </BaseCheckbox.Indicator>
-    </BaseCheckbox.Root>
+    <label className={choiceLabelStyles}>
+      <CheckboxControl {...props} />
+      {label}
+    </label>
   )
 }

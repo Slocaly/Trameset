@@ -6,19 +6,20 @@ const meta = {
     defaultChecked: { control: 'boolean' },
     disabled: { control: 'boolean' },
     indeterminate: { control: 'boolean' },
+    label: { control: 'text' },
   },
   args: {
-    'aria-label': 'Strong yes',
     defaultChecked: false,
     disabled: false,
     indeterminate: false,
+    label: 'Strong yes',
   },
   component: Checkbox,
   parameters: {
     docs: {
       description: {
         component:
-          'A box that is on, off or mixed. Mixed is for a parent that selects a group of children. It always needs a label or an aria-label. It cannot be restyled.',
+          'A box that is on, off or mixed. Mixed is for a parent that selects a group of children. The label shows beside the box. Use aria-label instead of label only where the surrounding text already names it, such as a table row. It cannot be restyled.',
       },
     },
   },
