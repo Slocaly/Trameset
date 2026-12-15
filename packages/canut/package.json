@@ -5,6 +5,9 @@
   "type": "module",
   "exports": {
     "./button": "./src/components/Button/Button.tsx",
+    "./card": "./src/components/Card/Card.tsx",
+    "./card-description": "./src/components/Card/CardDescription.tsx",
+    "./card-title": "./src/components/Card/CardTitle.tsx",
     "./checkbox": "./src/components/Checkbox/Checkbox.tsx",
     "./dialog": "./src/components/Dialog/Dialog.tsx",
     "./field": "./src/components/Field/Field.tsx",
@@ -15,6 +18,7 @@
     "./radio-group": "./src/components/RadioGroup/RadioGroup.tsx",
     "./radio-option": "./src/components/RadioGroup/RadioOption.tsx",
     "./select": "./src/components/Select/Select.tsx",
+    "./separator": "./src/components/Separator/Separator.tsx",
     "./switch": "./src/components/Switch/Switch.tsx",
     "./theme.css": "./src/theme.css",
     "./tooltip": "./src/components/Tooltip/Tooltip.tsx"
