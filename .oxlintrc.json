@@ -116,6 +116,12 @@
       }
     },
     {
+      "files": ["packages/canut/src/components/Progress/Progress.tsx"],
+      "rules": {
+        "unicorn/no-null": "off"
+      }
+    },
+    {
       "files": ["packages/canut/src/no-overrides.test.ts"],
       "rules": {
         "import/max-dependencies": "off",

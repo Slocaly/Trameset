@@ -9,10 +9,12 @@ import type * as input from './components/Input/Input.tsx'
 import type * as menu from './components/Menu/Menu.tsx'
 import type * as menuItem from './components/Menu/MenuItem.tsx'
 import type * as popover from './components/Popover/Popover.tsx'
+import type * as progress from './components/Progress/Progress.tsx'
 import type * as radioGroup from './components/RadioGroup/RadioGroup.tsx'
 import type * as radioOption from './components/RadioGroup/RadioOption.tsx'
 import type * as select from './components/Select/Select.tsx'
 import type * as separator from './components/Separator/Separator.tsx'
+import type * as spinner from './components/Spinner/Spinner.tsx'
 import type * as switchControl from './components/Switch/Switch.tsx'
 import type * as tab from './components/Tabs/Tab.tsx'
 import type * as tabList from './components/Tabs/TabList.tsx'
@@ -36,6 +38,8 @@ type Exports =
   | (typeof select)[keyof typeof select]
   | (typeof switchControl)[keyof typeof switchControl]
   | (typeof tooltip)[keyof typeof tooltip]
+  | (typeof progress)[keyof typeof progress]
+  | (typeof spinner)[keyof typeof spinner]
   | (typeof tab)[keyof typeof tab]
   | (typeof tabList)[keyof typeof tabList]
   | (typeof tabPanel)[keyof typeof tabPanel]
@@ -72,9 +76,11 @@ describe('canut components', () => {
       './components/Input/Input.tsx',
       './components/Menu/Menu.tsx',
       './components/Popover/Popover.tsx',
+      './components/Progress/Progress.tsx',
       './components/RadioGroup/RadioGroup.tsx',
       './components/Select/Select.tsx',
       './components/Separator/Separator.tsx',
+      './components/Spinner/Spinner.tsx',
       './components/Switch/Switch.tsx',
       './components/Tabs/Tabs.tsx',
       './components/Tooltip/Tooltip.tsx',
