@@ -8,18 +8,23 @@ import type { ReactElement } from 'react'
 import { SelectCheckIcon } from './SelectCheckIcon.tsx'
 
 export interface SelectOptionProps {
+  readonly children: string
   readonly disabled?: boolean | undefined
-  readonly label: string
   readonly value: string
 }
 
-export function SelectOption({ disabled, label, value }: SelectOptionProps): ReactElement {
+export function SelectOption({ children, disabled, value }: SelectOptionProps): ReactElement {
   return (
-    <BaseSelect.Item className={selectOptionStyles} disabled={disabled} label={label} value={value}>
+    <BaseSelect.Item
+      className={selectOptionStyles}
+      disabled={disabled}
+      label={children}
+      value={value}
+    >
       <BaseSelect.ItemIndicator className={selectOptionIndicatorStyles}>
         <SelectCheckIcon />
       </BaseSelect.ItemIndicator>
-      <BaseSelect.ItemText className={selectOptionTextStyles}>{label}</BaseSelect.ItemText>
+      <BaseSelect.ItemText className={selectOptionTextStyles}>{children}</BaseSelect.ItemText>
     </BaseSelect.Item>
   )
 }

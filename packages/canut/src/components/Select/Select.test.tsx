@@ -1,18 +1,32 @@
 import { render, screen } from '@testing-library/react'
 import { Select } from './Select.tsx'
+import { SelectOption } from './SelectOption.tsx'
 import userEvent from '@testing-library/user-event'
 
-const options = [
-  { label: 'Strong yes', value: 'strong-yes' },
-  { label: 'Maybe', value: 'maybe' },
-  { disabled: true, label: 'No hire', value: 'no-hire' },
-]
+const onValueChange = vi.fn<(value: string) => void>()
+const options = (
+  <>
+    <SelectOption value="strong-yes">Strong yes</SelectOption>
+    <SelectOption value="maybe">Maybe</SelectOption>
+    <SelectOption disabled value="no-hire">
+      No hire
+    </SelectOption>
+  </>
+)
 
 describe('select', () => {
+  beforeEach(() => {
+    onValueChange.mockClear()
+  })
+
   it('is named by its aria-label and shows the placeholder', () => {
     expect.hasAssertions()
 
-    render(<Select aria-label="Decision" options={options} placeholder="Choose" />)
+    render(
+      <Select aria-label="Decision" placeholder="Choose">
+        {options}
+      </Select>,
+    )
 
     expect(screen.getByRole('combobox', { name: 'Decision' }).textContent).toContain('Choose')
   })
@@ -20,17 +34,30 @@ describe('select', () => {
   it('shows the label of the selected option', () => {
     expect.hasAssertions()
 
-    render(<Select aria-label="Decision" defaultValue="maybe" options={options} />)
+    render(
+      <Select aria-label="Decision" defaultValue="maybe">
+        {options}
+      </Select>,
+    )
 
     expect(screen.getByRole('combobox', { name: 'Decision' }).textContent).toContain('Maybe')
+  })
+})
+
+describe('select choosing', () => {
+  beforeEach(() => {
+    onValueChange.mockClear()
   })
 
   it('reports the chosen value', async () => {
     expect.hasAssertions()
 
     const user = userEvent.setup()
-    const onValueChange = vi.fn<(value: string) => void>()
-    render(<Select aria-label="Decision" onValueChange={onValueChange} options={options} />)
+    render(
+      <Select aria-label="Decision" onValueChange={onValueChange}>
+        {options}
+      </Select>,
+    )
     await user.click(screen.getByRole('combobox', { name: 'Decision' }))
     await user.click(await screen.findByRole('option', { name: 'Maybe' }))
 
@@ -41,8 +68,11 @@ describe('select', () => {
     expect.hasAssertions()
 
     const user = userEvent.setup()
-    const onValueChange = vi.fn<(value: string) => void>()
-    render(<Select aria-label="Decision" onValueChange={onValueChange} options={options} />)
+    render(
+      <Select aria-label="Decision" onValueChange={onValueChange}>
+        {options}
+      </Select>,
+    )
     await user.click(screen.getByRole('combobox', { name: 'Decision' }))
     await user.click(await screen.findByRole('option', { name: 'No hire' }))
 

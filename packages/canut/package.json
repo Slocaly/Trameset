@@ -12,6 +12,7 @@
     "./popover": "./src/components/Popover/Popover.tsx",
     "./radio-group": "./src/components/RadioGroup/RadioGroup.tsx",
     "./select": "./src/components/Select/Select.tsx",
+    "./select-option": "./src/components/Select/SelectOption.tsx",
     "./switch": "./src/components/Switch/Switch.tsx",
     "./theme.css": "./src/theme.css",
     "./tooltip": "./src/components/Tooltip/Tooltip.tsx"
