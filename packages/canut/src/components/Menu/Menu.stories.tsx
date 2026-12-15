@@ -2,21 +2,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button } from '@trameset/canut/button'
 import { Menu } from './Menu.tsx'
 import { MenuItem } from './MenuItem.tsx'
+import type { ReactElement } from 'react'
 
 const meta = {
   argTypes: {
-    children: { control: false },
     trigger: { control: false },
   },
   args: {
-    children: (
-      <>
-        <MenuItem>Rename</MenuItem>
-        <MenuItem>Duplicate</MenuItem>
-        <MenuItem disabled>Export</MenuItem>
-        <MenuItem variant="destructive">Delete</MenuItem>
-      </>
-    ),
     trigger: <Button variant="secondary">Actions</Button>,
   },
   component: Menu,
@@ -28,9 +20,17 @@ const meta = {
       },
     },
   },
+  render: (args): ReactElement => (
+    <Menu {...args}>
+      <MenuItem>Rename</MenuItem>
+      <MenuItem>Duplicate</MenuItem>
+      <MenuItem disabled>Export</MenuItem>
+      <MenuItem variant="destructive">Delete</MenuItem>
+    </Menu>
+  ),
   title: 'Menu',
 } satisfies Meta<typeof Menu>
 
 export default meta
 
-export const Playground: StoryObj<typeof meta> = {}
+export const Playground: StoryObj<typeof Menu> = {}

@@ -1,4 +1,7 @@
 import type * as button from './components/Button/Button.tsx'
+import type * as card from './components/Card/Card.tsx'
+import type * as cardDescription from './components/Card/CardDescription.tsx'
+import type * as cardTitle from './components/Card/CardTitle.tsx'
 import type * as checkbox from './components/Checkbox/Checkbox.tsx'
 import type * as dialog from './components/Dialog/Dialog.tsx'
 import type * as field from './components/Field/Field.tsx'
@@ -9,6 +12,7 @@ import type * as popover from './components/Popover/Popover.tsx'
 import type * as radioGroup from './components/RadioGroup/RadioGroup.tsx'
 import type * as radioOption from './components/RadioGroup/RadioOption.tsx'
 import type * as select from './components/Select/Select.tsx'
+import type * as separator from './components/Separator/Separator.tsx'
 import type * as switchControl from './components/Switch/Switch.tsx'
 import type * as tooltip from './components/Tooltip/Tooltip.tsx'
 
@@ -28,6 +32,10 @@ type Exports =
   | (typeof select)[keyof typeof select]
   | (typeof switchControl)[keyof typeof switchControl]
   | (typeof tooltip)[keyof typeof tooltip]
+  | (typeof card)[keyof typeof card]
+  | (typeof cardDescription)[keyof typeof cardDescription]
+  | (typeof cardTitle)[keyof typeof cardTitle]
+  | (typeof separator)[keyof typeof separator]
 
 type AcceptingOverrides<Export> = Export extends (props: infer Props) => unknown
   ? Overrides & keyof Props extends never
@@ -49,6 +57,7 @@ describe('canut components', () => {
 
     expect(componentFiles).toStrictEqual([
       './components/Button/Button.tsx',
+      './components/Card/Card.tsx',
       './components/Checkbox/Checkbox.tsx',
       './components/Dialog/Dialog.tsx',
       './components/Field/Field.tsx',
@@ -57,6 +66,7 @@ describe('canut components', () => {
       './components/Popover/Popover.tsx',
       './components/RadioGroup/RadioGroup.tsx',
       './components/Select/Select.tsx',
+      './components/Separator/Separator.tsx',
       './components/Switch/Switch.tsx',
       './components/Tooltip/Tooltip.tsx',
     ])

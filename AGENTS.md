@@ -33,6 +33,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - Compose as much as possible: a component that holds a list takes its items as children, such as `<Menu><MenuItem>Rename</MenuItem></Menu>`, never an array prop such as `options` or `actions`. Each item is a public component with its own `exports` entry. The one exception is Select, which takes an `options` array because a closed select can only show the label of its chosen option when it has the list.
 - A part that only one component uses and that is rendered once is written inside that component, not in a file of its own. When lint's JSX depth limit is in the way, put the JSX in a variable above the `return`.
 - Storybook is the gallery. Every component has exactly one story, named `Playground`, with controls for its variants and states. Never add a story per variant.
+- A story that needs children writes them in a `render` function, never in `args`, so that the code shown in the docs is the JSX a developer would write and not a fragment.
 - Keep Tailwind class strings and cva definitions in a `<Name>.styles.ts` file next to the component, never in the component file. Export one named constant per element, such as `checkboxStyles` and `checkboxIndicatorStyles`, never one object holding several.
 - Canut has no barrel file. Import each component by its own path, such as `@trameset/canut/button`, and add a line to the package's `exports` for each new component.
 
@@ -44,3 +45,4 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 
 - Run tests with happy-dom. Use jsdom only for a test that happy-dom cannot run, and explain why in the pull request.
 - Vitest globals are on: never import `describe`, `it`, `expect` or `vi` from `vitest`. Use `userEvent`, never `fireEvent`.
+- Query by role, label or text. Never reach into the DOM with `container` or `querySelector`. Do not test that a variant has different classes: a test must check something a user can see or do.
