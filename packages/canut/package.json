@@ -5,7 +5,9 @@
   "type": "module",
   "exports": {
     "./button": "./src/button.tsx",
+    "./checkbox": "./src/checkbox.tsx",
     "./input": "./src/input.tsx",
+    "./switch": "./src/switch.tsx",
     "./theme.css": "./src/theme.css"
   },
   "scripts": {

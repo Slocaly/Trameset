@@ -1,9 +1,15 @@
 import type * as button from './button.tsx'
+import type * as checkbox from './checkbox.tsx'
 import type * as input from './input.tsx'
+import type * as switchControl from './switch.tsx'
 
 type Overrides = 'className' | 'style'
 
-type Exports = (typeof button)[keyof typeof button] | (typeof input)[keyof typeof input]
+type Exports =
+  | (typeof button)[keyof typeof button]
+  | (typeof checkbox)[keyof typeof checkbox]
+  | (typeof input)[keyof typeof input]
+  | (typeof switchControl)[keyof typeof switchControl]
 
 type AcceptingOverrides<Export> = Export extends (props: infer Props) => unknown
   ? Overrides & keyof Props extends never
@@ -21,7 +27,12 @@ describe('canut components', () => {
 
     expectTypeOf<AcceptingOverrides<Exports>>().toBeNever()
 
-    expect(componentFiles).toStrictEqual(['./button.tsx', './input.tsx'])
+    expect(componentFiles).toStrictEqual([
+      './button.tsx',
+      './checkbox.tsx',
+      './input.tsx',
+      './switch.tsx',
+    ])
   })
 
   it('each have a story', () => {
