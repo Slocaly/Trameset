@@ -128,10 +128,11 @@ Unrelated global skills and tools are switched off for this project.
 ### 3. Agent setup
 
 - [x] Short `AGENTS.md`, read by every agent, with `CLAUDE.md` importing it for Claude Code
-- [ ] Hooks and permissions
-- [ ] Sandbox that blocks access to your personal GitHub credentials
+- [x] Hooks and permissions
+- [x] No access to your personal GitHub credentials: your `gh` login is removed, reads go through the bot, and the SSH route is closed
+- [ ] Operating system sandbox and a managed-settings file the agent cannot edit. Deferred until there is a feature to protect. It needs a one-time `sudo` install and could break tooling, so it is tried carefully. Until then, the permission rules stop mistakes but not a determined bypass.
 
-**Done when:** the agent can't finish with a failing check or act as you on GitHub. Until then, the gate relies partly on the agent behaving, because it runs on your Mac.
+**Done when:** the agent can't finish with a failing check or act as you on GitHub. The first part is done. The second is enforced by the missing credentials and your branch rules, and fully only once the sandbox is in.
 
 ### 4. Skill loop
 
