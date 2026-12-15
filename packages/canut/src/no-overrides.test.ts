@@ -33,4 +33,16 @@ describe('canut components', () => {
       componentFiles.map((file) => file.replace('.tsx', '.stories.tsx')),
     )
   })
+
+  it('have one Playground story each, with no story per variant', () => {
+    expect.hasAssertions()
+
+    const modules = Object.values(
+      import.meta.glob<Record<string, unknown>>('./*.stories.tsx', { eager: true }),
+    )
+
+    expect(modules.map((storyModule) => Object.keys(storyModule).toSorted())).toStrictEqual(
+      modules.map(() => ['Playground', 'default']),
+    )
+  })
 })
