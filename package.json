@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "turbo run dev",
+    "storybook": "pnpm --filter @trameset/canut storybook",
     "build": "turbo run build",
     "test": "turbo run test",
     "lint": "oxlint",
