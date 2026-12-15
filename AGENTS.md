@@ -11,6 +11,7 @@ Interview companion app: a local-first React single-page app in a pnpm and Turbo
 - Run `pnpm check` before pushing. It must pass.
 - Start commit messages and pull request titles with one emoji.
 - Never print, copy or commit credentials.
+- Do not add a check for something an existing control already guarantees. Name the control that covers it instead.
 - When a review asks for a change, fix it and add what prevents the mistake: a lint rule first, then a line in this file, then a skill.
 
 ## Skills
@@ -19,6 +20,16 @@ Interview companion app: a local-first React single-page app in a pnpm and Turbo
 - A skill is a plugin folder: `.claude/skills/<name>/` holds `.claude-plugin/plugin.json`, `skills/<name>/SKILL.md` and `evals/`, where each case has a `prompt.md` and a `graders/` folder.
 - Every month, run `pnpm skills:report`. Ignore skills that are not in `.claude/skills/`. Delete each project skill with no use in the last 30 days, and re-run `pnpm skills:eval <name>` on the others. Delete any that no longer beat the baseline. Then run `pnpm skills:cleaned`; a reminder appears at the start of a session once a month has passed.
 - Run `pnpm skills:eval <name>`. It fails unless the skill beats the same run without it. It uses your plan's usage, with a ceiling of 2 USD of list price. It is tied to Claude Code; `docs/HARNESS.md` lists everything that is.
+
+## Canut
+
+Canut is the design system. It lives in `packages/canut`, as the package `@trameset/canut`.
+
+- Every change under `packages/canut` needs the owner's direct approval, permanently. Never turn on auto-merge for it, and never remove it from `.github/CODEOWNERS`.
+- Canut cannot be overridden. No component accepts a `className` or `style` prop.
+- Canut has no layout components, such as a grid or flex container, for now. `apps/web` lays itself out with Tailwind classes that use Canut's tokens.
+- Variants are built with cva. Components are styled with Tailwind from Canut's own tokens, on top of Base UI primitives.
+- Storybook is the gallery. Every component has a story.
 
 ## Code style
 

@@ -1,1 +1,16 @@
 * @Slocaly
+/packages/canut/ @Slocaly
+/.github/ @Slocaly
+/.claude/ @Slocaly
+/AGENTS.md @Slocaly
+/CLAUDE.md @Slocaly
+package.json @Slocaly
+/pnpm-lock.yaml @Slocaly
+/pnpm-workspace.yaml @Slocaly
+tsconfig*.json @Slocaly
+.oxlintrc*.json @Slocaly
+/.oxfmtrc.json @Slocaly
+vite.config.ts @Slocaly
+vitest.config.ts @Slocaly
+/turbo.json @Slocaly
+/knip.json @Slocaly
