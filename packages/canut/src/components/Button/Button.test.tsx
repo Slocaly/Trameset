@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { Button } from './Button.tsx'
+import { createElement } from 'react'
 import userEvent from '@testing-library/user-event'
 
 describe('button', () => {
@@ -43,5 +44,18 @@ describe('button', () => {
     const classNames = new Set(buttons.map((button) => button.getAttribute('class')))
 
     expect(classNames.size).toBe(buttons.length)
+  })
+})
+
+describe('button as an element', () => {
+  it('renders the given element with the button content', () => {
+    expect.hasAssertions()
+
+    const link = createElement('a', { href: '/interviews' })
+    render(<Button as={link}>Interviews</Button>)
+
+    expect(screen.getByRole('link', { name: 'Interviews' }).getAttribute('href')).toBe(
+      '/interviews',
+    )
   })
 })
