@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { Button } from './Button.tsx'
+import { createElement } from 'react'
 import userEvent from '@testing-library/user-event'
 
 describe('button', () => {
@@ -46,15 +47,12 @@ describe('button', () => {
   })
 })
 
-describe('button as a link', () => {
-  it('renders a link when rendered as an anchor', () => {
+describe('button as an element', () => {
+  it('renders the given element with the button content', () => {
     expect.hasAssertions()
 
-    render(
-      <Button as="a" href="/interviews">
-        Interviews
-      </Button>,
-    )
+    const link = createElement('a', { href: '/interviews' })
+    render(<Button as={link}>Interviews</Button>)
 
     expect(screen.getByRole('link', { name: 'Interviews' }).getAttribute('href')).toBe(
       '/interviews',

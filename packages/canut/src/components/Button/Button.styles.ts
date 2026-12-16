@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 const buttonStyles = cva(
-  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50',
   {
     defaultVariants: { size: 'md', variant: 'primary' },
     variants: {
@@ -11,9 +11,9 @@ const buttonStyles = cva(
         sm: 'h-8 px-3 text-sm',
       },
       variant: {
-        ghost: 'text-fg not-data-[disabled]:hover:bg-line',
-        primary: 'bg-accent text-on-accent not-data-[disabled]:hover:bg-accent-hover',
-        secondary: 'border border-line-strong bg-surface text-fg not-data-[disabled]:hover:bg-line',
+        ghost: 'text-fg not-disabled:hover:bg-line',
+        primary: 'bg-accent text-on-accent not-disabled:hover:bg-accent-hover',
+        secondary: 'border border-line-strong bg-surface text-fg not-disabled:hover:bg-line',
       },
     },
   },
