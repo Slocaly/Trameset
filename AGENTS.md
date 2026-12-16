@@ -44,5 +44,6 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 ## Testing
 
 - Run tests with happy-dom. Use jsdom only for a test that happy-dom cannot run, and explain why in the pull request.
+- A test file named `*.a11y.test.tsx` runs in jsdom, the others in happy-dom. `src/stories.a11y.test.tsx` renders the `Playground` story of every Canut component and fails on any axe violation, so a new story is checked without a line to add. It cannot check color contrast, which needs a real browser: the theme test covers the token pairs.
 - Vitest globals are on: never import `describe`, `it`, `expect` or `vi` from `vitest`. Use `userEvent`, never `fireEvent`.
 - Query by role, label or text. Never reach into the DOM with `container` or `querySelector`. Do not test that a variant has different classes: a test must check something a user can see or do.
