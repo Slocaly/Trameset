@@ -45,3 +45,19 @@ describe('button', () => {
     expect(classNames.size).toBe(buttons.length)
   })
 })
+
+describe('button as a link', () => {
+  it('renders a link when rendered as an anchor', () => {
+    expect.hasAssertions()
+
+    render(
+      <Button as="a" href="/interviews">
+        Interviews
+      </Button>,
+    )
+
+    expect(screen.getByRole('link', { name: 'Interviews' }).getAttribute('href')).toBe(
+      '/interviews',
+    )
+  })
+})
