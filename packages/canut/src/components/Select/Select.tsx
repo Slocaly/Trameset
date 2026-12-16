@@ -1,12 +1,12 @@
+import type { ComponentProps, ReactElement } from 'react'
 import { Select as BaseSelect } from '@base-ui/react/select'
-import type { ReactElement } from 'react'
 import { SelectOption } from './SelectOption.tsx'
 import type { SelectOptionProps } from './SelectOption.tsx'
 import { SelectPopup } from './SelectPopup.tsx'
 import { SelectTrigger } from './SelectTrigger.tsx'
 import { useCallback } from 'react'
 
-export interface SelectProps {
+export interface SelectProps extends Pick<ComponentProps<'select'>, 'required'> {
   readonly 'aria-label': string
   readonly defaultValue?: string | undefined
   readonly disabled?: boolean | undefined
@@ -14,8 +14,6 @@ export interface SelectProps {
   readonly onValueChange?: ((value: string) => void) | undefined
   readonly options: readonly SelectOptionProps[]
   readonly placeholder?: string | undefined
-  readonly readOnly?: boolean | undefined
-  readonly required?: boolean | undefined
   readonly value?: string | undefined
 }
 
