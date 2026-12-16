@@ -4,7 +4,15 @@ import type { ReactElement } from 'react'
 
 export type SwitchProps = Omit<
   BaseSwitch.Root.Props,
-  'aria-label' | 'aria-labelledby' | 'children' | 'className' | 'render' | 'style'
+  | 'aria-label'
+  | 'aria-labelledby'
+  | 'children'
+  | 'className'
+  | 'form'
+  | 'nativeButton'
+  | 'render'
+  | 'style'
+  | 'uncheckedValue'
 > &
   (
     | { readonly 'aria-label'?: never; readonly label: string }

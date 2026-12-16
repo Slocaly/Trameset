@@ -5,13 +5,13 @@ import type { ReactElement } from 'react'
 
 export type CheckboxControlProps = Omit<
   BaseCheckbox.Root.Props,
-  'children' | 'className' | 'render' | 'style'
+  'children' | 'className' | 'form' | 'nativeButton' | 'render' | 'style' | 'uncheckedValue'
 >
 
 export function CheckboxControl(props: CheckboxControlProps): ReactElement {
   return (
     <BaseCheckbox.Root {...props} className={checkboxStyles}>
-      <BaseCheckbox.Indicator className={checkboxIndicatorStyles}>
+      <BaseCheckbox.Indicator className={checkboxIndicatorStyles} keepMounted>
         <CheckboxIcon />
       </BaseCheckbox.Indicator>
     </BaseCheckbox.Root>
