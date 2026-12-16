@@ -5,7 +5,14 @@ import { useId } from 'react'
 
 export type RadioGroupProps = Omit<
   BaseRadioGroup.Props,
-  'aria-labelledby' | 'className' | 'defaultValue' | 'onValueChange' | 'render' | 'style' | 'value'
+  | 'aria-labelledby'
+  | 'className'
+  | 'defaultValue'
+  | 'form'
+  | 'onValueChange'
+  | 'render'
+  | 'style'
+  | 'value'
 > & {
   readonly children: ReactNode
   readonly defaultValue?: string | undefined
