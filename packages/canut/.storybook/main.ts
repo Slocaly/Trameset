@@ -6,7 +6,8 @@ const config: StorybookConfig = {
   addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
   core: { disableTelemetry: true },
   framework: '@storybook/react-vite',
-  stories: ['../src/**/*.stories.tsx'],
+  staticDirs: ['./public'],
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.tsx'],
   viteFinal: (viteConfig) => mergeConfig(viteConfig, { plugins: [tailwindcss()] }),
 }
 
