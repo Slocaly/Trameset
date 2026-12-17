@@ -23,7 +23,10 @@ const preview: Preview = {
     },
   },
   initialGlobals: { theme: 'light' },
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    options: { storySort: { order: ['Introduction'] } },
+  },
   tags: ['autodocs'],
 }
 
