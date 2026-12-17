@@ -13,7 +13,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Triggers an action. Use primary for the one main action on a screen, secondary for the others and ghost for quiet actions. Pick the size from the three on offer. It cannot be restyled.',
+          'Triggers an action. Use primary for the one main action on a screen, secondary for the others and ghost for quiet actions. Pick the size from the three on offer. Pass an element to as, such as a router Link, to render a link that looks like a button. It cannot be restyled.',
       },
     },
   },
