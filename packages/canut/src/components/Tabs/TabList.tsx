@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react'
+import { tabIndicatorStyles, tabListStyles } from './TabList.styles.ts'
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
-import { tabListStyles } from './TabList.styles.ts'
 
 export interface TabListProps {
   readonly 'aria-label': string
@@ -11,6 +11,7 @@ export function TabList({ 'aria-label': ariaLabel, children }: TabListProps): Re
   return (
     <BaseTabs.List aria-label={ariaLabel} className={tabListStyles}>
       {children}
+      <BaseTabs.Indicator className={tabIndicatorStyles} />
     </BaseTabs.List>
   )
 }
