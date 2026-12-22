@@ -6,7 +6,11 @@ import { selectPositionerStyles } from './SelectPopup.styles.ts'
 export function SelectPopup({ children }: { readonly children: ReactNode }): ReactElement {
   return (
     <BaseSelect.Portal>
-      <BaseSelect.Positioner className={selectPositionerStyles} sideOffset={4}>
+      <BaseSelect.Positioner
+        className={selectPositionerStyles}
+        sideOffset={4}
+        alignItemWithTrigger={false}
+      >
         <SelectSurface>{children}</SelectSurface>
       </BaseSelect.Positioner>
     </BaseSelect.Portal>
