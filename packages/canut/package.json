@@ -13,7 +13,6 @@
     "./empty-state": "./src/components/EmptyState/EmptyState.tsx",
     "./empty-state-description": "./src/components/EmptyState/EmptyStateDescription.tsx",
     "./empty-state-title": "./src/components/EmptyState/EmptyStateTitle.tsx",
-    "./field": "./src/components/Field/Field.tsx",
     "./input": "./src/components/Input/Input.tsx",
     "./loading-state": "./src/components/LoadingState/LoadingState.tsx",
     "./menu": "./src/components/Menu/Menu.tsx",

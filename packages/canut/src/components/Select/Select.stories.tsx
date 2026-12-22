@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Chooses one option from a list that opens on press. Use a radio group instead when there are only a few options. It needs an aria-label, or a Field around it for a visible label. It cannot be restyled.',
+          'Chooses one option from a list that opens on press. Use a radio group instead when there are only a few options. It needs a label or an aria-label. It cannot be restyled.',
       },
     },
   },
