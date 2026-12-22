@@ -7,7 +7,6 @@ import type * as dialog from './components/Dialog/Dialog.tsx'
 import type * as emptyState from './components/EmptyState/EmptyState.tsx'
 import type * as emptyStateDescription from './components/EmptyState/EmptyStateDescription.tsx'
 import type * as emptyStateTitle from './components/EmptyState/EmptyStateTitle.tsx'
-import type * as field from './components/Field/Field.tsx'
 import type * as input from './components/Input/Input.tsx'
 import type * as loadingState from './components/LoadingState/LoadingState.tsx'
 import type * as menu from './components/Menu/Menu.tsx'
@@ -33,7 +32,6 @@ type Exports =
   | (typeof button)[keyof typeof button]
   | (typeof checkbox)[keyof typeof checkbox]
   | (typeof dialog)[keyof typeof dialog]
-  | (typeof field)[keyof typeof field]
   | (typeof input)[keyof typeof input]
   | (typeof menu)[keyof typeof menu]
   | (typeof menuItem)[keyof typeof menuItem]
@@ -77,7 +75,6 @@ const EXPECTED_COMPONENT_FILES = [
   './components/Checkbox/Checkbox.tsx',
   './components/Dialog/Dialog.tsx',
   './components/EmptyState/EmptyState.tsx',
-  './components/Field/Field.tsx',
   './components/Input/Input.tsx',
   './components/LoadingState/LoadingState.tsx',
   './components/Menu/Menu.tsx',
