@@ -19,7 +19,7 @@ interface StoryModule {
   readonly Playground: Story
 }
 
-const OPEN_ON_RENDER = new Set(['Dialog', 'Menu', 'Popover', 'Tooltip'])
+const OPEN_ON_RENDER = new Set(['Dialog', 'Menu', 'Tooltip'])
 
 type Decorator = (Inner: ComponentType) => ReactElement
 

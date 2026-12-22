@@ -12,7 +12,6 @@ import type * as input from './components/Input/Input.tsx'
 import type * as loadingState from './components/LoadingState/LoadingState.tsx'
 import type * as menu from './components/Menu/Menu.tsx'
 import type * as menuItem from './components/Menu/MenuItem.tsx'
-import type * as popover from './components/Popover/Popover.tsx'
 import type * as progress from './components/Progress/Progress.tsx'
 import type * as radioGroup from './components/RadioGroup/RadioGroup.tsx'
 import type * as radioOption from './components/RadioGroup/RadioOption.tsx'
@@ -37,7 +36,6 @@ type Exports =
   | (typeof input)[keyof typeof input]
   | (typeof menu)[keyof typeof menu]
   | (typeof menuItem)[keyof typeof menuItem]
-  | (typeof popover)[keyof typeof popover]
   | (typeof radioGroup)[keyof typeof radioGroup]
   | (typeof radioOption)[keyof typeof radioOption]
   | (typeof select)[keyof typeof select]
@@ -81,7 +79,6 @@ const EXPECTED_COMPONENT_FILES = [
   './components/Input/Input.tsx',
   './components/LoadingState/LoadingState.tsx',
   './components/Menu/Menu.tsx',
-  './components/Popover/Popover.tsx',
   './components/Progress/Progress.tsx',
   './components/RadioGroup/RadioGroup.tsx',
   './components/Select/Select.tsx',
