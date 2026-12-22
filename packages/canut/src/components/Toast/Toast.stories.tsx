@@ -6,25 +6,35 @@ import { ToastProvider } from './Toast.tsx'
 import { useCallback } from 'react'
 import { useToast } from './use-toast.ts'
 
-function ToastDemo({ description, title, variant }: ToastOptions): ReactElement {
+function ToastDemo({ description, title }: Omit<ToastOptions, 'variant'>): ReactElement {
   const { show } = useToast()
-  const handleClick = useCallback(() => {
-    show({ description, title, variant })
-  }, [description, show, title, variant])
+  const handleDefault = useCallback(() => {
+    show({ description, title, variant: 'default' })
+  }, [description, show, title])
+  const handleSuccess = useCallback(() => {
+    show({ description, title, variant: 'success' })
+  }, [description, show, title])
+  const handleDanger = useCallback(() => {
+    show({ description, title, variant: 'danger' })
+  }, [description, show, title])
 
-  return <Button onClick={handleClick}>Show toast</Button>
+  return (
+    <div className="flex gap-2">
+      <Button onClick={handleDefault}>Default toast</Button>
+      <Button onClick={handleSuccess}>Success toast</Button>
+      <Button onClick={handleDanger}>Danger toast</Button>
+    </div>
+  )
 }
 
 const meta = {
   argTypes: {
     description: { control: 'text' },
     title: { control: 'text' },
-    variant: { control: 'inline-radio', options: ['default', 'success', 'danger'] },
   },
   args: {
     description: 'Notes are kept for 30 days.',
     title: 'Interview saved',
-    variant: 'default',
   },
   component: ToastDemo,
   decorators: [
@@ -38,7 +48,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A short message about something that just happened, shown in the corner for a few seconds. Put one ToastProvider around the app, then call show from useToast with a title, an optional description and a variant. The message is announced politely by screen readers and has a close button, so keep it to information the user does not need to act on. It cannot be restyled.',
+          'A short message about something that just happened, shown at the bottom center for a few seconds and stacked when there are several. Put one ToastProvider around the app, then call show from useToast with a title, an optional description and a variant: default, success or danger. The message is announced politely by screen readers and has a close button, so keep it to information the user does not need to act on. It cannot be restyled.',
       },
     },
   },
