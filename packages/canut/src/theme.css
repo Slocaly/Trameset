@@ -7,7 +7,7 @@
   --color-surface-muted: #eef1f6;
   --color-line: #e3e8ef;
   --color-line-strong: #7d8ba0;
-  --color-scrim: rgb(11 36 71 / 0.5);
+  --color-scrim: rgb(0 0 0 / 0.75);
   --color-fg: #111827;
   --color-fg-muted: #566580;
   --color-accent: #0b2447;
@@ -69,7 +69,7 @@
   --color-surface-muted: #17233b;
   --color-line: #22304a;
   --color-line-strong: #6b7f9e;
-  --color-scrim: rgb(0 0 0 / 0.6);
+  --color-scrim: rgb(0 0 0 / 0.8);
   --color-fg: #eef2f8;
   --color-fg-muted: #a3b0c5;
   --color-accent: #6fa1e6;
