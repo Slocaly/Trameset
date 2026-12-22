@@ -17,7 +17,6 @@
     "./loading-state": "./src/components/LoadingState/LoadingState.tsx",
     "./menu": "./src/components/Menu/Menu.tsx",
     "./menu-item": "./src/components/Menu/MenuItem.tsx",
-    "./popover": "./src/components/Popover/Popover.tsx",
     "./progress": "./src/components/Progress/Progress.tsx",
     "./radio-group": "./src/components/RadioGroup/RadioGroup.tsx",
     "./radio-option": "./src/components/RadioGroup/RadioOption.tsx",
