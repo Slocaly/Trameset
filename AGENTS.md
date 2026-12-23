@@ -37,6 +37,13 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - Keep Tailwind class strings and cva definitions in a `<Name>.styles.ts` file next to the component, never in the component file. Export one named constant per element, such as `checkboxStyles` and `checkboxIndicatorStyles`, never one object holding several.
 - Canut has no barrel file. Import each component by its own path, such as `@trameset/canut/button`, and add a line to the package's `exports` for each new component.
 
+## Web app
+
+- Routing is file-based with TanStack Router: one file per route in `apps/web/src/routes`, with its page component in the same file. `routeTree.gen.ts` is generated and committed: never edit it.
+- In `apps/web`, split a component into files instead of holding JSX in variables above the `return`. Several components in one file are not a fix for lint's JSX depth limit.
+- In `apps/web`, import across folders with `#src/...`, never with `../`.
+- Translations live in `apps/web/src/i18n/<language>.json`. Every visible string goes through them.
+
 ## Code style
 
 - Write no comments at all, in any file: source, tests, scripts, config and CI workflows. Make names and structure explain the code.
@@ -46,4 +53,5 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - Run tests with happy-dom. Use jsdom only for a test that happy-dom cannot run, and explain why in the pull request.
 - A test file named `*.a11y.test.tsx` runs in jsdom, the others in happy-dom. `src/stories.a11y.test.tsx` renders the `Playground` story of every Canut component and fails on any axe violation, so a new story is checked without a line to add. It cannot check color contrast, which needs a real browser: the theme test covers the token pairs.
 - Vitest globals are on: never import `describe`, `it`, `expect` or `vi` from `vitest`. Use `userEvent`, never `fireEvent`.
+- In `apps/web`, assert visibility with `toBeVisible()`, never `toBeDefined()`.
 - Query by role, label or text. Never reach into the DOM with `container` or `querySelector`. Do not test that a variant has different classes: a test must check something a user can see or do.

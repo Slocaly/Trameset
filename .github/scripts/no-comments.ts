@@ -10,7 +10,7 @@ const TEXT_FORMATS = [
   { comment: /\/\*/u, file: /\.css$/u },
   { comment: /<!--/u, file: /\.(?:html|svg)$/u },
 ]
-const GENERATED_FILE = /(?:^|\/)pnpm-lock\.yaml$/u
+const GENERATED_FILE = /(?:^|\/)(?:pnpm-lock\.yaml|routeTree\.gen\.ts)$/u
 const START_OF_FILE = 0
 const FIRST_LINE = 1
 
