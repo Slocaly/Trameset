@@ -1,0 +1,20 @@
+{
+  "nav": {
+    "home": "Trameset home",
+    "interviews": "My interviews",
+    "label": "Main navigation",
+    "questions": "My questions",
+    "settings": "Settings"
+  },
+  "pages": {
+    "interviews": {
+      "title": "My interviews"
+    },
+    "questions": {
+      "title": "My questions"
+    },
+    "settings": {
+      "title": "Settings"
+    }
+  }
+}

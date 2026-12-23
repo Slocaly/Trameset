@@ -1,4 +1,4 @@
-import type { fr } from './fr.ts'
+import type fr from './fr.json'
 
 declare module 'i18next' {
   interface CustomTypeOptions {

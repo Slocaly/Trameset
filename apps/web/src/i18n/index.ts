@@ -1,9 +1,10 @@
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { createInstance } from 'i18next'
-import { en } from './en.ts'
-import { fr } from './fr.ts'
+import en from './en.json'
+import fr from './fr.json'
 import { initReactI18next } from 'react-i18next'
 
+const english: typeof fr = en
 const i18n = createInstance()
 
 const initialization = i18n
@@ -13,7 +14,7 @@ const initialization = i18n
     fallbackLng: 'fr',
     initAsync: false,
     interpolation: { escapeValue: false },
-    resources: { en: { translation: en }, fr: { translation: fr } },
+    resources: { en: { translation: english }, fr: { translation: fr } },
     supportedLngs: ['fr', 'en'],
   })
 
