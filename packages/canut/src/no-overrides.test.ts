@@ -16,6 +16,9 @@ import type * as radioGroup from './components/RadioGroup/RadioGroup.tsx'
 import type * as radioOption from './components/RadioGroup/RadioOption.tsx'
 import type * as select from './components/Select/Select.tsx'
 import type * as separator from './components/Separator/Separator.tsx'
+import type * as sidebar from './components/Sidebar/Sidebar.tsx'
+import type * as sidebarFooter from './components/Sidebar/SidebarFooter.tsx'
+import type * as sidebarItem from './components/Sidebar/SidebarItem.tsx'
 import type * as spinner from './components/Spinner/Spinner.tsx'
 import type * as switchControl from './components/Switch/Switch.tsx'
 import type * as tab from './components/Tabs/Tab.tsx'
@@ -54,6 +57,9 @@ type Exports =
   | (typeof cardDescription)[keyof typeof cardDescription]
   | (typeof cardTitle)[keyof typeof cardTitle]
   | (typeof separator)[keyof typeof separator]
+  | (typeof sidebar)[keyof typeof sidebar]
+  | (typeof sidebarFooter)[keyof typeof sidebarFooter]
+  | (typeof sidebarItem)[keyof typeof sidebarItem]
 
 type AcceptingOverrides<Export> = Export extends (props: infer Props) => unknown
   ? Overrides & keyof Props extends never
@@ -80,6 +86,7 @@ const EXPECTED_COMPONENT_FILES = [
   './components/RadioGroup/RadioGroup.tsx',
   './components/Select/Select.tsx',
   './components/Separator/Separator.tsx',
+  './components/Sidebar/Sidebar.tsx',
   './components/Spinner/Spinner.tsx',
   './components/Switch/Switch.tsx',
   './components/Tabs/Tabs.tsx',
