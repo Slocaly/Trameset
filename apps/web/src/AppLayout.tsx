@@ -5,6 +5,7 @@ import { Sidebar } from '@trameset/canut/sidebar'
 import { SidebarFooter } from '@trameset/canut/sidebar-footer'
 import { SidebarItem } from '@trameset/canut/sidebar-item'
 import { createElement } from 'react'
+import logoUrl from './assets/trameset-logo.svg'
 import { useTranslation } from 'react-i18next'
 
 const interviewsLink = createElement(Link, { to: '/interviews' })
@@ -17,7 +18,7 @@ export function AppLayout(): JSX.Element {
   const logo = (
     <div className="mb-4 px-3 py-2">
       <Link aria-label={translate('nav.home')} to="/">
-        <span className="text-lg font-semibold">Trameset</span>
+        <img alt="" className="h-8 w-auto" src={logoUrl} />
       </Link>
     </div>
   )
