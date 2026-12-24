@@ -23,7 +23,7 @@ const meta = {
   component: BottomNav,
   decorators: [
     (Story): ReactElement => (
-      <div className="w-96">
+      <div className="w-96 bg-canvas p-2">
         <Story />
       </div>
     ),
@@ -32,7 +32,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'The main navigation for small screens, a row of items that share the width it is given. Put BottomNavItems in it, each with an icon before its label, so three to five items fit. An item is a link by default, or any element passed to `as`, such as a router link. The item whose link has `aria-current="page"` is highlighted. It cannot be restyled.',
+          'The main navigation for small screens, a rounded, floating row of items that share the width it is given, with a margin around it so it sits off the screen edges. Pin it to the bottom of the screen where it is used. Put BottomNavItems in it, each with an icon before its label, so three to five items fit. An item is a link by default, or any element passed to `as`, such as a router link. The item whose link has `aria-current="page"` is highlighted. It cannot be restyled.',
       },
     },
   },
