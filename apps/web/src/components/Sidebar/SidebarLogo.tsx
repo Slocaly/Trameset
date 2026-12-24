@@ -1,5 +1,7 @@
 import type { JSX } from 'react'
 import { Link } from '@tanstack/react-router'
+import logoDarkUrl from './trameset-logo-dark.svg'
+import logoUrl from './trameset-logo.svg'
 import { useTranslation } from 'react-i18next'
 
 export function SidebarLogo(): JSX.Element {
@@ -8,7 +10,8 @@ export function SidebarLogo(): JSX.Element {
   return (
     <div className="mb-4 px-3 py-2">
       <Link aria-label={translate('nav.home')} to="/">
-        <span className="text-lg font-semibold">Trameset</span>
+        <img alt="" className="h-8 w-auto dark:hidden" src={logoUrl} />
+        <img alt="" className="hidden h-8 w-auto dark:block" src={logoDarkUrl} />
       </Link>
     </div>
   )
