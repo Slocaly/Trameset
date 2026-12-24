@@ -13,6 +13,7 @@
     "vitest",
     "node"
   ],
+  "ignorePatterns": ["**/routeTree.gen.ts"],
   "options": {
     "typeAware": true,
     "denyWarnings": true
@@ -72,6 +73,12 @@
     "vitest/require-top-level-describe": "off"
   },
   "overrides": [
+    {
+      "files": ["apps/web/src/routes/**"],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    },
     {
       "files": [".claude/scripts/**", ".claude/hooks/**", ".github/scripts/**"],
       "env": {

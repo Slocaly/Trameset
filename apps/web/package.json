@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#src/*": "./src/*"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,15 +14,23 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@tanstack/react-router": "^1.171.0",
+    "i18next": "^27.2.16",
+    "i18next-browser-languagedetector": "^8.3.2",
+    "lucide-react": "^1.95.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.4"
   },
   "devDependencies": {
     "@babel/core": "^8.1.5",
     "@rolldown/plugin-babel": "^0.3.1",
     "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/router-plugin": "^1.170.1",
     "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@trameset/canut": "workspace:*",
     "@types/babel__core": "^7.20.5",
     "@types/node": "^26.6.6",
