@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc -b",
+    "lint": "oxlint -c ../../.oxlintrc.json",
     "test": "vitest run",
     "preview": "vite preview"
   },
