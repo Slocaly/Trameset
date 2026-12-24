@@ -11,6 +11,13 @@ const meta = {
   },
   args: { defaultValue: 'notes' },
   component: Tabs,
+  decorators: [
+    (Story): ReactElement => (
+      <div className="w-96">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
     docs: {
       description: {

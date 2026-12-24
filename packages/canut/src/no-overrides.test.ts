@@ -7,12 +7,10 @@ import type * as dialog from './components/Dialog/Dialog.tsx'
 import type * as emptyState from './components/EmptyState/EmptyState.tsx'
 import type * as emptyStateDescription from './components/EmptyState/EmptyStateDescription.tsx'
 import type * as emptyStateTitle from './components/EmptyState/EmptyStateTitle.tsx'
-import type * as field from './components/Field/Field.tsx'
 import type * as input from './components/Input/Input.tsx'
 import type * as loadingState from './components/LoadingState/LoadingState.tsx'
 import type * as menu from './components/Menu/Menu.tsx'
 import type * as menuItem from './components/Menu/MenuItem.tsx'
-import type * as popover from './components/Popover/Popover.tsx'
 import type * as progress from './components/Progress/Progress.tsx'
 import type * as radioGroup from './components/RadioGroup/RadioGroup.tsx'
 import type * as radioOption from './components/RadioGroup/RadioOption.tsx'
@@ -36,11 +34,9 @@ type Exports =
   | (typeof button)[keyof typeof button]
   | (typeof checkbox)[keyof typeof checkbox]
   | (typeof dialog)[keyof typeof dialog]
-  | (typeof field)[keyof typeof field]
   | (typeof input)[keyof typeof input]
   | (typeof menu)[keyof typeof menu]
   | (typeof menuItem)[keyof typeof menuItem]
-  | (typeof popover)[keyof typeof popover]
   | (typeof radioGroup)[keyof typeof radioGroup]
   | (typeof radioOption)[keyof typeof radioOption]
   | (typeof select)[keyof typeof select]
@@ -83,11 +79,9 @@ const EXPECTED_COMPONENT_FILES = [
   './components/Checkbox/Checkbox.tsx',
   './components/Dialog/Dialog.tsx',
   './components/EmptyState/EmptyState.tsx',
-  './components/Field/Field.tsx',
   './components/Input/Input.tsx',
   './components/LoadingState/LoadingState.tsx',
   './components/Menu/Menu.tsx',
-  './components/Popover/Popover.tsx',
   './components/Progress/Progress.tsx',
   './components/RadioGroup/RadioGroup.tsx',
   './components/Select/Select.tsx',
