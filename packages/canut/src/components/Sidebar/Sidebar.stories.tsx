@@ -59,7 +59,7 @@ const meta = {
       </SidebarFooter>
     </Sidebar>
   ),
-  title: 'Sidebar',
+  title: 'Navigation/Sidebar',
 } satisfies Meta<typeof Sidebar>
 
 export default meta

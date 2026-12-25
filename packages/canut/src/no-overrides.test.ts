@@ -1,3 +1,5 @@
+import type * as bottomNav from './components/BottomNav/BottomNav.tsx'
+import type * as bottomNavItem from './components/BottomNav/BottomNavItem.tsx'
 import type * as button from './components/Button/Button.tsx'
 import type * as card from './components/Card/Card.tsx'
 import type * as cardDescription from './components/Card/CardDescription.tsx'
@@ -31,6 +33,8 @@ import type * as tooltip from './components/Tooltip/Tooltip.tsx'
 type Overrides = 'className' | 'style'
 
 type Exports =
+  | (typeof bottomNav)[keyof typeof bottomNav]
+  | (typeof bottomNavItem)[keyof typeof bottomNavItem]
   | (typeof button)[keyof typeof button]
   | (typeof checkbox)[keyof typeof checkbox]
   | (typeof dialog)[keyof typeof dialog]
@@ -74,6 +78,7 @@ const componentFiles = Object.keys(import.meta.glob('./components/*/*.tsx'))
   .toSorted()
 
 const EXPECTED_COMPONENT_FILES = [
+  './components/BottomNav/BottomNav.tsx',
   './components/Button/Button.tsx',
   './components/Card/Card.tsx',
   './components/Checkbox/Checkbox.tsx',
