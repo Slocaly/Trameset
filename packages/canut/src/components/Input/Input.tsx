@@ -5,5 +5,5 @@ import { inputStyles } from './Input.styles.ts'
 export type InputProps = Omit<BaseInput.Props, 'className' | 'form' | 'render' | 'style'>
 
 export function Input(props: InputProps): ReactElement {
-  return <BaseInput {...props} className={inputStyles} />
+  return <BaseInput autoComplete="off" {...props} className={inputStyles} />
 }
