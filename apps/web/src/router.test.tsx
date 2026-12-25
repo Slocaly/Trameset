@@ -37,6 +37,23 @@ describe('router', () => {
   })
 })
 
+describe('sidebar footer', () => {
+  it('switches theme', async () => {
+    expect.hasAssertions()
+
+    await renderAt('/interviews')
+    const user = userEvent.setup()
+    const { sidebar } = navigations('Navigation principale')
+    await user.click(within(sidebar).getByRole('button', { name: 'Sombre' }))
+
+    expect(document.documentElement.dataset['theme']).toBe('dark')
+
+    await user.click(within(sidebar).getByRole('button', { name: 'Clair' }))
+
+    expect(document.documentElement.dataset['theme']).toBe('light')
+  })
+})
+
 describe('navigation', () => {
   it('leads each sidebar entry to its page', async () => {
     expect.hasAssertions()
@@ -48,10 +65,6 @@ describe('navigation', () => {
     await user.click(within(sidebar).getByRole('link', { name: 'Mes questions' }))
 
     await expect(screen.findByRole('heading', { name: 'Mes questions' })).resolves.toBeVisible()
-
-    await user.click(within(sidebar).getByRole('link', { name: 'Paramètres' }))
-
-    await expect(screen.findByRole('heading', { name: 'Paramètres' })).resolves.toBeVisible()
 
     await user.click(within(sidebar).getByRole('link', { name: 'Accueil Trameset' }))
 

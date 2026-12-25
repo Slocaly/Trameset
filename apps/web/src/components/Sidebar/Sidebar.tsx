@@ -1,9 +1,10 @@
-import { CalendarDays, CircleHelp, Settings } from 'lucide-react'
+import { CalendarDays, CircleHelp } from 'lucide-react'
 import { Sidebar as CanutSidebar } from '@trameset/canut/sidebar'
 import type { JSX } from 'react'
 import { NavigationItem } from './NavigationItem.tsx'
 import { SidebarFooter } from '@trameset/canut/sidebar-footer'
 import { SidebarLogo } from './SidebarLogo.tsx'
+import { ThemeToggle } from './ThemeToggle.tsx'
 import { useTranslation } from 'react-i18next'
 
 export function Sidebar(): JSX.Element {
@@ -15,7 +16,7 @@ export function Sidebar(): JSX.Element {
       <NavigationItem icon={CalendarDays} label={translate('nav.interviews')} to="/interviews" />
       <NavigationItem icon={CircleHelp} label={translate('nav.questions')} to="/questions" />
       <SidebarFooter>
-        <NavigationItem icon={Settings} label={translate('nav.settings')} to="/settings" />
+        <ThemeToggle />
       </SidebarFooter>
     </CanutSidebar>
   )

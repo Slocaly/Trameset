@@ -16,5 +16,9 @@
     "settings": {
       "title": "Paramètres"
     }
+  },
+  "theme": {
+    "dark": "Sombre",
+    "light": "Clair"
   }
 }
