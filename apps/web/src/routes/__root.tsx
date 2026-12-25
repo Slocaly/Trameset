@@ -1,14 +1,20 @@
 import { Outlet, createRootRoute } from '@tanstack/react-router'
+import { BottomNavigation } from '#src/components/BottomNavigation/BottomNavigation.tsx'
 import type { JSX } from 'react'
 import { Sidebar } from '#src/components/Sidebar/Sidebar.tsx'
 
 function RootLayout(): JSX.Element {
   return (
     <div className="flex h-screen bg-canvas text-fg">
-      <Sidebar />
-      <main className="flex-1 overflow-auto p-8">
+      <div className="hidden h-full md:block">
+        <Sidebar />
+      </div>
+      <main className="flex-1 overflow-auto p-4 pb-24 md:p-8">
         <Outlet />
       </main>
+      <div className="fixed inset-x-0 bottom-0 pb-2 md:hidden">
+        <BottomNavigation />
+      </div>
     </div>
   )
 }

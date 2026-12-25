@@ -42,6 +42,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - Routing is file-based with TanStack Router: one file per route in `apps/web/src/routes`, with its page component in the same file. `routeTree.gen.ts` is generated and committed: never edit it.
 - In `apps/web`, split a component into files instead of holding JSX in variables above the `return`. Several components in one file are not a fix for lint's JSX depth limit.
 - In `apps/web`, import across folders with `#src/...`, never with `../`.
+- An accessible name says what the element is, never how or where it is displayed: no "mobile" or "desktop" in it.
 - Translations live in `apps/web/src/i18n/<language>.json`. Every visible string goes through them.
 
 ## Code style
