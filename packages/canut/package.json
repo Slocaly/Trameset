@@ -41,8 +41,8 @@
   "scripts": {
     "build": "storybook build -o dist",
     "storybook": "storybook dev -p 6006",
-    "lint": "oxlint -c ../../.oxlintrc.json",
-    "test": "vitest run",
+    "lint": "vp lint",
+    "test": "vp test run",
     "typecheck": "tsc"
   },
   "dependencies": {
@@ -68,8 +68,9 @@
     "storybook": "^11.0.7",
     "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "^8.4.4",
-    "vitest": "^5.1.2"
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   },
   "peerDependencies": {
     "react": "^19.3.1"

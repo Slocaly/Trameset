@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/turbo/schema.json",
-  "globalDependencies": ["tsconfig.base.json", ".oxlintrc.json"],
+  "globalDependencies": ["tsconfig.base.json", "vite.config.ts"],
   "tasks": {
     "typecheck": {
       "dependsOn": ["^typecheck"]

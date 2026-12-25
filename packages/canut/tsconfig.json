@@ -5,7 +5,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "types": ["vite/client", "vitest/globals"],
+    "types": ["vite-plus/client", "vitest/globals"],
     "skipLibCheck": true
   },
   "include": ["src", ".storybook", "vitest.config.ts"]

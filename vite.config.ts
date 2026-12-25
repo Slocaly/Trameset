@@ -1,0 +1,123 @@
+import { defineConfig } from 'vite-plus'
+
+export default defineConfig({
+  fmt: { ignorePatterns: ['**/*.md', '**/routeTree.gen.ts'], semi: false, singleQuote: true },
+  lint: {
+    categories: {
+      correctness: 'error',
+      nursery: 'error',
+      pedantic: 'error',
+      perf: 'error',
+      restriction: 'error',
+      style: 'error',
+      suspicious: 'error',
+    },
+    env: { browser: true },
+    ignorePatterns: ['**/routeTree.gen.ts'],
+    jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+    options: { denyWarnings: true, typeAware: true, typeCheck: true },
+    overrides: [
+      { files: ['apps/web/src/routes/**'], rules: { 'react/only-export-components': 'off' } },
+      {
+        env: { node: true },
+        files: ['.claude/scripts/**', '.claude/hooks/**', '.github/scripts/**'],
+        rules: {
+          'eslint/no-console': 'off',
+          'import/no-nodejs-modules': 'off',
+          'node/no-process-env': 'off',
+          'node/no-sync': 'off',
+          'node/no-top-level-await': 'off',
+        },
+      },
+      { files: ['**/*.config.ts'], rules: { 'import/no-default-export': 'off' } },
+      {
+        env: { vitest: true },
+        files: ['**/test-setup.ts'],
+        rules: { 'vitest/require-top-level-describe': 'off' },
+      },
+      {
+        files: ['packages/canut/.storybook/*', 'packages/canut/src/**/*.stories.tsx'],
+        rules: {
+          'import/exports-last': 'off',
+          'import/group-exports': 'off',
+          'import/no-default-export': 'off',
+        },
+      },
+      {
+        files: ['packages/canut/src/**'],
+        rules: { 'react/forbid-component-props': 'off', 'react/jsx-props-no-spreading': 'off' },
+      },
+      {
+        files: ['packages/canut/src/components/Progress/Progress.tsx'],
+        rules: { 'unicorn/no-null': 'off' },
+      },
+      {
+        files: ['packages/canut/src/no-overrides.test.ts'],
+        rules: { 'import/max-dependencies': 'off', 'import/no-namespace': 'off' },
+      },
+      {
+        env: { vitest: true },
+        files: ['**/*.test.ts', '**/*.test.tsx'],
+        rules: { 'vitest/require-hook': 'error', 'vitest/require-top-level-describe': 'error' },
+      },
+    ],
+    plugins: [
+      'eslint',
+      'typescript',
+      'unicorn',
+      'oxc',
+      'react',
+      'react-perf',
+      'jsx-a11y',
+      'import',
+      'promise',
+      'vitest',
+      'node',
+    ],
+    rules: {
+      'eslint/func-style': ['error', 'declaration', { allowArrowFunctions: true }],
+      'eslint/no-duplicate-imports': ['error', { allowSeparateTypeImports: true }],
+      'eslint/no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              importNames: ['fireEvent'],
+              message: 'Use userEvent from @testing-library/user-event.',
+              name: '@testing-library/react',
+            },
+            {
+              importNames: ['fireEvent'],
+              message: 'Use userEvent from @testing-library/user-event.',
+              name: '@testing-library/dom',
+            },
+          ],
+        },
+      ],
+      'eslint/no-ternary': 'off',
+      'eslint/no-undefined': 'off',
+      'eslint/one-var': 'off',
+      'import/no-named-export': 'off',
+      'import/no-unassigned-import': ['error', { allow: ['**/*.css', 'vite-plus/client'] }],
+      'import/prefer-default-export': 'off',
+      'oxc/no-async-await': 'off',
+      'oxc/no-barrel-file': ['error', { threshold: 0 }],
+      'oxc/no-optional-chaining': 'off',
+      'oxc/no-rest-spread-properties': 'off',
+      'react/jsx-filename-extension': ['error', { extensions: ['.tsx'] }],
+      'react/jsx-no-literals': 'off',
+      'react/react-in-jsx-scope': 'off',
+      'typescript/prefer-readonly-parameter-types': 'off',
+      'unicorn/filename-case': ['error', { cases: { kebabCase: true, pascalCase: true } }],
+      'vite-plus/prefer-vite-plus-imports': 'error',
+      'vite-plus/vitest-matcher-types': 'error',
+      'vitest/no-hooks': 'off',
+      'vitest/prefer-called-times': 'off',
+      'vitest/prefer-importing-vitest-globals': 'off',
+      'vitest/require-hook': 'off',
+      'vitest/require-test-timeout': 'off',
+      'vitest/require-top-level-describe': 'off',
+    },
+  },
+  staged: { '*': 'vp check --fix' },
+})
