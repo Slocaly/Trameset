@@ -23,7 +23,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A surface that groups related content. Put a CardTitle first, with the heading level that fits the page, then an optional CardDescription, then anything else. The muted variant is for a card inside another card or on a bordered area. It cannot be restyled.',
+          'A surface that groups related content. Put a CardTitle first, with the heading level that fits the page, then an optional CardDescription, then anything else. The muted variant is for a card inside another card or on a bordered area. Pass as with an element, such as <li />, to render the card as that element. It cannot be restyled.',
       },
     },
   },
