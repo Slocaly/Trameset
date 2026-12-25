@@ -12,7 +12,7 @@ function RootLayout(): JSX.Element {
       <main className="flex-1 overflow-auto p-4 pb-24 md:p-8">
         <Outlet />
       </main>
-      <div className="fixed inset-x-0 bottom-0 md:hidden">
+      <div className="fixed inset-x-0 bottom-0 pb-2 md:hidden">
         <BottomNavigation />
       </div>
     </div>

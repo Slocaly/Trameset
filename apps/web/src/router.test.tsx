@@ -11,6 +11,16 @@ async function renderAt(path: string): Promise<void> {
   render(<RouterProvider router={router} />)
 }
 
+function navigations(name: string): { bottomBar: HTMLElement; sidebar: HTMLElement } {
+  const [sidebar, bottomBar] = screen.getAllByRole('navigation', { name })
+
+  if (!sidebar || !bottomBar) {
+    throw new Error(`Expected a sidebar and a bottom bar named ${name}`)
+  }
+
+  return { bottomBar, sidebar }
+}
+
 describe('router', () => {
   it('sends the home page to the interviews', async () => {
     expect.hasAssertions()
@@ -19,7 +29,7 @@ describe('router', () => {
 
     await expect(screen.findByRole('heading', { name: 'Mes entretiens' })).resolves.toBeVisible()
 
-    const sidebar = screen.getByRole('navigation', { name: 'Navigation principale' })
+    const { sidebar } = navigations('Navigation principale')
 
     expect(
       within(sidebar).getByRole('link', { current: 'page', name: 'Mes entretiens' }),
@@ -33,7 +43,7 @@ describe('navigation', () => {
 
     await renderAt('/interviews')
     const user = userEvent.setup()
-    const sidebar = screen.getByRole('navigation', { name: 'Navigation principale' })
+    const { sidebar } = navigations('Navigation principale')
 
     await user.click(within(sidebar).getByRole('link', { name: 'Mes questions' }))
 
@@ -53,7 +63,7 @@ describe('navigation', () => {
 
     await renderAt('/interviews')
     const user = userEvent.setup()
-    const bottomBar = screen.getByRole('navigation', { name: 'Navigation principale (mobile)' })
+    const { bottomBar } = navigations('Navigation principale')
 
     await user.click(within(bottomBar).getByRole('link', { name: 'Mes questions' }))
 
@@ -72,7 +82,10 @@ describe('language', () => {
     await renderAt('/settings')
 
     await expect(screen.findByRole('heading', { name: 'Settings' })).resolves.toBeVisible()
-    expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeVisible()
-    expect(screen.getByRole('navigation', { name: 'Main navigation (mobile)' })).toBeVisible()
+
+    const { bottomBar, sidebar } = navigations('Main navigation')
+
+    expect(within(sidebar).getByRole('link', { name: 'My questions' })).toBeVisible()
+    expect(within(bottomBar).getByRole('link', { name: 'My questions' })).toBeVisible()
   })
 })

@@ -8,7 +8,7 @@ export function BottomNavigation(): JSX.Element {
   const { t: translate } = useTranslation()
 
   return (
-    <BottomNav aria-label={translate('nav.mobileLabel')}>
+    <BottomNav aria-label={translate('nav.label')}>
       <BottomNavigationItem
         icon={CalendarDays}
         label={translate('nav.interviews')}
