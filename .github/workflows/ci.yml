@@ -36,7 +36,7 @@ jobs:
       - run: node .github/scripts/no-comments.ts
       - run: node .github/scripts/agent-files.ts
       - run: node .github/scripts/skills.ts
-      - run: pnpm exec oxfmt --check
+      - run: pnpm exec vp fmt --check
       - run: pnpm lint:root
       - run: pnpm exec tsc
       - run: pnpm exec knip

@@ -7,23 +7,22 @@
     "storybook": "pnpm --filter @trameset/canut storybook",
     "build": "turbo run build",
     "test": "turbo run test",
-    "lint": "oxlint",
-    "lint:root": "oxlint .github .claude",
-    "format": "oxfmt",
+    "lint": "vp lint",
+    "lint:root": "vp lint .github .claude",
+    "format": "vp fmt",
     "skills:cleaned": "node .claude/hooks/skill-cleanup-reminder.ts --done",
     "skills:eval": "node .claude/scripts/eval-skill.ts",
     "skills:report": "claude -p /skill-doctor < /dev/null",
-    "check": "node .github/scripts/no-comments.ts && node .github/scripts/agent-files.ts && node .github/scripts/skills.ts && oxfmt --check && pnpm lint && tsc && knip && turbo run typecheck test build"
+    "check": "node .github/scripts/no-comments.ts && node .github/scripts/agent-files.ts && node .github/scripts/skills.ts && vp fmt --check && pnpm lint && tsc && knip && turbo run typecheck test build",
+    "prepare": "vp config"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "knip": "^6.56.2",
     "oxc-parser": "^0.163.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
-    "oxlint-tsgolint": "^7.1.2000",
     "turbo": "^2.11.17",
-    "typescript": "~7.1.2"
+    "typescript": "~7.1.2",
+    "vite-plus": "catalog:"
   },
   "packageManager": "pnpm@12.23.0"
 }

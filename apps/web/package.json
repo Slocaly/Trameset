@@ -7,12 +7,12 @@
     "#src/*": "./src/*"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vp dev",
+    "build": "vp build",
     "typecheck": "tsc -b",
-    "lint": "oxlint -c ../../.oxlintrc.json",
-    "test": "vitest run",
-    "preview": "vite preview"
+    "lint": "vp lint",
+    "test": "vp test run",
+    "preview": "vp preview"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.171.0",
@@ -45,7 +45,8 @@
     "happy-dom": "^21.0.4",
     "tailwindcss": "^4.3.5",
     "typescript": "~7.1.2",
-    "vite": "^8.4.4",
-    "vitest": "^5.1.2"
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   }
 }
