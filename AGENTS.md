@@ -43,6 +43,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - In `apps/web`, split a component into files instead of holding JSX in variables above the `return`. Several components in one file are not a fix for lint's JSX depth limit.
 - In `apps/web`, import across folders with `#src/...`, never with `../`.
 - An accessible name says what the element is, never how or where it is displayed: no "mobile" or "desktop" in it.
+- Name each TanStack DB collection after its domain, such as `questionGroupCollection`, in `apps/web/src/db/<domain>.collection.ts`. Whoever reads a collection handles its loading state, so a local collection can become a remote one without touching the components.
 - Translations live in `apps/web/src/i18n/<language>.json`. Every visible string goes through them.
 
 ## Code style
@@ -54,5 +55,6 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - Run tests with happy-dom. Use jsdom only for a test that happy-dom cannot run, and explain why in the pull request.
 - A test file named `*.a11y.test.tsx` runs in jsdom, the others in happy-dom. `src/stories.a11y.test.tsx` renders the `Playground` story of every Canut component and fails on any axe violation, so a new story is checked without a line to add. It cannot check color contrast, which needs a real browser: the theme test covers the token pairs.
 - Vitest globals are on: never import `describe`, `it`, `expect` or `vi` from `vitest`. Use `userEvent`, never `fireEvent`.
+- A test checks what the user sees, never where the data is stored.
 - In `apps/web`, assert visibility with `toBeVisible()`, never `toBeDefined()`.
 - Query by role, label or text. Never reach into the DOM with `container` or `querySelector`. Do not test that a variant has different classes: a test must check something a user can see or do.

@@ -77,6 +77,7 @@ export default defineConfig({
     rules: {
       'eslint/func-style': ['error', 'declaration', { allowArrowFunctions: true }],
       'eslint/no-duplicate-imports': ['error', { allowSeparateTypeImports: true }],
+      'eslint/no-magic-numbers': ['error', { ignore: [0] }],
       'eslint/no-restricted-imports': [
         'error',
         {
