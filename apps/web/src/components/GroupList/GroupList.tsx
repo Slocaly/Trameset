@@ -1,18 +1,21 @@
 import { GroupListItem } from './GroupListItem.tsx'
 import type { JSX } from 'react'
+import { LoadingState } from '@trameset/canut/loading-state'
 import { NoGroups } from './NoGroups.tsx'
-import { groupCollection } from '#src/db/groups.ts'
+import { questionGroupCollection } from '#src/db/question-group.collection.ts'
 import { useLiveQuery } from '@tanstack/react-db'
 import { useTranslation } from 'react-i18next'
 
 export function GroupList(): JSX.Element {
   const { t: translate } = useTranslation()
-  const { data: groups } = useLiveQuery((query) =>
-    query.from({ group: groupCollection }).orderBy(({ group }) => group.createdAt, 'desc'),
+  const { data: groups, isLoading } = useLiveQuery((query) =>
+    query.from({ group: questionGroupCollection }).orderBy(({ group }) => group.createdAt, 'desc'),
   )
-  const [firstGroup] = groups
+  if (isLoading) {
+    return <LoadingState>{translate('pages.questions.loading')}</LoadingState>
+  }
 
-  if (firstGroup === undefined) {
+  if (groups.length === 0) {
     return <NoGroups />
   }
 

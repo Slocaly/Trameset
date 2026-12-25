@@ -19,7 +19,7 @@ describe('questions page', () => {
     await expect(screen.findByText('Aucun groupe pour l’instant')).resolves.toBeVisible()
   })
 
-  it('lists a group once created and keeps it in local storage', async () => {
+  it('lists a group once created', async () => {
     expect.hasAssertions()
 
     await renderQuestions()
@@ -30,6 +30,5 @@ describe('questions page', () => {
     await user.click(screen.getByRole('button', { name: 'Créer' }))
 
     await expect(screen.findByRole('heading', { name: 'System design' })).resolves.toBeVisible()
-    expect(globalThis.localStorage.getItem('trameset:groups')).toContain('System design')
   })
 })

@@ -16,6 +16,7 @@
         "description": "Un groupe est une carte mentale de questions. Créez le premier pour commencer."
       },
       "listLabel": "Groupes de questions",
+      "loading": "Chargement des groupes",
       "new": {
         "name": "Nom du groupe",
         "submit": "Créer",

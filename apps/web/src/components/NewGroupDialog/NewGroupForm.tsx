@@ -2,7 +2,7 @@ import type { JSX, SubmitEvent } from 'react'
 import { useCallback, useState } from 'react'
 import { Button } from '@trameset/canut/button'
 import { Input } from '@trameset/canut/input'
-import { groupCollection } from '#src/db/groups.ts'
+import { questionGroupCollection } from '#src/db/question-group.collection.ts'
 import { useTranslation } from 'react-i18next'
 
 interface NewGroupFormProps {
@@ -17,10 +17,10 @@ export function NewGroupForm({ onCreated }: NewGroupFormProps): JSX.Element {
     setName(event.target.value)
   }, [])
 
-  const create = useCallback(
+  const createQuestionGroup = useCallback(
     (event: SubmitEvent<HTMLFormElement>): void => {
       event.preventDefault()
-      groupCollection.insert({
+      questionGroupCollection.insert({
         createdAt: Date.now(),
         id: crypto.randomUUID(),
         name: name.trim(),
@@ -31,7 +31,7 @@ export function NewGroupForm({ onCreated }: NewGroupFormProps): JSX.Element {
   )
 
   return (
-    <form className="grid gap-4" onSubmit={create}>
+    <form className="grid gap-4" onSubmit={createQuestionGroup}>
       <Input
         aria-label={translate('pages.questions.new.name')}
         autoComplete="off"
