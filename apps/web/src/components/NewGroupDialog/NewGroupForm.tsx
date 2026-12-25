@@ -34,7 +34,6 @@ export function NewGroupForm({ onCreated }: NewGroupFormProps): JSX.Element {
     <form className="grid gap-4" onSubmit={createQuestionGroup}>
       <Input
         aria-label={translate('pages.questions.new.name')}
-        autoComplete="off"
         onChange={changeName}
         pattern=".*\S.*"
         required
