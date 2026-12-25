@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A single-line text field. It shows the danger border when aria-invalid is set, and always needs a label or an aria-label. It cannot be restyled.',
+          'A single-line text field. It shows the danger border when aria-invalid is set, and always needs a label or an aria-label. Browser autocomplete is off unless autoComplete says otherwise. It cannot be restyled.',
       },
     },
   },
