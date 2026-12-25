@@ -56,7 +56,7 @@ const meta = {
       </BottomNavItem>
     </BottomNav>
   ),
-  title: 'BottomNav',
+  title: 'Navigation/Bottom nav',
 } satisfies Meta<typeof BottomNav>
 
 export default meta
