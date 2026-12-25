@@ -11,6 +11,17 @@
       "title": "Mes entretiens"
     },
     "questions": {
+      "empty": {
+        "title": "Aucun groupe pour l’instant",
+        "description": "Un groupe est une carte mentale de questions. Créez le premier pour commencer."
+      },
+      "listLabel": "Groupes de questions",
+      "new": {
+        "name": "Nom du groupe",
+        "submit": "Créer",
+        "title": "Nouveau groupe",
+        "trigger": "Nouveau groupe"
+      },
       "title": "Mes questions"
     },
     "settings": {
