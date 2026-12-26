@@ -15,9 +15,9 @@ interface NewGroupFormProps {
 }
 
 export function NewGroupForm({ onCreated }: NewGroupFormProps): JSX.Element {
-  const { t: translate } = useTranslation('questions')
+  const { t } = useTranslation('questions')
 
-  const schema = createNewGroupSchema(translate)
+  const schema = createNewGroupSchema(t)
 
   const form = useForm({ defaultValues: { groupName: '' }, resolver: zodResolver(schema) })
 
@@ -32,10 +32,10 @@ export function NewGroupForm({ onCreated }: NewGroupFormProps): JSX.Element {
 
   return (
     <Form form={form} onSubmit={createQuestionGroup}>
-      <FormField label={translate('new.name')} name="groupName">
+      <FormField label={t('new.name')} name="groupName">
         <Input />
       </FormField>
-      <Button type="submit">{translate('new.submit')}</Button>
+      <Button type="submit">{t('new.submit')}</Button>
     </Form>
   )
 }

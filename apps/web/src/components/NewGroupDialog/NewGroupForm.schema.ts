@@ -3,11 +3,9 @@ import { z } from 'zod'
 
 const minimumNameLength = 1
 
-function createNewGroupSchema(
-  translate: TFunction<'questions'>,
-): z.ZodObject<{ groupName: z.ZodString }> {
+function createNewGroupSchema(t: TFunction<'questions'>): z.ZodObject<{ groupName: z.ZodString }> {
   return z.object({
-    groupName: z.string().trim().min(minimumNameLength, translate('new.nameRequired')),
+    groupName: z.string().trim().min(minimumNameLength, t('new.nameRequired')),
   })
 }
 

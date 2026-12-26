@@ -11,7 +11,7 @@ interface GroupPageProps {
 }
 
 export function GroupPage({ groupId }: GroupPageProps): JSX.Element {
-  const { t: translate } = useTranslation('questions')
+  const { t } = useTranslation('questions')
   const { data: group, isLoading } = useLiveQuery((query) =>
     query
       .from({ group: questionGroupCollection })
@@ -20,7 +20,7 @@ export function GroupPage({ groupId }: GroupPageProps): JSX.Element {
   )
 
   if (isLoading) {
-    return <LoadingState>{translate('loading')}</LoadingState>
+    return <LoadingState>{t('loading')}</LoadingState>
   }
 
   if (!group) {

@@ -6,13 +6,13 @@ import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 export function GroupNotFound(): JSX.Element {
-  const { t: translate } = useTranslation('questions')
+  const { t } = useTranslation('questions')
 
   return (
     <EmptyState>
-      <EmptyStateTitle level="h2">{translate('group.notFound.title')}</EmptyStateTitle>
-      <EmptyStateDescription>{translate('group.notFound.description')}</EmptyStateDescription>
-      <Link to="/questions">{translate('group.back')}</Link>
+      <EmptyStateTitle level="h2">{t('group.notFound.title')}</EmptyStateTitle>
+      <EmptyStateDescription>{t('group.notFound.description')}</EmptyStateDescription>
+      <Link to="/questions">{t('group.back')}</Link>
     </EmptyState>
   )
 }
