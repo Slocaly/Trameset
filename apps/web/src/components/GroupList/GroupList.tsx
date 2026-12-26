@@ -22,7 +22,7 @@ export function GroupList(): JSX.Element {
   return (
     <ul aria-label={translate('listLabel')} className="grid gap-3">
       {groups.map((group) => (
-        <GroupListItem key={group.id} name={group.name} />
+        <GroupListItem id={group.id} key={group.id} name={group.name} />
       ))}
     </ul>
   )

@@ -18,4 +18,4 @@ function QuestionsPage(): JSX.Element {
   )
 }
 
-export const Route = createFileRoute('/questions')({ component: QuestionsPage })
+export const Route = createFileRoute('/questions/')({ component: QuestionsPage })
