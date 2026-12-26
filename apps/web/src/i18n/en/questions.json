@@ -1,4 +1,7 @@
 {
+  "canvas": {
+    "label": "Question mindmap"
+  },
   "empty": {
     "title": "No groups yet",
     "description": "A group is a mindmap of questions. Create your first one to get started."

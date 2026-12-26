@@ -1,4 +1,5 @@
 import { eq, useLiveQuery } from '@tanstack/react-db'
+import { GroupCanvas } from '#src/components/GroupCanvas/GroupCanvas.tsx'
 import { GroupHeader } from './GroupHeader.tsx'
 import { GroupNotFound } from './GroupNotFound.tsx'
 import type { JSX } from 'react'
@@ -27,5 +28,10 @@ export function GroupPage({ groupId }: GroupPageProps): JSX.Element {
     return <GroupNotFound />
   }
 
-  return <GroupHeader name={group.name} />
+  return (
+    <div className="grid gap-6">
+      <GroupHeader name={group.name} />
+      <GroupCanvas group={group} />
+    </div>
+  )
 }
