@@ -12,6 +12,7 @@ Interview companion app: a local-first React single-page app in a pnpm and Turbo
 - Start commit messages and pull request titles with one emoji.
 - Never print, copy or commit credentials.
 - Do not add a check for something an existing control already guarantees. Name the control that covers it instead.
+- Answer every review comment in its own thread with `gh api -X POST repos/<repo>/pulls/<number>/comments/<id>/replies`, never only in a general pull request comment or in the chat.
 - When a review asks for a change, fix it and add what prevents the mistake: a lint rule first, then a line in this file, then a skill.
 
 ## Skills
@@ -44,6 +45,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - In `apps/web`, import across folders with `#src/...`, never with `../`.
 - An accessible name says what the element is, never how or where it is displayed: no "mobile" or "desktop" in it.
 - Name each TanStack DB collection after its domain, such as `questionGroupCollection`, in `apps/web/src/db/<domain>.collection.ts`. Whoever reads a collection handles its loading state, so a local collection can become a remote one without touching the components.
+- Every form uses react-hook-form with a zod schema through `zodResolver`: `<Form form onSubmit>` wraps `<FormField label name>`, which registers its Canut control. Never hold form values in `useState`.
 - Translations live in `apps/web/src/i18n/<language>/<domain>.json`, one file per domain, loaded on demand. A component calls `useTranslation("<domain>")`. Every visible string goes through them.
 
 ## Code style

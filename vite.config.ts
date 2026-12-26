@@ -54,11 +54,33 @@ export default defineConfig({
               ],
             },
           ],
+          'eslint/no-restricted-properties': [
+            'error',
+            {
+              message: 'Use useFormState: React Compiler breaks the formState proxy.',
+              property: 'formState',
+            },
+            {
+              message: 'Use useWatch: form.watch does not work with React Compiler.',
+              property: 'watch',
+            },
+          ],
           'react-perf/jsx-no-jsx-as-prop': 'off',
           'react-perf/jsx-no-new-array-as-prop': 'off',
           'react-perf/jsx-no-new-function-as-prop': 'off',
           'react-perf/jsx-no-new-object-as-prop': 'off',
         },
+      },
+      {
+        files: ['apps/web/src/components/Form/Form.tsx'],
+        rules: { 'eslint/no-void': 'off' },
+      },
+      {
+        files: [
+          'apps/web/src/components/Form/Form.tsx',
+          'apps/web/src/components/FormField/FormField.tsx',
+        ],
+        rules: { 'react/jsx-props-no-spreading': 'off', 'react/no-clone-element': 'off' },
       },
       { files: ['**/*.config.ts'], rules: { 'import/no-default-export': 'off' } },
       {

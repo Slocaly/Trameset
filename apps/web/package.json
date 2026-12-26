@@ -15,6 +15,7 @@
     "preview": "vp preview"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.29",
     "@tanstack/react-db": "1.0.0-rc.1.10",
     "@tanstack/react-router": "^1.171.0",
     "i18next": "^27.2.16",
@@ -22,7 +23,9 @@
     "lucide-react": "^1.95.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-i18next": "^18.0.4"
+    "react-hook-form": "^7.94.0",
+    "react-i18next": "^18.0.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@babel/core": "^8.1.8",

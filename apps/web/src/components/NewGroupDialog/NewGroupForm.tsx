@@ -1,9 +1,14 @@
-import type { JSX, SubmitEvent } from 'react'
 import { Button } from '@trameset/canut/button'
+import { Form } from '#src/components/Form/Form.tsx'
+import { FormField } from '#src/components/FormField/FormField.tsx'
 import { Input } from '@trameset/canut/input'
+import type { JSX } from 'react'
+import type { NewGroupValues } from './NewGroupForm.schema.ts'
+import { createNewGroupSchema } from './NewGroupForm.schema.ts'
 import { questionGroupCollection } from '#src/db/question-group.collection.ts'
-import { useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
+import { zodResolver } from '@hookform/resolvers/zod'
 
 interface NewGroupFormProps {
   readonly onCreated: () => void
@@ -11,32 +16,26 @@ interface NewGroupFormProps {
 
 export function NewGroupForm({ onCreated }: NewGroupFormProps): JSX.Element {
   const { t: translate } = useTranslation('questions')
-  const [name, setName] = useState('')
 
-  const changeName = (event: { target: { value: string } }): void => {
-    setName(event.target.value)
-  }
+  const schema = createNewGroupSchema(translate)
 
-  const createQuestionGroup = (event: SubmitEvent<HTMLFormElement>): void => {
-    event.preventDefault()
+  const form = useForm({ defaultValues: { groupName: '' }, resolver: zodResolver(schema) })
+
+  const createQuestionGroup = ({ groupName }: NewGroupValues): void => {
     questionGroupCollection.insert({
       createdAt: Date.now(),
       id: crypto.randomUUID(),
-      name: name.trim(),
+      name: groupName,
     })
     onCreated()
   }
 
   return (
-    <form className="grid gap-4" onSubmit={createQuestionGroup}>
-      <Input
-        aria-label={translate('new.name')}
-        onChange={changeName}
-        pattern=".*\S.*"
-        required
-        value={name}
-      />
+    <Form form={form} onSubmit={createQuestionGroup}>
+      <FormField label={translate('new.name')} name="groupName">
+        <Input />
+      </FormField>
       <Button type="submit">{translate('new.submit')}</Button>
-    </form>
+    </Form>
   )
 }
