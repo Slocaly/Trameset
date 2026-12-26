@@ -3,28 +3,25 @@ import { Form } from '#src/components/Form/Form.tsx'
 import { FormField } from '#src/components/FormField/FormField.tsx'
 import { Input } from '@trameset/canut/input'
 import type { JSX } from 'react'
+import type { NewGroupValues } from './NewGroupForm.schema.ts'
+import { createNewGroupSchema } from './NewGroupForm.schema.ts'
 import { questionGroupCollection } from '#src/db/question-group.collection.ts'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 interface NewGroupFormProps {
   readonly onCreated: () => void
 }
 
-const minimumNameLength = 1
-
 export function NewGroupForm({ onCreated }: NewGroupFormProps): JSX.Element {
   const { t: translate } = useTranslation('questions')
 
-  const schema = z.object({
-    groupName: z.string().trim().min(minimumNameLength, translate('new.nameRequired')),
-  })
+  const schema = createNewGroupSchema(translate)
 
   const form = useForm({ defaultValues: { groupName: '' }, resolver: zodResolver(schema) })
 
-  const createQuestionGroup = ({ groupName }: z.infer<typeof schema>): void => {
+  const createQuestionGroup = ({ groupName }: NewGroupValues): void => {
     questionGroupCollection.insert({
       createdAt: Date.now(),
       id: crypto.randomUUID(),

@@ -54,6 +54,17 @@ export default defineConfig({
               ],
             },
           ],
+          'eslint/no-restricted-properties': [
+            'error',
+            {
+              message: 'Use useFormState: React Compiler breaks the formState proxy.',
+              property: 'formState',
+            },
+            {
+              message: 'Use useWatch: form.watch does not work with React Compiler.',
+              property: 'watch',
+            },
+          ],
           'react-perf/jsx-no-jsx-as-prop': 'off',
           'react-perf/jsx-no-new-array-as-prop': 'off',
           'react-perf/jsx-no-new-function-as-prop': 'off',
