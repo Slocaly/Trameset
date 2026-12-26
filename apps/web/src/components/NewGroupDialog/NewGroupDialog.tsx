@@ -1,21 +1,21 @@
-import { useCallback, useState } from 'react'
 import { Button } from '@trameset/canut/button'
 import { Dialog } from '@trameset/canut/dialog'
 import type { JSX } from 'react'
 import { NewGroupForm } from './NewGroupForm.tsx'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 export function NewGroupDialog(): JSX.Element {
   const { t: translate } = useTranslation()
   const [open, setOpen] = useState(false)
 
-  const openDialog = useCallback((): void => {
+  const openDialog = (): void => {
     setOpen(true)
-  }, [])
+  }
 
-  const closeDialog = useCallback((): void => {
+  const closeDialog = (): void => {
     setOpen(false)
-  }, [])
+  }
 
   return (
     <>
