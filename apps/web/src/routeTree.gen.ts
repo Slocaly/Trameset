@@ -11,8 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as InterviewsRouteImport } from './routes/interviews'
-import { Route as QuestionsRouteImport } from './routes/questions'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as QuestionsIndexRouteImport } from './routes/questions/index'
+import { Route as QuestionsGroupIdRouteImport } from './routes/questions/$groupId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,49 +25,65 @@ const InterviewsRoute = InterviewsRouteImport.update({
   path: '/interviews',
   getParentRoute: () => rootRouteImport,
 } as any)
-const QuestionsRoute = QuestionsRouteImport.update({
-  id: '/questions',
-  path: '/questions',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestionsIndexRoute = QuestionsIndexRouteImport.update({
+  id: '/questions/',
+  path: '/questions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestionsGroupIdRoute = QuestionsGroupIdRouteImport.update({
+  id: '/questions/$groupId',
+  path: '/questions/$groupId',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/interviews': typeof InterviewsRoute
-  '/questions': typeof QuestionsRoute
   '/settings': typeof SettingsRoute
+  '/questions/$groupId': typeof QuestionsGroupIdRoute
+  '/questions/': typeof QuestionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/interviews': typeof InterviewsRoute
-  '/questions': typeof QuestionsRoute
   '/settings': typeof SettingsRoute
+  '/questions/$groupId': typeof QuestionsGroupIdRoute
+  '/questions': typeof QuestionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/interviews': typeof InterviewsRoute
-  '/questions': typeof QuestionsRoute
   '/settings': typeof SettingsRoute
+  '/questions/$groupId': typeof QuestionsGroupIdRoute
+  '/questions/': typeof QuestionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/interviews' | '/questions' | '/settings'
+  fullPaths:
+    '/' | '/interviews' | '/settings' | '/questions/$groupId' | '/questions/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/interviews' | '/questions' | '/settings'
-  id: '__root__' | '/' | '/interviews' | '/questions' | '/settings'
+  to: '/' | '/interviews' | '/settings' | '/questions/$groupId' | '/questions'
+  id:
+    | '__root__'
+    | '/'
+    | '/interviews'
+    | '/settings'
+    | '/questions/$groupId'
+    | '/questions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   InterviewsRoute: typeof InterviewsRoute
-  QuestionsRoute: typeof QuestionsRoute
   SettingsRoute: typeof SettingsRoute
+  QuestionsGroupIdRoute: typeof QuestionsGroupIdRoute
+  QuestionsIndexRoute: typeof QuestionsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -85,18 +102,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InterviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/questions': {
-      id: '/questions'
-      path: '/questions'
-      fullPath: '/questions'
-      preLoaderRoute: typeof QuestionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/settings': {
       id: '/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions/': {
+      id: '/questions/'
+      path: '/questions'
+      fullPath: '/questions/'
+      preLoaderRoute: typeof QuestionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions/$groupId': {
+      id: '/questions/$groupId'
+      path: '/questions/$groupId'
+      fullPath: '/questions/$groupId'
+      preLoaderRoute: typeof QuestionsGroupIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -105,8 +129,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   InterviewsRoute: InterviewsRoute,
-  QuestionsRoute: QuestionsRoute,
   SettingsRoute: SettingsRoute,
+  QuestionsGroupIdRoute: QuestionsGroupIdRoute,
+  QuestionsIndexRoute: QuestionsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

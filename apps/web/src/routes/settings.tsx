@@ -3,9 +3,9 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 function SettingsPage(): JSX.Element {
-  const { t: translate } = useTranslation('settings')
+  const { t } = useTranslation('settings')
 
-  return <h1 className="text-2xl font-semibold">{translate('title')}</h1>
+  return <h1 className="text-2xl font-semibold">{t('title')}</h1>
 }
 
 export const Route = createFileRoute('/settings')({ component: SettingsPage })

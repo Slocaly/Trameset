@@ -3,6 +3,13 @@
     "title": "Aucun groupe pour l’instant",
     "description": "Un groupe est une carte mentale de questions. Créez le premier pour commencer."
   },
+  "group": {
+    "back": "Retour à mes questions",
+    "notFound": {
+      "description": "Ce groupe n’existe pas ou a été supprimé.",
+      "title": "Groupe introuvable"
+    }
+  },
   "listLabel": "Groupes de questions",
   "loading": "Chargement des groupes",
   "new": {

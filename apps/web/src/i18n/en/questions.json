@@ -3,6 +3,13 @@
     "title": "No groups yet",
     "description": "A group is a mindmap of questions. Create your first one to get started."
   },
+  "group": {
+    "back": "Back to my questions",
+    "notFound": {
+      "description": "This group does not exist or was deleted.",
+      "title": "Group not found"
+    }
+  },
   "listLabel": "Question groups",
   "loading": "Loading groups",
   "new": {
