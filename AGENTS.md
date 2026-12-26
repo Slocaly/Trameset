@@ -44,7 +44,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - In `apps/web`, import across folders with `#src/...`, never with `../`.
 - An accessible name says what the element is, never how or where it is displayed: no "mobile" or "desktop" in it.
 - Name each TanStack DB collection after its domain, such as `questionGroupCollection`, in `apps/web/src/db/<domain>.collection.ts`. Whoever reads a collection handles its loading state, so a local collection can become a remote one without touching the components.
-- Translations live in `apps/web/src/i18n/<language>.json`. Every visible string goes through them.
+- Translations live in `apps/web/src/i18n/<language>/<domain>.json`, one file per domain, loaded on demand. A component calls `useTranslation("<domain>")`. Every visible string goes through them.
 
 ## Code style
 

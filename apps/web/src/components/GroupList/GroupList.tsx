@@ -7,12 +7,12 @@ import { useLiveQuery } from '@tanstack/react-db'
 import { useTranslation } from 'react-i18next'
 
 export function GroupList(): JSX.Element {
-  const { t: translate } = useTranslation()
+  const { t: translate } = useTranslation('questions')
   const { data: groups, isLoading } = useLiveQuery((query) =>
     query.from({ group: questionGroupCollection }).orderBy(({ group }) => group.createdAt, 'desc'),
   )
   if (isLoading) {
-    return <LoadingState>{translate('pages.questions.loading')}</LoadingState>
+    return <LoadingState>{translate('loading')}</LoadingState>
   }
 
   if (groups.length === 0) {
@@ -20,7 +20,7 @@ export function GroupList(): JSX.Element {
   }
 
   return (
-    <ul aria-label={translate('pages.questions.listLabel')} className="grid gap-3">
+    <ul aria-label={translate('listLabel')} className="grid gap-3">
       {groups.map((group) => (
         <GroupListItem key={group.id} name={group.name} />
       ))}
