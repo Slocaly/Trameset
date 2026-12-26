@@ -1,0 +1,42 @@
+import '@xyflow/react/dist/style.css'
+import { eq, useLiveQuery } from '@tanstack/react-db'
+import { mindmapEdges, mindmapNodes } from './mindmap.ts'
+import type { JSX } from 'react'
+import type { MindmapGroup } from './mindmap.ts'
+import { QuestionNode } from './QuestionNode.tsx'
+import { ReactFlow } from '@xyflow/react'
+import { RootNode } from './RootNode.tsx'
+import { questionCollection } from '#src/db/question.collection.ts'
+import { useTranslation } from 'react-i18next'
+
+interface GroupCanvasProps {
+  readonly group: MindmapGroup
+}
+
+const nodeTypes = { question: QuestionNode, root: RootNode }
+
+export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
+  const { t } = useTranslation('questions')
+  const { data: questions } = useLiveQuery((query) =>
+    query
+      .from({ question: questionCollection })
+      .where(({ question }) => eq(question.groupId, group.id))
+      .orderBy(({ question }) => question.createdAt, 'asc'),
+  )
+
+  return (
+    <section
+      aria-label={t('canvas.label')}
+      className="h-[calc(100vh-14rem)] rounded-lg border border-line"
+    >
+      <ReactFlow
+        edges={mindmapEdges(group, questions)}
+        fitView
+        nodes={mindmapNodes(group, questions)}
+        nodesConnectable={false}
+        nodesDraggable={false}
+        nodeTypes={nodeTypes}
+      />
+    </section>
+  )
+}
