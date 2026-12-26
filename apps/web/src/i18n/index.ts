@@ -1,20 +1,33 @@
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { createInstance } from 'i18next'
-import en from './en.json'
-import fr from './fr.json'
 import { initReactI18next } from 'react-i18next'
 
-const english: typeof fr = en
+const catalogs = import.meta.glob<{ default: Record<string, unknown> }>('./*/*.json')
+
+async function readCatalog(language: string, namespace: string): Promise<Record<string, unknown>> {
+  const load = catalogs[`./${language}/${namespace}.json`]
+
+  if (!load) {
+    throw new Error(`Missing translations ${language}/${namespace}`)
+  }
+
+  const catalog = await load()
+  return catalog.default
+}
+
+const lazyCatalogs = { read: readCatalog, type: 'backend' } as const
+
 const i18n = createInstance()
 
 const initialization = i18n
+  .use(lazyCatalogs)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
+    defaultNS: 'navigation',
     fallbackLng: 'fr',
-    initAsync: false,
     interpolation: { escapeValue: false },
-    resources: { en: { translation: english }, fr: { translation: fr } },
+    ns: ['navigation'],
     supportedLngs: ['fr', 'en'],
   })
 

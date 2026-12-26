@@ -10,7 +10,7 @@ interface NewGroupFormProps {
 }
 
 export function NewGroupForm({ onCreated }: NewGroupFormProps): JSX.Element {
-  const { t: translate } = useTranslation()
+  const { t: translate } = useTranslation('questions')
   const [name, setName] = useState('')
 
   const changeName = (event: { target: { value: string } }): void => {
@@ -30,13 +30,13 @@ export function NewGroupForm({ onCreated }: NewGroupFormProps): JSX.Element {
   return (
     <form className="grid gap-4" onSubmit={createQuestionGroup}>
       <Input
-        aria-label={translate('pages.questions.new.name')}
+        aria-label={translate('new.name')}
         onChange={changeName}
         pattern=".*\S.*"
         required
         value={name}
       />
-      <Button type="submit">{translate('pages.questions.new.submit')}</Button>
+      <Button type="submit">{translate('new.submit')}</Button>
     </form>
   )
 }

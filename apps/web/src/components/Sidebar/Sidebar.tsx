@@ -7,15 +7,15 @@ import { SidebarLogo } from './SidebarLogo.tsx'
 import { useTranslation } from 'react-i18next'
 
 export function Sidebar(): JSX.Element {
-  const { t: translate } = useTranslation()
+  const { t: translate } = useTranslation('navigation')
 
   return (
-    <CanutSidebar aria-label={translate('nav.label')}>
+    <CanutSidebar aria-label={translate('label')}>
       <SidebarLogo />
-      <NavigationItem icon={CalendarDays} label={translate('nav.interviews')} to="/interviews" />
-      <NavigationItem icon={CircleHelp} label={translate('nav.questions')} to="/questions" />
+      <NavigationItem icon={CalendarDays} label={translate('interviews')} to="/interviews" />
+      <NavigationItem icon={CircleHelp} label={translate('questions')} to="/questions" />
       <SidebarFooter>
-        <NavigationItem icon={Settings} label={translate('nav.settings')} to="/settings" />
+        <NavigationItem icon={Settings} label={translate('settings')} to="/settings" />
       </SidebarFooter>
     </CanutSidebar>
   )

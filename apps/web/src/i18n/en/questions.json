@@ -1,0 +1,15 @@
+{
+  "empty": {
+    "title": "No groups yet",
+    "description": "A group is a mindmap of questions. Create your first one to get started."
+  },
+  "listLabel": "Question groups",
+  "loading": "Loading groups",
+  "new": {
+    "name": "Group name",
+    "submit": "Create",
+    "title": "New group",
+    "trigger": "New group"
+  },
+  "title": "My questions"
+}

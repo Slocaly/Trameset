@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 export function NewGroupDialog(): JSX.Element {
-  const { t: translate } = useTranslation()
+  const { t: translate } = useTranslation('questions')
   const [open, setOpen] = useState(false)
 
   const openDialog = (): void => {
@@ -19,8 +19,8 @@ export function NewGroupDialog(): JSX.Element {
 
   return (
     <>
-      <Button onClick={openDialog}>{translate('pages.questions.new.trigger')}</Button>
-      <Dialog onOpenChange={setOpen} open={open} title={translate('pages.questions.new.title')}>
+      <Button onClick={openDialog}>{translate('new.trigger')}</Button>
+      <Dialog onOpenChange={setOpen} open={open} title={translate('new.title')}>
         <NewGroupForm onCreated={closeDialog} />
       </Dialog>
     </>

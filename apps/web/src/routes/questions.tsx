@@ -5,12 +5,12 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 
 function QuestionsPage(): JSX.Element {
-  const { t: translate } = useTranslation()
+  const { t: translate } = useTranslation('questions')
 
   return (
     <div className="grid gap-6">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold">{translate('pages.questions.title')}</h1>
+        <h1 className="text-2xl font-semibold">{translate('title')}</h1>
         <NewGroupDialog />
       </div>
       <GroupList />

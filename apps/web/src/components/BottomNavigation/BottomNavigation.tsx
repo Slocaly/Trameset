@@ -5,17 +5,13 @@ import type { JSX } from 'react'
 import { useTranslation } from 'react-i18next'
 
 export function BottomNavigation(): JSX.Element {
-  const { t: translate } = useTranslation()
+  const { t: translate } = useTranslation('navigation')
 
   return (
-    <BottomNav aria-label={translate('nav.label')}>
-      <BottomNavigationItem
-        icon={CalendarDays}
-        label={translate('nav.interviews')}
-        to="/interviews"
-      />
-      <BottomNavigationItem icon={CircleHelp} label={translate('nav.questions')} to="/questions" />
-      <BottomNavigationItem icon={Settings} label={translate('nav.settings')} to="/settings" />
+    <BottomNav aria-label={translate('label')}>
+      <BottomNavigationItem icon={CalendarDays} label={translate('interviews')} to="/interviews" />
+      <BottomNavigationItem icon={CircleHelp} label={translate('questions')} to="/questions" />
+      <BottomNavigationItem icon={Settings} label={translate('settings')} to="/settings" />
     </BottomNav>
   )
 }
