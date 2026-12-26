@@ -12,6 +12,7 @@ Interview companion app: a local-first React single-page app in a pnpm and Turbo
 - Start commit messages and pull request titles with one emoji.
 - Never print, copy or commit credentials.
 - Do not add a check for something an existing control already guarantees. Name the control that covers it instead.
+- Answer every review comment in its own thread with `gh api -X POST repos/<repo>/pulls/<number>/comments/<id>/replies`, never only in a general pull request comment or in the chat.
 - When a review asks for a change, fix it and add what prevents the mistake: a lint rule first, then a line in this file, then a skill.
 
 ## Skills
