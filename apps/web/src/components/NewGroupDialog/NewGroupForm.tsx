@@ -1,8 +1,8 @@
 import type { JSX, SubmitEvent } from 'react'
-import { useCallback, useState } from 'react'
 import { Button } from '@trameset/canut/button'
 import { Input } from '@trameset/canut/input'
 import { questionGroupCollection } from '#src/db/question-group.collection.ts'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 interface NewGroupFormProps {
@@ -13,22 +13,19 @@ export function NewGroupForm({ onCreated }: NewGroupFormProps): JSX.Element {
   const { t: translate } = useTranslation()
   const [name, setName] = useState('')
 
-  const changeName = useCallback((event: { target: { value: string } }): void => {
+  const changeName = (event: { target: { value: string } }): void => {
     setName(event.target.value)
-  }, [])
+  }
 
-  const createQuestionGroup = useCallback(
-    (event: SubmitEvent<HTMLFormElement>): void => {
-      event.preventDefault()
-      questionGroupCollection.insert({
-        createdAt: Date.now(),
-        id: crypto.randomUUID(),
-        name: name.trim(),
-      })
-      onCreated()
-    },
-    [name, onCreated],
-  )
+  const createQuestionGroup = (event: SubmitEvent<HTMLFormElement>): void => {
+    event.preventDefault()
+    questionGroupCollection.insert({
+      createdAt: Date.now(),
+      id: crypto.randomUUID(),
+      name: name.trim(),
+    })
+    onCreated()
+  }
 
   return (
     <form className="grid gap-4" onSubmit={createQuestionGroup}>

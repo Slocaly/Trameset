@@ -29,6 +29,37 @@ export default defineConfig({
           'node/no-top-level-await': 'off',
         },
       },
+      {
+        files: ['apps/web/**'],
+        rules: {
+          'eslint/no-restricted-imports': [
+            'error',
+            {
+              paths: [
+                {
+                  importNames: ['fireEvent'],
+                  message: 'Use userEvent from @testing-library/user-event.',
+                  name: '@testing-library/react',
+                },
+                {
+                  importNames: ['fireEvent'],
+                  message: 'Use userEvent from @testing-library/user-event.',
+                  name: '@testing-library/dom',
+                },
+                {
+                  importNames: ['memo', 'useCallback', 'useMemo'],
+                  message: 'React Compiler memoizes apps/web: write plain functions and values.',
+                  name: 'react',
+                },
+              ],
+            },
+          ],
+          'react-perf/jsx-no-jsx-as-prop': 'off',
+          'react-perf/jsx-no-new-array-as-prop': 'off',
+          'react-perf/jsx-no-new-function-as-prop': 'off',
+          'react-perf/jsx-no-new-object-as-prop': 'off',
+        },
+      },
       { files: ['**/*.config.ts'], rules: { 'import/no-default-export': 'off' } },
       {
         env: { vitest: true },
