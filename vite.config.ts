@@ -60,6 +60,17 @@ export default defineConfig({
           'react-perf/jsx-no-new-object-as-prop': 'off',
         },
       },
+      {
+        files: ['apps/web/src/components/Form/Form.tsx'],
+        rules: { 'eslint/no-void': 'off' },
+      },
+      {
+        files: [
+          'apps/web/src/components/Form/Form.tsx',
+          'apps/web/src/components/FormField/FormField.tsx',
+        ],
+        rules: { 'react/jsx-props-no-spreading': 'off', 'react/no-clone-element': 'off' },
+      },
       { files: ['**/*.config.ts'], rules: { 'import/no-default-export': 'off' } },
       {
         env: { vitest: true },
