@@ -31,11 +31,4 @@ function startTheme(): void {
   })
 }
 
-export {
-  THEME_PREFERENCES,
-  isThemePreference,
-  readThemePreference,
-  saveThemePreference,
-  startTheme,
-}
-export type { ThemePreference }
+export { isThemePreference, readThemePreference, saveThemePreference, startTheme }
