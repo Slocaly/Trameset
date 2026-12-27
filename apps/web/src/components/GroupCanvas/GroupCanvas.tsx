@@ -2,9 +2,9 @@ import '@xyflow/react/dist/style.css'
 import { ConnectionMode, ReactFlow } from '@xyflow/react'
 import { eq, useLiveQuery } from '@tanstack/react-db'
 import { mindmapEdges, mindmapNodes } from './mindmap.ts'
-import { DroppedQuestionDialog } from '#src/components/NewQuestionDialog/DroppedQuestionDialog.tsx'
 import type { JSX } from 'react'
 import type { MindmapGroup } from './mindmap.ts'
+import { NewQuestionDialog } from '#src/components/NewQuestionDialog/NewQuestionDialog.tsx'
 import { QuestionNode } from './QuestionNode.tsx'
 import { RootNode } from './RootNode.tsx'
 import { questionCollection } from '#src/db/question.collection.ts'
@@ -43,7 +43,7 @@ export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
         onConnectEnd={startDrop}
         nodeTypes={nodeTypes}
       />
-      {drop && <DroppedQuestionDialog drop={drop} onClose={closeDrop} />}
+      {drop && <NewQuestionDialog drop={drop} onClose={closeDrop} />}
     </section>
   )
 }

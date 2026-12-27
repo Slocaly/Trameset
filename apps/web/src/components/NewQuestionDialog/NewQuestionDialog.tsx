@@ -4,12 +4,12 @@ import type { JSX } from 'react'
 import { NewQuestionForm } from './NewQuestionForm.tsx'
 import { useTranslation } from 'react-i18next'
 
-interface DroppedQuestionDialogProps {
+interface NewQuestionDialogProps {
   readonly drop: DroppedQuestion
   readonly onClose: () => void
 }
 
-export function DroppedQuestionDialog({ drop, onClose }: DroppedQuestionDialogProps): JSX.Element {
+export function NewQuestionDialog({ drop, onClose }: NewQuestionDialogProps): JSX.Element {
   const { t } = useTranslation('questions')
 
   const changeOpen = (open: boolean): void => {
