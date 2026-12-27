@@ -15,7 +15,7 @@ export function QuestionNode({
       <Handle position={Position.Left} type="target" />
       <Card>
         <CardTitle level="h3">{data.label}</CardTitle>
-        <NodeAddQuestion data={data} nodeId={id} />
+        <NodeAddQuestion groupId={data.groupId} label={data.label} nodeId={id} />
       </Card>
       <Handle position={Position.Right} type="source" />
     </div>

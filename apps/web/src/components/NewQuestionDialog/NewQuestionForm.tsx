@@ -23,9 +23,10 @@ export function NewQuestionForm({
 }: NewQuestionFormProps): JSX.Element {
   const { t } = useTranslation('questions')
 
-  const schema = createNewQuestionSchema(t)
-
-  const form = useForm({ defaultValues: { questionText: '' }, resolver: zodResolver(schema) })
+  const form = useForm({
+    defaultValues: { questionText: '' },
+    resolver: zodResolver(createNewQuestionSchema(t)),
+  })
 
   const createQuestion = ({ questionText }: NewQuestionValues): void => {
     questionCollection.insert({

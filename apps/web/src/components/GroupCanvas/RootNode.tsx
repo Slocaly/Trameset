@@ -11,7 +11,7 @@ export function RootNode({ data, id }: NodeProps & { readonly data: MindmapLabel
     <div className="w-56">
       <Card variant="muted">
         <CardTitle level="h2">{data.label}</CardTitle>
-        <NodeAddQuestion data={data} nodeId={id} />
+        <NodeAddQuestion groupId={data.groupId} label={data.label} nodeId={id} />
       </Card>
       <Handle position={Position.Right} type="source" />
     </div>
