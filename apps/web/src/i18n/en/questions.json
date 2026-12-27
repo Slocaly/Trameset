@@ -2,6 +2,15 @@
   "canvas": {
     "label": "Question mindmap"
   },
+  "delete": {
+    "alone": "This question will be deleted.",
+    "cancel": "Cancel",
+    "confirm": "Delete",
+    "title": "Delete “{{question}}”?",
+    "trigger": "Delete the question {{question}}",
+    "withBranches_one": "This question and its sub-question will be deleted.",
+    "withBranches_other": "This question and its {{count}} sub-questions will be deleted."
+  },
   "empty": {
     "title": "No groups yet",
     "description": "A group is a mindmap of questions. Create your first one to get started."
