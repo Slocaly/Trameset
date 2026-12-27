@@ -1,5 +1,5 @@
 import type { Edge, Node } from '@xyflow/react'
-import { nodeHeight, nodeWidth, opposites, rootPosition } from './placement.ts'
+import { nodeHeight, nodeWidth, opposites, rootPosition, sideToward } from './placement.ts'
 import type { Question } from '#src/db/question.collection.ts'
 
 interface MindmapGroup {
@@ -12,15 +12,24 @@ interface MindmapLabel extends Record<string, unknown> {
 }
 
 function mindmapEdges(group: MindmapGroup, questions: readonly Question[]): Edge[] {
+  const positions = new Map<string, Question['position']>([
+    [group.id, rootPosition],
+    ...questions.map((question): [string, Question['position']] => [
+      question.id,
+      question.position,
+    ]),
+  ])
+
   return questions.map((question) => {
     const source = question.parentId ?? group.id
+    const side = sideToward(positions.get(source) ?? rootPosition, question.position)
 
     return {
       id: `${source}-${question.id}`,
       source,
-      sourceHandle: question.side,
+      sourceHandle: side,
       target: question.id,
-      targetHandle: opposites[question.side],
+      targetHandle: opposites[side],
     }
   })
 }

@@ -22,11 +22,7 @@ function useDroppedQuestion(group: MindmapGroup): DroppedQuestionState {
     setDrop(
       dropFromPointer(
         group,
-        {
-          id: fromNode.id,
-          label: typeof label === 'string' ? label : '',
-          position: fromNode.internals.positionAbsolute,
-        },
+        { id: fromNode.id, label: typeof label === 'string' ? label : '' },
         to,
       ),
     )

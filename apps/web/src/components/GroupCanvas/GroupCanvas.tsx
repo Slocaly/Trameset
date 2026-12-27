@@ -5,17 +5,15 @@ import { mindmapEdges, mindmapNodes } from './mindmap.ts'
 import type { JSX } from 'react'
 import type { MindmapGroup } from './mindmap.ts'
 import { NewQuestionDialog } from '#src/components/NewQuestionDialog/NewQuestionDialog.tsx'
-import { QuestionNode } from './QuestionNode.tsx'
-import { RootNode } from './RootNode.tsx'
+import { nodeTypes } from './node-types.ts'
 import { questionCollection } from '#src/db/question.collection.ts'
+import { useDraggedPositions } from './use-dragged-positions.ts'
 import { useDroppedQuestion } from './use-dropped-question.ts'
 import { useTranslation } from 'react-i18next'
 
 interface GroupCanvasProps {
   readonly group: MindmapGroup
 }
-
-const nodeTypes = { question: QuestionNode, root: RootNode }
 
 export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
   const { t } = useTranslation('questions')
@@ -26,6 +24,9 @@ export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
       .orderBy(({ question }) => question.createdAt, 'asc'),
   )
 
+  const { nodes, onNodeDragStop, onNodesChange } = useDraggedPositions(
+    mindmapNodes(group, questions),
+  )
   const { closeDrop, drop, startDrop } = useDroppedQuestion(group)
 
   return (
@@ -37,10 +38,11 @@ export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
         connectionMode={ConnectionMode.Loose}
         edges={mindmapEdges(group, questions)}
         fitView
-        nodes={mindmapNodes(group, questions)}
+        nodes={nodes}
         nodesConnectable
-        nodesDraggable={false}
         onConnectEnd={startDrop}
+        onNodeDragStop={onNodeDragStop}
+        onNodesChange={onNodesChange}
         nodeTypes={nodeTypes}
       />
       {drop && <NewQuestionDialog drop={drop} onClose={closeDrop} />}

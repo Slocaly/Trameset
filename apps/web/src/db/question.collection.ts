@@ -13,7 +13,6 @@ interface Question {
   readonly id: string
   readonly parentId?: string | undefined
   readonly position: QuestionPosition
-  readonly side: QuestionSide
   readonly text: string
 }
 
