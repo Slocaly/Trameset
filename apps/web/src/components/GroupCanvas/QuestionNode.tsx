@@ -1,10 +1,9 @@
 import { Card } from '@trameset/canut/card'
-import { CardTitle } from '@trameset/canut/card-title'
-import { DeleteQuestionDialog } from '#src/components/DeleteQuestionDialog/DeleteQuestionDialog.tsx'
 import type { JSX } from 'react'
 import type { MindmapLabel } from './mindmap.ts'
 import type { NodeProps } from '@xyflow/react'
 import { NodeSides } from './NodeSides.tsx'
+import { QuestionNodeHeader } from './QuestionNodeHeader.tsx'
 
 export function QuestionNode({
   data,
@@ -13,8 +12,7 @@ export function QuestionNode({
   return (
     <div className="w-56">
       <Card>
-        <CardTitle level="h3">{data.label}</CardTitle>
-        <DeleteQuestionDialog label={data.label} questionId={id} />
+        <QuestionNodeHeader id={id} label={data.label} />
       </Card>
       <NodeSides />
     </div>

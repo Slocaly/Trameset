@@ -27,7 +27,7 @@ export function DeleteQuestionDialog({
   }
 
   return (
-    <div className="nopan flex justify-end">
+    <div className="nodrag nopan">
       <Button
         aria-label={t('delete.trigger', { question: label })}
         onClick={openDialog}
