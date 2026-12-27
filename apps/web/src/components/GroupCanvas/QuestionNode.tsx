@@ -6,13 +6,13 @@ import { NodeSides } from './NodeSides.tsx'
 import { QuestionNodeHeader } from './QuestionNodeHeader.tsx'
 
 export function QuestionNode({
-  data,
+  data: { label },
   id,
 }: NodeProps & { readonly data: MindmapLabel }): JSX.Element {
   return (
     <div className="w-56">
       <Card>
-        <QuestionNodeHeader id={id} label={data.label} />
+        <QuestionNodeHeader id={id} label={label} />
       </Card>
       <NodeSides />
     </div>
