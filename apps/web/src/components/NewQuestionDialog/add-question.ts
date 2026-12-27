@@ -1,30 +1,21 @@
 import type { QuestionPosition, QuestionSide } from '#src/db/question.collection.ts'
-import { nextQuestionPosition, rootPosition } from '#src/components/GroupCanvas/placement.ts'
 import { questionCollection } from '#src/db/question.collection.ts'
 
 interface NewQuestion {
   readonly groupId: string
-  readonly origin: QuestionPosition
   readonly parentId: string | undefined
-  readonly position?: QuestionPosition | undefined
+  readonly position: QuestionPosition
   readonly side: QuestionSide
   readonly text: string
 }
 
-function addQuestion({ groupId, origin, parentId, position, side, text }: NewQuestion): void {
-  const taken = [
-    rootPosition,
-    ...questionCollection.toArray
-      .filter((question) => question.groupId === groupId)
-      .map((question) => question.position),
-  ]
-
+function addQuestion({ groupId, parentId, position, side, text }: NewQuestion): void {
   questionCollection.insert({
     createdAt: Date.now(),
     groupId,
     id: crypto.randomUUID(),
     parentId,
-    position: position ?? nextQuestionPosition(origin, side, taken),
+    position,
     side,
     text,
   })

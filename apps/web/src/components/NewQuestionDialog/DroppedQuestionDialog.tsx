@@ -27,7 +27,6 @@ export function DroppedQuestionDialog({ drop, onClose }: DroppedQuestionDialogPr
       <NewQuestionForm
         groupId={drop.groupId}
         onCreated={onClose}
-        origin={drop.origin}
         parentId={drop.parentId}
         position={drop.position}
         side={drop.side}

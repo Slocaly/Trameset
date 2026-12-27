@@ -22,7 +22,6 @@ function dropFromPointer(
 
   return {
     groupId: group.id,
-    origin: source.position,
     parentId: source.id === group.id ? undefined : source.id,
     parentLabel: source.label,
     position,

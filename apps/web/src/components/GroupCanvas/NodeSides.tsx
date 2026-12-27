@@ -1,21 +1,27 @@
+import { Handle, Position } from '@xyflow/react'
 import type { JSX } from 'react'
-import type { MindmapLabel } from './mindmap.ts'
-import { NodeSide } from './NodeSide.tsx'
-import type { QuestionPosition } from '#src/db/question.collection.ts'
+import type { QuestionSide } from '#src/db/question.collection.ts'
 
-interface NodeSidesProps {
-  readonly data: MindmapLabel
-  readonly nodeId: string
-  readonly origin: QuestionPosition
+const anchors: Record<QuestionSide, Position> = {
+  bottom: Position.Bottom,
+  left: Position.Left,
+  right: Position.Right,
+  top: Position.Top,
 }
 
 const sides = ['top', 'right', 'bottom', 'left'] as const
 
-export function NodeSides({ data, nodeId, origin }: NodeSidesProps): JSX.Element {
+export function NodeSides(): JSX.Element {
   return (
     <>
       {sides.map((side) => (
-        <NodeSide data={data} key={side} nodeId={nodeId} origin={origin} side={side} />
+        <Handle
+          id={side}
+          isConnectableEnd={false}
+          key={side}
+          position={anchors[side]}
+          type="source"
+        />
       ))}
     </>
   )

@@ -16,7 +16,6 @@ type NewQuestionFormProps = Omit<NewQuestion, 'text'> & { readonly onCreated: ()
 export function NewQuestionForm({
   groupId,
   onCreated,
-  origin,
   parentId,
   position,
   side,
@@ -29,7 +28,7 @@ export function NewQuestionForm({
   })
 
   const createQuestion = ({ questionText }: NewQuestionValues): void => {
-    addQuestion({ groupId, origin, parentId, position, side, text: questionText })
+    addQuestion({ groupId, parentId, position, side, text: questionText })
     onCreated()
   }
 

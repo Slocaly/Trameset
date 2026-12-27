@@ -8,7 +8,6 @@ interface MindmapGroup {
 }
 
 interface MindmapLabel extends Record<string, unknown> {
-  readonly groupId: string
   readonly label: string
 }
 
@@ -28,7 +27,7 @@ function mindmapEdges(group: MindmapGroup, questions: readonly Question[]): Edge
 
 function mindmapNodes(group: MindmapGroup, questions: readonly Question[]): Node<MindmapLabel>[] {
   const root: Node<MindmapLabel> = {
-    data: { groupId: group.id, label: group.name },
+    data: { label: group.name },
     draggable: false,
     height: nodeHeight,
     id: group.id,
@@ -38,7 +37,7 @@ function mindmapNodes(group: MindmapGroup, questions: readonly Question[]): Node
   }
 
   const branches = questions.map((question): Node<MindmapLabel> => ({
-    data: { groupId: group.id, label: question.text },
+    data: { label: question.text },
     height: nodeHeight,
     id: question.id,
     position: question.position,
