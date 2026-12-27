@@ -20,7 +20,7 @@ interface Question {
 const questionCollection = createCollection(
   localStorageCollectionOptions<Question>({
     getKey: (question) => question.id,
-    storageKey: 'trameset:questions:v2',
+    storageKey: 'trameset:questions',
   }),
 )
 
