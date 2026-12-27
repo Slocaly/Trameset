@@ -6,11 +6,12 @@ interface NewQuestion {
   readonly groupId: string
   readonly origin: QuestionPosition
   readonly parentId: string | undefined
+  readonly position?: QuestionPosition | undefined
   readonly side: QuestionSide
   readonly text: string
 }
 
-function addQuestion({ groupId, origin, parentId, side, text }: NewQuestion): void {
+function addQuestion({ groupId, origin, parentId, position, side, text }: NewQuestion): void {
   const taken = [
     rootPosition,
     ...questionCollection.toArray
@@ -23,7 +24,7 @@ function addQuestion({ groupId, origin, parentId, side, text }: NewQuestion): vo
     groupId,
     id: crypto.randomUUID(),
     parentId,
-    position: nextQuestionPosition(origin, side, taken),
+    position: position ?? nextQuestionPosition(origin, side, taken),
     side,
     text,
   })

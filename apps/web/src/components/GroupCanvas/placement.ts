@@ -46,4 +46,15 @@ function nextQuestionPosition(
   return candidates.find((candidate) => !taken.some((other) => overlaps(candidate, other))) ?? base
 }
 
-export { nextQuestionPosition, nodeHeight, nodeWidth, opposites, rootPosition }
+function sideToward(origin: QuestionPosition, target: QuestionPosition): QuestionSide {
+  const deltaX = target.x - origin.x
+  const deltaY = target.y - origin.y
+
+  if (Math.abs(deltaX) >= Math.abs(deltaY)) {
+    return deltaX >= 0 ? 'right' : 'left'
+  }
+
+  return deltaY >= 0 ? 'bottom' : 'top'
+}
+
+export { nextQuestionPosition, nodeHeight, nodeWidth, opposites, rootPosition, sideToward }

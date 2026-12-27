@@ -28,7 +28,7 @@ const buttonPlacements: Record<QuestionSide, string> = {
 export function NodeSide({ data, nodeId, origin, side }: NodeSideProps): JSX.Element {
   return (
     <>
-      <Handle id={side} position={anchors[side]} type="source" />
+      <Handle id={side} isConnectableEnd={false} position={anchors[side]} type="source" />
       <div className={buttonPlacements[side]}>
         <NewQuestionDialog
           groupId={data.groupId}

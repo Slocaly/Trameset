@@ -18,6 +18,7 @@ export function NewQuestionForm({
   onCreated,
   origin,
   parentId,
+  position,
   side,
 }: NewQuestionFormProps): JSX.Element {
   const { t } = useTranslation('questions')
@@ -28,7 +29,7 @@ export function NewQuestionForm({
   })
 
   const createQuestion = ({ questionText }: NewQuestionValues): void => {
-    addQuestion({ groupId, origin, parentId, side, text: questionText })
+    addQuestion({ groupId, origin, parentId, position, side, text: questionText })
     onCreated()
   }
 
