@@ -16,6 +16,7 @@
     "description": "Un groupe est une carte mentale de questions. Créez le premier pour commencer."
   },
   "group": {
+    "root": "Groupe",
     "back": "Retour à mes questions",
     "notFound": {
       "description": "Ce groupe n’existe pas ou a été supprimé.",

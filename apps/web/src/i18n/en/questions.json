@@ -16,6 +16,7 @@
     "description": "A group is a mindmap of questions. Create your first one to get started."
   },
   "group": {
+    "root": "Group",
     "back": "Back to my questions",
     "notFound": {
       "description": "This group does not exist or was deleted.",
