@@ -2,17 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { GroupCanvas } from './GroupCanvas.tsx'
 import { questionCollection } from '#src/db/question.collection.ts'
 
-class ResizeObserverStub {
-  public readonly disconnect = vi.fn<() => void>()
-  public readonly observe = vi.fn<() => void>()
-  public readonly unobserve = vi.fn<() => void>()
-}
-
 describe('group canvas', () => {
-  beforeEach(() => {
-    vi.stubGlobal('ResizeObserver', ResizeObserverStub)
-  })
-
   it('shows the group as the root with its questions as branches', async () => {
     expect.hasAssertions()
 

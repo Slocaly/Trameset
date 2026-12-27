@@ -7,7 +7,15 @@ interface MindmapGroup {
 }
 
 interface MindmapLabel extends Record<string, unknown> {
+  readonly groupId: string
   readonly label: string
+}
+
+interface NodeEntry {
+  readonly groupId: string
+  readonly id: string
+  readonly label: string
+  readonly type: string
 }
 
 interface Placement {
@@ -17,8 +25,8 @@ interface Placement {
 
 const columnWidth = 280
 const nodeWidth = 224
-const nodeHeight = 72
-const rowHeight = 96
+const nodeHeight = 104
+const rowHeight = 128
 const single = 1
 const half = 2
 
@@ -31,11 +39,11 @@ function mindmapEdges(group: MindmapGroup, questions: readonly Question[]): Edge
 }
 
 function mindmapNode(
-  node: { readonly id: string; readonly label: string; readonly type: string },
+  node: NodeEntry,
   position: { readonly x: number; readonly y: number },
 ): Node<MindmapLabel> {
   return {
-    data: { label: node.label },
+    data: { groupId: node.groupId, label: node.label },
     height: nodeHeight,
     id: node.id,
     position,
@@ -62,10 +70,7 @@ function mindmapNodes(group: MindmapGroup, questions: readonly Question[]): Node
     return total
   }
 
-  const place = (
-    node: { readonly id: string; readonly label: string; readonly type: string },
-    { depth, startRow }: Placement,
-  ): Node<MindmapLabel>[] => {
+  const place = (node: NodeEntry, { depth, startRow }: Placement): Node<MindmapLabel>[] => {
     const own = mindmapNode(node, {
       x: depth * columnWidth,
       y: (startRow + (rowsOf(node.id) - single) / half) * rowHeight,
@@ -76,7 +81,7 @@ function mindmapNodes(group: MindmapGroup, questions: readonly Question[]): Node
     for (const child of childrenOf(node.id)) {
       descendants.push(
         ...place(
-          { id: child.id, label: child.text, type: 'question' },
+          { groupId: group.id, id: child.id, label: child.text, type: 'question' },
           { depth: depth + single, startRow: row },
         ),
       )
@@ -86,7 +91,10 @@ function mindmapNodes(group: MindmapGroup, questions: readonly Question[]): Node
     return [own, ...descendants]
   }
 
-  return place({ id: group.id, label: group.name, type: 'root' }, { depth: 0, startRow: 0 })
+  return place(
+    { groupId: group.id, id: group.id, label: group.name, type: 'root' },
+    { depth: 0, startRow: 0 },
+  )
 }
 
 export type { MindmapGroup, MindmapLabel }
