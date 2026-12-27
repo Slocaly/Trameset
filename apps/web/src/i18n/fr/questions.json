@@ -26,9 +26,7 @@
     "submit": "Ajouter",
     "text": "Question",
     "textRequired": "Saisissez une question",
-    "title": "Nouvelle question sous « {{parent}} »",
-    "trigger": "Ajouter une question",
-    "triggerFor": "Ajouter une question sous {{parent}}"
+    "title": "Nouvelle question sous « {{parent}} »"
   },
   "title": "Mes questions"
 }

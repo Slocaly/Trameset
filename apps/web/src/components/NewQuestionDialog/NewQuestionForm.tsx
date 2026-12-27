@@ -3,23 +3,22 @@ import { Form } from '#src/components/Form/Form.tsx'
 import { FormField } from '#src/components/FormField/FormField.tsx'
 import { Input } from '@trameset/canut/input'
 import type { JSX } from 'react'
+import type { NewQuestion } from './add-question.ts'
 import type { NewQuestionValues } from './NewQuestionForm.schema.ts'
+import { addQuestion } from './add-question.ts'
 import { createNewQuestionSchema } from './NewQuestionForm.schema.ts'
-import { questionCollection } from '#src/db/question.collection.ts'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 
-interface NewQuestionFormProps {
-  readonly groupId: string
-  readonly onCreated: () => void
-  readonly parentId: string | undefined
-}
+type NewQuestionFormProps = Omit<NewQuestion, 'text'> & { readonly onCreated: () => void }
 
 export function NewQuestionForm({
   groupId,
   onCreated,
   parentId,
+  position,
+  side,
 }: NewQuestionFormProps): JSX.Element {
   const { t } = useTranslation('questions')
 
@@ -29,13 +28,7 @@ export function NewQuestionForm({
   })
 
   const createQuestion = ({ questionText }: NewQuestionValues): void => {
-    questionCollection.insert({
-      createdAt: Date.now(),
-      groupId,
-      id: crypto.randomUUID(),
-      parentId,
-      text: questionText,
-    })
+    addQuestion({ groupId, parentId, position, side, text: questionText })
     onCreated()
   }
 

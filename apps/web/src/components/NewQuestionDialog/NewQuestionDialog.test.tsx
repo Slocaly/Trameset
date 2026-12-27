@@ -1,51 +1,46 @@
 import { render, screen } from '@testing-library/react'
-import { GroupCanvas } from '#src/components/GroupCanvas/GroupCanvas.tsx'
-import type { UserEvent } from '@testing-library/user-event'
+import { NewQuestionDialog } from './NewQuestionDialog.tsx'
 import userEvent from '@testing-library/user-event'
 
-async function addQuestion(user: UserEvent, parent: string, text: string): Promise<void> {
-  await user.click(
-    await screen.findByRole('button', { name: `Ajouter une question sous ${parent}` }),
-  )
-  await user.type(screen.getByRole('textbox', { name: 'Question' }), text)
-  await user.click(screen.getByRole('button', { name: 'Ajouter' }))
-}
+const drop = {
+  groupId: 'group-1',
+  parentId: undefined,
+  parentLabel: 'Databases',
+  position: { x: 400, y: 0 },
+  side: 'right',
+} as const
 
-describe('new question dialog', () => {
-  it('adds a question under the group from the root node', async () => {
+describe('dropped question dialog', () => {
+  it('names the question it hangs from', async () => {
     expect.hasAssertions()
 
-    render(<GroupCanvas group={{ id: 'group-2', name: 'Algorithms' }} />)
-
-    await addQuestion(userEvent.setup(), 'Algorithms', 'What is a heap?')
-
-    await expect(screen.findByRole('heading', { name: 'What is a heap?' })).resolves.toBeVisible()
-  })
-
-  it('adds a question under another question', async () => {
-    expect.hasAssertions()
-
-    render(<GroupCanvas group={{ id: 'group-3', name: 'Databases' }} />)
-    const user = userEvent.setup()
-
-    await addQuestion(user, 'Databases', 'What is an index?')
-    await addQuestion(user, 'What is an index?', 'When does it hurt?')
+    render(<NewQuestionDialog drop={drop} onClose={vi.fn<() => void>()} />)
 
     await expect(
-      screen.findByRole('heading', { name: 'When does it hurt?' }),
+      screen.findByRole('dialog', { name: 'Nouvelle question sous « Databases »' }),
     ).resolves.toBeVisible()
+  })
+
+  it('closes once a question is added', async () => {
+    expect.hasAssertions()
+
+    const onClose = vi.fn<() => void>()
+    render(<NewQuestionDialog drop={drop} onClose={onClose} />)
+    const user = userEvent.setup()
+
+    await user.type(await screen.findByRole('textbox', { name: 'Question' }), 'What is an index?')
+    await user.click(screen.getByRole('button', { name: 'Ajouter' }))
+
+    expect(onClose).toHaveBeenCalledWith()
   })
 
   it('asks for a question before adding one', async () => {
     expect.hasAssertions()
 
-    render(<GroupCanvas group={{ id: 'group-4', name: 'Networks' }} />)
+    render(<NewQuestionDialog drop={drop} onClose={vi.fn<() => void>()} />)
     const user = userEvent.setup()
 
-    await user.click(
-      await screen.findByRole('button', { name: 'Ajouter une question sous Networks' }),
-    )
-    await user.click(screen.getByRole('button', { name: 'Ajouter' }))
+    await user.click(await screen.findByRole('button', { name: 'Ajouter' }))
 
     await expect(screen.findByText('Saisissez une question')).resolves.toBeVisible()
   })

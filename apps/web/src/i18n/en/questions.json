@@ -26,9 +26,7 @@
     "submit": "Add",
     "text": "Question",
     "textRequired": "Enter a question",
-    "title": "New question under “{{parent}}”",
-    "trigger": "Add a question",
-    "triggerFor": "Add a question under {{parent}}"
+    "title": "New question under “{{parent}}”"
   },
   "title": "My questions"
 }
