@@ -23,12 +23,16 @@
     "trigger": "Nouveau groupe"
   },
   "question": {
+    "add": {
+      "bottom": "Ajouter une question sous {{parent}}",
+      "left": "Ajouter une question à gauche de {{parent}}",
+      "right": "Ajouter une question à droite de {{parent}}",
+      "top": "Ajouter une question au-dessus de {{parent}}"
+    },
     "submit": "Ajouter",
     "text": "Question",
     "textRequired": "Saisissez une question",
-    "title": "Nouvelle question sous « {{parent}} »",
-    "trigger": "Ajouter une question",
-    "triggerFor": "Ajouter une question sous {{parent}}"
+    "title": "Nouvelle question sous « {{parent}} »"
   },
   "title": "Mes questions"
 }

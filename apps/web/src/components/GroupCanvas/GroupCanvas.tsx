@@ -1,10 +1,10 @@
 import '@xyflow/react/dist/style.css'
+import { ConnectionMode, ReactFlow } from '@xyflow/react'
 import { eq, useLiveQuery } from '@tanstack/react-db'
 import { mindmapEdges, mindmapNodes } from './mindmap.ts'
 import type { JSX } from 'react'
 import type { MindmapGroup } from './mindmap.ts'
 import { QuestionNode } from './QuestionNode.tsx'
-import { ReactFlow } from '@xyflow/react'
 import { RootNode } from './RootNode.tsx'
 import { questionCollection } from '#src/db/question.collection.ts'
 import { useTranslation } from 'react-i18next'
@@ -30,6 +30,7 @@ export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
       className="h-[calc(100vh-14rem)] rounded-lg border border-line"
     >
       <ReactFlow
+        connectionMode={ConnectionMode.Loose}
         edges={mindmapEdges(group, questions)}
         fitView
         nodes={mindmapNodes(group, questions)}
