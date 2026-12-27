@@ -29,7 +29,6 @@ export function NewQuestionDialog({ drop, onClose }: NewQuestionDialogProps): JS
         onCreated={onClose}
         parentId={drop.parentId}
         position={drop.position}
-        side={drop.side}
       />
     </Dialog>
   )

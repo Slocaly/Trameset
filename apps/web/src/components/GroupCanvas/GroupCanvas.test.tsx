@@ -12,7 +12,6 @@ describe('group canvas', () => {
       groupId: group.id,
       id: 'question-1',
       position: { x: 288, y: 0 },
-      side: 'right',
       text: 'How would you scale a chat app?',
     })
     questionCollection.insert({
@@ -21,7 +20,6 @@ describe('group canvas', () => {
       id: 'question-2',
       parentId: 'question-1',
       position: { x: 576, y: 0 },
-      side: 'right',
       text: 'Where would you cache?',
     })
     render(<GroupCanvas group={group} />)

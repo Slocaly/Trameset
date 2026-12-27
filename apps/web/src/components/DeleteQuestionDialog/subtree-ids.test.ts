@@ -7,7 +7,6 @@ function question(id: string, parentId?: string): Parameters<typeof subtreeIds>[
     id,
     parentId,
     position: { x: 0, y: 0 },
-    side: 'right',
     text: id,
   }
 }

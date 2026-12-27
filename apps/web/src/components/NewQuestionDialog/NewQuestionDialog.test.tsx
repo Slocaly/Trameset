@@ -7,7 +7,6 @@ const drop = {
   parentId: undefined,
   parentLabel: 'Databases',
   position: { x: 400, y: 0 },
-  side: 'right',
 } as const
 
 describe('dropped question dialog', () => {

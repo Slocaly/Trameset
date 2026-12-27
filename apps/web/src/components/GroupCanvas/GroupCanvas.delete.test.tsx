@@ -5,7 +5,7 @@ import { questionCollection } from '#src/db/question.collection.ts'
 import userEvent from '@testing-library/user-event'
 
 function seed(groupId: string): void {
-  const base = { createdAt: 1, groupId, position: { x: 0, y: 0 }, side: 'right' } as const
+  const base = { createdAt: 1, groupId, position: { x: 0, y: 0 } } as const
   const questions: Question[] = [
     { ...base, id: `${groupId}-a`, text: 'Parent question' },
     { ...base, id: `${groupId}-b`, parentId: `${groupId}-a`, text: 'Child question' },
