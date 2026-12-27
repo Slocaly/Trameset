@@ -44,6 +44,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - In `apps/web`, split a component into files instead of holding JSX in variables above the `return`. Several components in one file are not a fix for lint's JSX depth limit.
 - In `apps/web`, import across folders with `#src/...`, never with `../`.
 - An accessible name says what the element is, never how or where it is displayed: no "mobile" or "desktop" in it.
+- Write the items of a Canut list as JSX, one `<Item>` after another, never with `.map` over a constant array, and give each icon its own component file instead of a lookup of paths.
 - Name a variable or a prop after what it holds, never `data`: use the name of the thing, such as `label` or `groupId`. A name a library imposes is fine, and you can rename it when you destructure it.
 - Name each TanStack DB collection after its domain, such as `questionGroupCollection`, in `apps/web/src/db/<domain>.collection.ts`. Whoever reads a collection handles its loading state, so a local collection can become a remote one without touching the components.
 - Every form uses react-hook-form with a zod schema through `zodResolver`: `<Form form onSubmit>` wraps `<FormField label name>`, which registers its Canut control. Never hold form values in `useState`.

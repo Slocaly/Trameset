@@ -5,6 +5,9 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { i18n } from './i18n/index.ts'
 import { router } from './router.ts'
+import { startTheme } from './theme/theme.ts'
+
+startTheme()
 
 const root = document.querySelector('#root')
 
