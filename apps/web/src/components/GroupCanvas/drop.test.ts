@@ -7,7 +7,7 @@ describe('dropping a question on the canvas', () => {
   it('centres the new question on the pointer', () => {
     expect.hasAssertions()
 
-    const dropped = dropFromPointer(group, source, { x: 612, y: 52 })
+    const dropped = dropFromPointer(group, source, { x: 612, y: 36 })
 
     expect(dropped.position).toStrictEqual({ x: 500, y: 0 })
   })

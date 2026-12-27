@@ -5,11 +5,13 @@ import type { MindmapLabel } from './mindmap.ts'
 import type { NodeProps } from '@xyflow/react'
 import { NodeSides } from './NodeSides.tsx'
 
-export function RootNode({ data }: NodeProps & { readonly data: MindmapLabel }): JSX.Element {
+export function RootNode({
+  data: { label },
+}: NodeProps & { readonly data: MindmapLabel }): JSX.Element {
   return (
     <div className="w-56">
       <Card variant="muted">
-        <CardTitle level="h2">{data.label}</CardTitle>
+        <CardTitle level="h2">{label}</CardTitle>
       </Card>
       <NodeSides />
     </div>

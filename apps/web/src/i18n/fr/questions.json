@@ -2,6 +2,15 @@
   "canvas": {
     "label": "Carte mentale des questions"
   },
+  "delete": {
+    "alone": "Cette question sera supprimée.",
+    "cancel": "Annuler",
+    "confirm": "Supprimer",
+    "title": "Supprimer « {{question}} » ?",
+    "trigger": "Supprimer la question {{question}}",
+    "withBranches_one": "Cette question et sa sous-question seront supprimées.",
+    "withBranches_other": "Cette question et ses {{count}} sous-questions seront supprimées."
+  },
   "empty": {
     "title": "Aucun groupe pour l’instant",
     "description": "Un groupe est une carte mentale de questions. Créez le premier pour commencer."

@@ -1,15 +1,18 @@
 import { Card } from '@trameset/canut/card'
-import { CardTitle } from '@trameset/canut/card-title'
 import type { JSX } from 'react'
 import type { MindmapLabel } from './mindmap.ts'
 import type { NodeProps } from '@xyflow/react'
 import { NodeSides } from './NodeSides.tsx'
+import { QuestionNodeHeader } from './QuestionNodeHeader.tsx'
 
-export function QuestionNode({ data }: NodeProps & { readonly data: MindmapLabel }): JSX.Element {
+export function QuestionNode({
+  data: { label },
+  id,
+}: NodeProps & { readonly data: MindmapLabel }): JSX.Element {
   return (
     <div className="w-56">
       <Card>
-        <CardTitle level="h3">{data.label}</CardTitle>
+        <QuestionNodeHeader id={id} label={label} />
       </Card>
       <NodeSides />
     </div>

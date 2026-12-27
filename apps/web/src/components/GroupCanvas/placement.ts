@@ -1,7 +1,7 @@
 import type { QuestionPosition, QuestionSide } from '#src/db/question.collection.ts'
 
 const nodeWidth = 224
-const nodeHeight = 104
+const nodeHeight = 72
 
 const rootPosition: QuestionPosition = { x: 0, y: 0 }
 
