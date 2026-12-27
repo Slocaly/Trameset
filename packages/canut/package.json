@@ -22,6 +22,8 @@
     "./progress": "./src/components/Progress/Progress.tsx",
     "./radio-group": "./src/components/RadioGroup/RadioGroup.tsx",
     "./radio-option": "./src/components/RadioGroup/RadioOption.tsx",
+    "./segmented-control": "./src/components/SegmentedControl/SegmentedControl.tsx",
+    "./segmented-control-item": "./src/components/SegmentedControl/SegmentedControlItem.tsx",
     "./select": "./src/components/Select/Select.tsx",
     "./separator": "./src/components/Separator/Separator.tsx",
     "./sidebar": "./src/components/Sidebar/Sidebar.tsx",
