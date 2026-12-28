@@ -18,6 +18,7 @@
   "group": {
     "root": "Groupe",
     "back": "Retour à mes questions",
+    "export": "Exporter",
     "notFound": {
       "description": "Ce groupe n’existe pas ou a été supprimé.",
       "title": "Groupe introuvable"

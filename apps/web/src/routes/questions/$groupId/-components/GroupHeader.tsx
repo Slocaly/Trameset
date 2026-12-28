@@ -1,13 +1,15 @@
 import { ArrowLeft } from 'lucide-react'
+import { ExportDeckButton } from './ExportDeckButton/ExportDeckButton.tsx'
 import type { JSX } from 'react'
 import { Link } from '@tanstack/react-router'
+import type { QuestionGroup } from '#src/routes/questions/-db/question-group.collection.ts'
 import { useTranslation } from 'react-i18next'
 
 interface GroupHeaderProps {
-  readonly name: string
+  readonly group: QuestionGroup
 }
 
-export function GroupHeader({ name }: GroupHeaderProps): JSX.Element {
+export function GroupHeader({ group }: GroupHeaderProps): JSX.Element {
   const { t } = useTranslation('questions')
 
   return (
@@ -16,7 +18,10 @@ export function GroupHeader({ name }: GroupHeaderProps): JSX.Element {
         <ArrowLeft aria-hidden="true" size={16} />
         <Link to="/questions">{t('group.back')}</Link>
       </div>
-      <h1 className="text-2xl font-semibold">{name}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-2xl font-semibold">{group.name}</h1>
+        <ExportDeckButton group={group} />
+      </div>
     </div>
   )
 }
