@@ -18,12 +18,15 @@ const icon = (path: string): ReactElement => (
 )
 
 const meta = {
+  argTypes: {
+    orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
+  },
   component: Toolbar,
   parameters: {
     docs: {
       description: {
         component:
-          'A floating, pill-shaped row of the main actions of a screen. Put it where it is used, such as at the bottom of a canvas. Put one ToolbarButton per action inside the Toolbar, each with an icon as its child and a label that names the action. The label is the accessible name and shows as a tooltip on hover or focus, so pick icons that are understood without it on touch screens. Arrow keys move between buttons. It cannot be restyled.',
+          'A floating pill of the main actions of a screen, a row by default or a column with orientation vertical. Put it where it is used, such as at the bottom of a canvas. Put one ToolbarButton per action inside the Toolbar, each with an icon as its child and a label that names the action. The label is the accessible name and shows as a tooltip on hover or focus, so pick icons that are understood without it on touch screens. Arrow keys move between buttons, left and right in a row, up and down in a column, where tooltips open to the side. It cannot be restyled.',
       },
     },
   },
@@ -41,4 +44,6 @@ const meta = {
 
 export default meta
 
-export const Playground: StoryObj<typeof Toolbar> = { args: { 'aria-label': 'Actions' } }
+export const Playground: StoryObj<typeof Toolbar> = {
+  args: { 'aria-label': 'Actions', orientation: 'horizontal' },
+}

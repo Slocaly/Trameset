@@ -6,14 +6,15 @@ export interface TooltipProps {
   readonly content: string
   readonly defaultOpen?: boolean | undefined
   readonly open?: boolean | undefined
+  readonly side?: 'bottom' | 'left' | 'right' | 'top' | undefined
   readonly trigger: ReactElement
 }
 
-export function Tooltip({ content, trigger, ...props }: TooltipProps): ReactElement {
+export function Tooltip({ content, side, trigger, ...props }: TooltipProps): ReactElement {
   return (
     <BaseTooltip.Root {...props}>
       <BaseTooltip.Trigger render={trigger} />
-      <TooltipPopup content={content} />
+      <TooltipPopup content={content} side={side} />
     </BaseTooltip.Root>
   )
 }

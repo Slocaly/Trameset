@@ -1,8 +1,9 @@
 import type { ReactElement, ReactNode } from 'react'
+import { use, useMemo } from 'react'
 import { Toolbar as BaseToolbar } from '@base-ui/react/toolbar'
+import { ToolbarOrientation } from './toolbar-orientation.ts'
 import { Tooltip } from '@trameset/canut/tooltip'
 import { toolbarButtonStyles } from './ToolbarButton.styles.ts'
-import { useMemo } from 'react'
 
 export interface ToolbarButtonProps {
   readonly children: ReactNode
@@ -17,6 +18,7 @@ export function ToolbarButton({
   label,
   onClick,
 }: ToolbarButtonProps): ReactElement {
+  const orientation = use(ToolbarOrientation)
   const button = useMemo(
     () => (
       <BaseToolbar.Button
@@ -31,5 +33,7 @@ export function ToolbarButton({
     [children, disabled, label, onClick],
   )
 
-  return <Tooltip content={label} trigger={button} />
+  const side = orientation === 'vertical' ? 'right' : 'top'
+
+  return <Tooltip content={label} side={side} trigger={button} />
 }

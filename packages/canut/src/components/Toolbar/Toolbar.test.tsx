@@ -5,9 +5,9 @@ import userEvent from '@testing-library/user-event'
 
 const onClick = vi.fn<() => void>()
 
-function renderToolbar(): void {
+function renderToolbar(orientation?: 'vertical'): void {
   render(
-    <Toolbar aria-label="Actions">
+    <Toolbar aria-label="Actions" orientation={orientation}>
       <ToolbarButton label="Add" onClick={onClick}>
         +
       </ToolbarButton>
@@ -71,6 +71,18 @@ describe('toolbar keyboard', () => {
 
     await user.tab()
     await user.keyboard('{ArrowRight}')
+
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Delete' }))
+  })
+
+  it('moves down a vertical toolbar with the down arrow', async () => {
+    expect.hasAssertions()
+
+    const user = userEvent.setup()
+    renderToolbar('vertical')
+
+    await user.tab()
+    await user.keyboard('{ArrowDown}')
 
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Delete' }))
   })

@@ -5,6 +5,7 @@ import { Tooltip } from './Tooltip.tsx'
 const meta = {
   argTypes: {
     content: { control: 'text' },
+    side: { control: 'inline-radio', options: ['top', 'right', 'bottom', 'left'] },
     trigger: { control: false },
   },
   args: {
@@ -16,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A short label that appears when the trigger is hovered or focused. It only names or explains the trigger, so keep it to a few words. Screen readers do not announce it, so the trigger needs its own accessible name, and nothing the user must read or do goes inside it. It cannot be restyled.',
+          'A short label that appears when the trigger is hovered or focused. It only names or explains the trigger, so keep it to a few words. It opens on top unless side says otherwise, and moves over when there is no room. Screen readers do not announce it, so the trigger needs its own accessible name, and nothing the user must read or do goes inside it. It cannot be restyled.',
       },
     },
   },
