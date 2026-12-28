@@ -14,14 +14,15 @@ import { useTranslation } from 'react-i18next'
 
 interface InterviewMapProps {
   readonly deck: MindmapGroup
+  readonly finished: boolean
   readonly interviewId: string
 }
 
-export function InterviewMap({ deck, interviewId }: InterviewMapProps): JSX.Element {
+export function InterviewMap({ deck, finished, interviewId }: InterviewMapProps): JSX.Element {
   const { t } = useTranslation('interviews')
   const { edges, nodes } = useInterviewGraph(deck, interviewId)
   const [reviewed, setReviewed] = useState<Node<MindmapLabel>>()
-  const [cloudsShown, setCloudsShown] = useState(true)
+  const [cloudsShown, setCloudsShown] = useState(false)
   const toggleClouds = (): void => {
     setCloudsShown((shown) => !shown)
   }
@@ -52,7 +53,12 @@ export function InterviewMap({ deck, interviewId }: InterviewMapProps): JSX.Elem
         onNodeClick={review}
       >
         {cloudsShown ? <RatingClouds nodes={nodes} /> : undefined}
-        <InterviewToolbar cloudsShown={cloudsShown} onToggleClouds={toggleClouds} />
+        <InterviewToolbar
+          finished={finished}
+          interviewId={interviewId}
+          cloudsShown={cloudsShown}
+          onToggleClouds={toggleClouds}
+        />
       </ReactFlow>
       <ReviewDialog interviewId={interviewId} onClose={closeReview} question={reviewed} />
     </section>

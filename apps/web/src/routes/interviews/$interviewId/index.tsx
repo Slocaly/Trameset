@@ -38,7 +38,11 @@ function InterviewPage(): JSX.Element {
         <InterviewHeader intervieweeName={interview.intervieweeName} />
       </div>
       {deck ? (
-        <InterviewMap deck={deck} interviewId={interview.id} />
+        <InterviewMap
+          deck={deck}
+          finished={interview.status === 'finished'}
+          interviewId={interview.id}
+        />
       ) : (
         <p className="pt-24 text-center text-fg-muted">{t('deckMissing')}</p>
       )}
