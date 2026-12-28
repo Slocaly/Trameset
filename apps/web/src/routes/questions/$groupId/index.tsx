@@ -28,7 +28,7 @@ function GroupPage(): JSX.Element {
 
   return (
     <div className="grid gap-6">
-      <GroupHeader name={group.name} />
+      <GroupHeader group={group} />
       <GroupCanvas group={group} />
     </div>
   )

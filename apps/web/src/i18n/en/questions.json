@@ -18,6 +18,7 @@
   "group": {
     "root": "Group",
     "back": "Back to my questions",
+    "export": "Export",
     "notFound": {
       "description": "This group does not exist or was deleted.",
       "title": "Group not found"
