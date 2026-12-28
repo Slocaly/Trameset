@@ -38,22 +38,21 @@ export function AnswerScale({ interviewId, nodeId }: AnswerScaleProps): JSX.Elem
   }
 
   return (
-    <div className="shrink-0">
-      <Scale
-        aria-label={t('page.rating.label')}
-        onValueChange={rate}
-        value={answerRating?.rating ?? ''}
-      >
-        <ScaleItem value="good" variant="success">
-          {t('page.rating.good')}
-        </ScaleItem>
-        <ScaleItem value="average" variant="warning">
-          {t('page.rating.average')}
-        </ScaleItem>
-        <ScaleItem value="weak" variant="danger">
-          {t('page.rating.weak')}
-        </ScaleItem>
-      </Scale>
-    </div>
+    <Scale
+      aria-label={t('page.rating.label')}
+      onValueChange={rate}
+      value={answerRating?.rating ?? ''}
+      variant="horizontal"
+    >
+      <ScaleItem value="good" variant="success">
+        {t('page.rating.good')}
+      </ScaleItem>
+      <ScaleItem value="average" variant="warning">
+        {t('page.rating.average')}
+      </ScaleItem>
+      <ScaleItem value="weak" variant="danger">
+        {t('page.rating.weak')}
+      </ScaleItem>
+    </Scale>
   )
 }
