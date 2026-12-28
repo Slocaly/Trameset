@@ -1,7 +1,7 @@
 import '@xyflow/react/dist/style.css'
 import { ConnectionMode, ReactFlow } from '@xyflow/react'
 import { eq, useLiveQuery } from '@tanstack/react-db'
-import { mindmapEdges, mindmapNodes } from './mindmap.ts'
+import { mindmapEdges, mindmapNodes, questionsAt } from './mindmap.ts'
 import type { JSX } from 'react'
 import type { MindmapGroup } from './mindmap.ts'
 import { NewQuestionDialog } from '#src/components/NewQuestionDialog/NewQuestionDialog.tsx'
@@ -36,7 +36,7 @@ export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
     >
       <ReactFlow
         connectionMode={ConnectionMode.Loose}
-        edges={mindmapEdges(group, questions)}
+        edges={mindmapEdges(group, questionsAt(questions, nodes))}
         fitView
         nodes={nodes}
         nodesConnectable

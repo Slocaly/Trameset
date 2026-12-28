@@ -11,6 +11,12 @@ interface DraggedPositions {
   readonly onNodesChange: OnNodesChange<MindmapNode>
 }
 
+const onNodeDragStop: OnNodeDrag<MindmapNode> = (_event, node) => {
+  questionCollection.update(node.id, (draft) => {
+    draft.position = node.position
+  })
+}
+
 function useDraggedPositions(stored: readonly MindmapNode[]): DraggedPositions {
   const [dragged, setDragged] = useState<Record<string, XYPosition>>({})
 
@@ -27,13 +33,6 @@ function useDraggedPositions(stored: readonly MindmapNode[]): DraggedPositions {
         setDragged((current) => ({ ...current, [id]: position }))
       }
     }
-  }
-
-  const onNodeDragStop: OnNodeDrag<MindmapNode> = (_event, node) => {
-    questionCollection.update(node.id, (draft) => {
-      draft.position = node.position
-    })
-    setDragged({})
   }
 
   return { nodes, onNodeDragStop, onNodesChange }
