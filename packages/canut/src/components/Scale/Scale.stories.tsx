@@ -33,14 +33,15 @@ function Render({ value: chosenValue, ...args }: ScaleProps): ReactElement {
 const meta = {
   argTypes: {
     value: { control: 'inline-radio', options: ['', 'good', 'average', 'weak'] },
+    variant: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
   },
-  args: { 'aria-label': 'Answer', value: 'average' },
+  args: { 'aria-label': 'Answer', value: 'average', variant: 'vertical' },
   component: Scale,
   parameters: {
     docs: {
       description: {
         component:
-          'A vertical track of dots, like the Trameset logo, to judge something. It needs an aria-label that names it, and each ScaleItem takes a value, a text label and a success, warning or danger variant. Picking the chosen dot again clears it, and the value is then an empty string. Use a SegmentedControl instead when one choice must stay on. It cannot be restyled.',
+          'A track of dots, like the Trameset logo, to judge something. The vertical variant joins the dots with a line, and the horizontal one is a row of equal tiles that fills its width, for touch. It needs an aria-label that names it, and each ScaleItem takes a value, a text label and a success, warning or danger variant. Picking the chosen dot again clears it, and the value is then an empty string. Use a SegmentedControl instead when one choice must stay on. It cannot be restyled.',
       },
     },
   },

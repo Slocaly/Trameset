@@ -1,6 +1,7 @@
 import type { ReactElement, ReactNode } from 'react'
 import { useCallback, useMemo } from 'react'
 import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group'
+import type { VariantProps } from 'class-variance-authority'
 import { scaleStyles } from './Scale.styles.ts'
 
 export interface ScaleProps {
@@ -8,6 +9,7 @@ export interface ScaleProps {
   readonly children: ReactNode
   readonly onValueChange: (value: string) => void
   readonly value: string
+  readonly variant?: VariantProps<typeof scaleStyles>['variant']
 }
 
 export function Scale({
@@ -15,6 +17,7 @@ export function Scale({
   children,
   onValueChange,
   value,
+  variant,
 }: ScaleProps): ReactElement {
   const values = useMemo(() => (value === '' ? [] : [value]), [value])
   const changeValue = useCallback(
@@ -27,9 +30,9 @@ export function Scale({
   return (
     <BaseToggleGroup
       aria-label={ariaLabel}
-      className={scaleStyles}
+      className={scaleStyles({ variant })}
       onValueChange={changeValue}
-      orientation="vertical"
+      orientation={variant ?? 'vertical'}
       value={values}
     >
       {children}
