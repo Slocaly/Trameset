@@ -1,4 +1,4 @@
-import { createCollection, localStorageCollectionOptions } from '@tanstack/react-db'
+import { BasicIndex, createCollection, localStorageCollectionOptions } from '@tanstack/react-db'
 
 export interface QuestionGroup {
   readonly createdAt: number
@@ -6,9 +6,11 @@ export interface QuestionGroup {
   readonly name: string
 }
 
-export const questionGroupCollection = createCollection(
-  localStorageCollectionOptions<QuestionGroup>({
+export const questionGroupCollection = createCollection({
+  ...localStorageCollectionOptions<QuestionGroup>({
     getKey: (group) => group.id,
     storageKey: 'trameset:groups',
   }),
-)
+  autoIndex: 'eager',
+  defaultIndexType: BasicIndex,
+})

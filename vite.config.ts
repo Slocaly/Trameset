@@ -72,13 +72,13 @@ export default defineConfig({
         },
       },
       {
-        files: ['apps/web/src/routes/questions/-components/Form/Form.tsx'],
+        files: ['apps/web/src/routes/-components/Form/Form.tsx'],
         rules: { 'eslint/no-void': 'off' },
       },
       {
         files: [
-          'apps/web/src/routes/questions/-components/Form/Form.tsx',
-          'apps/web/src/routes/questions/-components/FormField/FormField.tsx',
+          'apps/web/src/routes/-components/Form/Form.tsx',
+          'apps/web/src/routes/-components/FormField/FormField.tsx',
         ],
         rules: { 'react/jsx-props-no-spreading': 'off', 'react/no-clone-element': 'off' },
       },

@@ -1,5 +1,5 @@
 import { Button } from '@trameset/canut/button'
-import { Form } from '#src/routes/questions/-components/Form/Form.tsx'
+import { Form } from '#src/routes/-components/Form/Form.tsx'
 import type { JSX } from 'react'
 import type { NewNode } from './add-node.ts'
 import type { NewNodeValues } from './NewNodeForm.schema.ts'

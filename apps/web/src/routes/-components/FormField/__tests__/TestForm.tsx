@@ -1,6 +1,6 @@
 import type { JSX, ReactNode } from 'react'
 import type { FieldValues } from 'react-hook-form'
-import { Form } from '#src/routes/questions/-components/Form/Form.tsx'
+import { Form } from '#src/routes/-components/Form/Form.tsx'
 import { useForm } from 'react-hook-form'
 import type { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
