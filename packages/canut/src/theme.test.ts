@@ -17,7 +17,7 @@ const LUMINANCE_OFFSET = 0.05
 const SURFACES = ['canvas', 'surface', 'surface-muted'] as const
 const TEXT_COLORS = ['fg', 'fg-muted', 'accent', 'success', 'warning', 'danger'] as const
 const ON_SUBTLE_COLORS = ['fg', 'fg-muted', 'accent'] as const
-const FILLS_WITH_ON_ACCENT = ['accent', 'accent-hover'] as const
+const FILLS_WITH_ON_ACCENT = ['accent', 'accent-hover', 'success', 'warning', 'danger'] as const
 const GRAPHIC_COLORS = ['line-strong', 'accent'] as const
 
 type Palette = ReadonlyMap<string, string>

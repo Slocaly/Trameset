@@ -51,3 +51,19 @@ describe('segmented control', () => {
     expect(onValueChange).not.toHaveBeenCalled()
   })
 })
+
+describe('unanswered segmented control', () => {
+  it('leaves every choice off until one is picked', () => {
+    expect.hasAssertions()
+
+    render(
+      <SegmentedControl aria-label="Answer">
+        <SegmentedControlItem value="good" variant="success">
+          Good
+        </SegmentedControlItem>
+      </SegmentedControl>,
+    )
+
+    expect(screen.getByRole('button', { name: 'Good' }).getAttribute('aria-pressed')).toBe('false')
+  })
+})

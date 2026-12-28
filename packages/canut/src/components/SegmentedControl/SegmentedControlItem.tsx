@@ -4,8 +4,9 @@ import {
   segmentedControlItemStyles,
 } from './SegmentedControlItem.styles.ts'
 import { Toggle as BaseToggle } from '@base-ui/react/toggle'
+import type { VariantProps } from 'class-variance-authority'
 
-export interface SegmentedControlItemProps {
+export type SegmentedControlItemProps = VariantProps<typeof segmentedControlItemStyles> & {
   readonly children: string
   readonly disabled?: boolean | undefined
   readonly icon?: ReactNode
@@ -17,9 +18,14 @@ export function SegmentedControlItem({
   disabled,
   icon,
   value,
+  variant,
 }: SegmentedControlItemProps): ReactElement {
   return (
-    <BaseToggle className={segmentedControlItemStyles} disabled={disabled} value={value}>
+    <BaseToggle
+      className={segmentedControlItemStyles({ variant })}
+      disabled={disabled}
+      value={value}
+    >
       {icon === undefined ? undefined : (
         <span aria-hidden="true" className={segmentedControlIconStyles}>
           {icon}
