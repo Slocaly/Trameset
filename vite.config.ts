@@ -30,6 +30,11 @@ export default defineConfig({
         },
       },
       {
+        env: { node: true },
+        files: ['apps/web/offline-plugin.ts'],
+        rules: { 'import/no-nodejs-modules': 'off' },
+      },
+      {
         files: ['apps/web/**'],
         rules: {
           'eslint/no-restricted-imports': [
