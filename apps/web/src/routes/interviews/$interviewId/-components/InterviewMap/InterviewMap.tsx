@@ -3,6 +3,7 @@ import { ConnectionMode, ReactFlow } from '@xyflow/react'
 import type { MindmapGroup, MindmapLabel } from '#src/routes/-components/Mindmap/mindmap.ts'
 import type { JSX } from 'react'
 import type { Node } from '@xyflow/react'
+import { RatingClouds } from './RatingClouds.tsx'
 import { ReviewDialog } from './ReviewDialog.tsx'
 import { interviewNodeTypes } from './interview-node-types.ts'
 import { useInterviewGraph } from './use-interview-graph.ts'
@@ -37,13 +38,16 @@ export function InterviewMap({ deck, interviewId }: InterviewMapProps): JSX.Elem
         edges={edges}
         fitView
         fitViewOptions={FIT_VIEW}
+        minZoom={0.1}
         nodes={nodes}
         nodesConnectable={false}
         nodesDraggable={false}
         nodesFocusable={false}
         nodeTypes={interviewNodeTypes}
         onNodeClick={review}
-      />
+      >
+        <RatingClouds nodes={nodes} />
+      </ReactFlow>
       <ReviewDialog interviewId={interviewId} onClose={closeReview} question={reviewed} />
     </section>
   )
