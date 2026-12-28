@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "group": {
+    "id": "sample-react",
+    "name": "Sample: React",
+    "createdAt": 1
+  },
+  "nodes": [
+    {
+      "id": "sample-react-state",
+      "kind": "question",
+      "text": "When would you lift state up?",
+      "position": {
+        "x": -320,
+        "y": 0
+      },
+      "createdAt": 1
+    },
+    {
+      "id": "sample-react-keys",
+      "kind": "question",
+      "text": "Why does a list item need a key?",
+      "position": {
+        "x": 320,
+        "y": 0
+      },
+      "createdAt": 2
+    },
+    {
+      "id": "sample-react-index",
+      "kind": "question",
+      "text": "When is an index a bad key?",
+      "position": {
+        "x": 640,
+        "y": 0
+      },
+      "createdAt": 3,
+      "parentId": "sample-react-keys"
+    }
+  ]
+}
