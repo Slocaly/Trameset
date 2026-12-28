@@ -27,6 +27,13 @@ function withPositions(questions: readonly Question[]): PlacedQuestion[] {
   }))
 }
 
+function questionsAt(questions: readonly Question[], nodes: readonly Node[]): Question[] {
+  return questions.map((question) => ({
+    ...question,
+    position: nodes.find((node) => node.id === question.id)?.position ?? question.position,
+  }))
+}
+
 function mindmapEdges(group: MindmapGroup, allQuestions: readonly Question[]): Edge[] {
   const questions = withPositions(allQuestions)
   const positions = new Map<string, QuestionPosition>([
@@ -75,4 +82,4 @@ function mindmapNodes(
 }
 
 export type { MindmapGroup, MindmapLabel }
-export { mindmapEdges, mindmapNodes }
+export { mindmapEdges, mindmapNodes, questionsAt }
