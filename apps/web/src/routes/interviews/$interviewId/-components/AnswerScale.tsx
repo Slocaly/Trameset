@@ -38,7 +38,7 @@ export function AnswerScale({ interviewId, nodeId }: AnswerScaleProps): JSX.Elem
   }
 
   return (
-    <div className="shrink-0">
+    <div className="-ml-2">
       <Scale
         aria-label={t('page.rating.label')}
         onValueChange={rate}

@@ -30,24 +30,24 @@ export function NodeNavigator({ deck, interviewId }: NodeNavigatorProps): JSX.El
 
   const current = nodes.find((node) => node.id === nodeId)
   const parent = nodes.find((node) => node.id === current?.parentId)
-  const children = nodes.filter((node) => node.parentId === current?.id)
 
   return (
-    <div className="grid gap-4">
-      {current && (
-        <ParentLink
+    <div className="grid gap-8">
+      <div className="grid gap-2">
+        {current && (
+          <ParentLink
+            interviewId={interviewId}
+            label={parent?.text ?? deck.name}
+            nodeId={parent?.id}
+          />
+        )}
+        <CurrentNode
           interviewId={interviewId}
-          label={parent?.text ?? deck.name}
-          nodeId={parent?.id}
+          label={current?.text ?? deck.name}
+          questionId={current && current.kind !== 'group' ? current.id : undefined}
         />
-      )}
-      <CurrentNode
-        interviewId={interviewId}
-        kind={current ? (current.kind ?? 'question') : 'root'}
-        label={current?.text ?? deck.name}
-        nodeId={current?.id}
-      />
-      <ChildNodes interviewId={interviewId} nodes={children} />
+      </div>
+      <ChildNodes deckNodes={nodes} interviewId={interviewId} parentId={current?.id} />
     </div>
   )
 }

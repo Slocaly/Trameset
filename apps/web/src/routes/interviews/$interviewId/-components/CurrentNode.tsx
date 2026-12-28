@@ -1,21 +1,23 @@
 import { AnswerScale } from './AnswerScale.tsx'
 import type { JSX } from 'react'
-import { NodeCard } from './NodeCard.tsx'
-import type { NodeKind } from '#src/routes/questions/-db/node.collection.ts'
 
 interface CurrentNodeProps {
   readonly interviewId: string
-  readonly kind: NodeKind | 'root'
   readonly label: string
-  readonly nodeId?: string | undefined
+  readonly questionId?: string | undefined
 }
 
-export function CurrentNode({ interviewId, kind, label, nodeId }: CurrentNodeProps): JSX.Element {
+export function CurrentNode({ interviewId, label, questionId }: CurrentNodeProps): JSX.Element {
   return (
-    <div className="flex items-center gap-4">
-      <NodeCard kind={kind} label={label} />
-      {kind === 'question' && nodeId !== undefined && (
-        <AnswerScale interviewId={interviewId} key={nodeId} nodeId={nodeId} />
+    <div className="grid justify-items-start gap-4">
+      <h2
+        aria-live="polite"
+        className="text-2xl font-semibold text-balance wrap-anywhere md:text-3xl"
+      >
+        {label}
+      </h2>
+      {questionId !== undefined && (
+        <AnswerScale interviewId={interviewId} key={questionId} nodeId={questionId} />
       )}
     </div>
   )

@@ -21,11 +21,10 @@
   "page": {
     "back": "Retour aux entretiens",
     "children": "Nœuds suivants",
-    "kind": {
-      "group": "Groupe",
-      "question": "Question",
-      "root": "Départ"
-    },
+    "followUps_one": "{{count}} relance",
+    "followUps_other": "{{count}} relances",
+    "items_one": "{{count}} élément",
+    "items_other": "{{count}} éléments",
     "notFound": {
       "description": "Il a peut-être été supprimé.",
       "title": "Entretien introuvable"

@@ -17,10 +17,10 @@ export function ParentLink({ interviewId, label, nodeId }: ParentLinkProps): JSX
   )
 
   return (
-    <div className="flex justify-center">
+    <div className="-ml-4 grid grid-cols-[minmax(0,max-content)] [&_svg]:shrink-0">
       <Button as={parentLink} variant="ghost">
         <ArrowUp aria-hidden="true" size={16} />
-        {t('page.parent', { label })}
+        <span className="truncate">{t('page.parent', { label })}</span>
       </Button>
     </div>
   )

@@ -52,7 +52,7 @@ describe('interview page', () => {
     await userEvent.click(await screen.findByRole('link', { name: /Ada/u }))
 
     await expect(screen.findByRole('heading', { name: 'System design' })).resolves.toBeVisible()
-    expect(screen.getByRole('link', { name: 'Caching' })).toBeVisible()
+    expect(screen.getByRole('link', { name: /Caching/u })).toBeVisible()
   })
 
   it('goes down to a child and back up to its parent', async () => {
@@ -62,8 +62,8 @@ describe('interview page', () => {
     await renderAt('/interviews/interview-1')
     const user = userEvent.setup()
 
-    await user.click(await screen.findByRole('link', { name: 'Caching' }))
-    await user.click(await screen.findByRole('link', { name: 'How does eviction work?' }))
+    await user.click(await screen.findByRole('link', { name: /Caching/u }))
+    await user.click(await screen.findByRole('link', { name: /eviction/u }))
 
     await expect(
       screen.findByRole('heading', { level: 2, name: 'How does eviction work?' }),
@@ -93,7 +93,7 @@ describe('answer rating', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Bonne' }))
     await user.click(screen.getByRole('link', { name: 'Remonter à Caching' }))
-    await user.click(await screen.findByRole('link', { name: 'How does eviction work?' }))
+    await user.click(await screen.findByRole('link', { name: /eviction/u }))
 
     const good = await screen.findByRole('button', { name: 'Bonne', pressed: true })
     await user.click(good)
@@ -109,5 +109,29 @@ describe('answer rating', () => {
 
     await expect(screen.findByRole('heading', { level: 2, name: 'Caching' })).resolves.toBeVisible()
     expect(screen.queryByRole('group', { name: 'Réponse' })).toBeNull()
+  })
+})
+
+describe('next nodes', () => {
+  it('shows how much a group holds', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1')
+
+    await expect(screen.findByRole('link', { name: /Caching.*1 élément/u })).resolves.toBeVisible()
+  })
+
+  it('shows how a question was answered', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1?node=eviction')
+    const user = userEvent.setup()
+
+    await user.click(await screen.findByRole('button', { name: 'Faible' }))
+    await user.click(screen.getByRole('link', { name: 'Remonter à Caching' }))
+
+    await expect(screen.findByRole('link', { name: /eviction.*Faible/u })).resolves.toBeVisible()
   })
 })
