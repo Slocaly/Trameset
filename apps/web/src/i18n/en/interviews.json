@@ -18,5 +18,15 @@
     "title": "New interview",
     "trigger": "New interview"
   },
+  "page": {
+    "back": "Back to interviews",
+    "kind": {
+      "root": "Start"
+    },
+    "notFound": {
+      "description": "It may have been deleted.",
+      "title": "Interview not found"
+    }
+  },
   "title": "My interviews"
 }

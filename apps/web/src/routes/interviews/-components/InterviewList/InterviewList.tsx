@@ -32,6 +32,7 @@ export function InterviewList(): JSX.Element {
         <InterviewListItem
           date={interview.date}
           deckName={group?.name ?? t('deckMissing')}
+          id={interview.id}
           intervieweeName={interview.intervieweeName}
           key={interview.id}
         />
