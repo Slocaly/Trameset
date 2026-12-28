@@ -18,5 +18,15 @@
     "title": "Nouvel entretien",
     "trigger": "Nouvel entretien"
   },
+  "page": {
+    "back": "Retour aux entretiens",
+    "kind": {
+      "root": "Départ"
+    },
+    "notFound": {
+      "description": "Il a peut-être été supprimé.",
+      "title": "Entretien introuvable"
+    }
+  },
   "title": "Mes entretiens"
 }

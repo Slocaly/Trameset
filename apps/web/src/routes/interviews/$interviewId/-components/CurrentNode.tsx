@@ -1,0 +1,23 @@
+import { Card } from '@trameset/canut/card'
+import { CardTitle } from '@trameset/canut/card-title'
+import type { JSX } from 'react'
+import { useTranslation } from 'react-i18next'
+
+interface CurrentNodeProps {
+  readonly label: string
+}
+
+export function CurrentNode({ label }: CurrentNodeProps): JSX.Element {
+  const { t } = useTranslation('interviews')
+
+  return (
+    <div className="rounded-lg text-center shadow-md ring-2 ring-accent">
+      <Card>
+        <p className="text-xs font-semibold tracking-wide text-accent uppercase">
+          {t('page.kind.root')}
+        </p>
+        <CardTitle level="h2">{label}</CardTitle>
+      </Card>
+    </div>
+  )
+}
