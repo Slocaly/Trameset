@@ -1,10 +1,10 @@
 import { createFileRoute, useParams } from '@tanstack/react-router'
 import { eq, useLiveQuery } from '@tanstack/react-db'
+import { DeckViews } from './-components/DeckViews.tsx'
 import { InterviewHeader } from './-components/InterviewHeader.tsx'
 import { InterviewNotFound } from './-components/InterviewNotFound.tsx'
 import type { JSX } from 'react'
 import { LoadingState } from '@trameset/canut/loading-state'
-import { NodeNavigator } from './-components/NodeNavigator.tsx'
 import { interviewCollection } from '#src/routes/interviews/-db/interview.collection.ts'
 import { questionGroupCollection } from '#src/routes/questions/-db/question-group.collection.ts'
 import { useTranslation } from 'react-i18next'
@@ -44,7 +44,7 @@ function InterviewPage(): JSX.Element {
     <div className="mx-auto grid max-w-2xl gap-6">
       <InterviewHeader intervieweeName={interview.intervieweeName} />
       {deck ? (
-        <NodeNavigator deck={deck} interviewId={interview.id} />
+        <DeckViews deck={deck} interviewId={interview.id} />
       ) : (
         <p className="text-center text-fg-muted">{t('deckMissing')}</p>
       )}
