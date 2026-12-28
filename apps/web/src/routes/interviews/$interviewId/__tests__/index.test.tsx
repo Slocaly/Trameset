@@ -158,7 +158,7 @@ describe('deck unfolding', () => {
 })
 
 describe('interview toolbar', () => {
-  it('hides the clouds and shows them again', async () => {
+  it('shows the clouds on demand and hides them again', async () => {
     expect.hasAssertions()
 
     seedInterview()
@@ -166,10 +166,10 @@ describe('interview toolbar', () => {
     const user = userEvent.setup()
     const actions = within(await findToolbar())
 
-    await user.click(actions.getByRole('button', { name: 'Masquer les nuages' }))
     await user.click(actions.getByRole('button', { name: 'Afficher les nuages' }))
+    await user.click(actions.getByRole('button', { name: 'Masquer les nuages' }))
 
-    expect(actions.getByRole('button', { name: 'Masquer les nuages' })).toBeVisible()
+    expect(actions.getByRole('button', { name: 'Afficher les nuages' })).toBeVisible()
     expect(actions.getByRole('button', { name: 'Recentrer la carte' })).toBeVisible()
   })
 })

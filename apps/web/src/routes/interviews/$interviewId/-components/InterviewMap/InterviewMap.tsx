@@ -22,7 +22,7 @@ export function InterviewMap({ deck, finished, interviewId }: InterviewMapProps)
   const { t } = useTranslation('interviews')
   const { edges, nodes } = useInterviewGraph(deck, interviewId)
   const [reviewed, setReviewed] = useState<Node<MindmapLabel>>()
-  const [cloudsShown, setCloudsShown] = useState(true)
+  const [cloudsShown, setCloudsShown] = useState(false)
   const toggleClouds = (): void => {
     setCloudsShown((shown) => !shown)
   }
