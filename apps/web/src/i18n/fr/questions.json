@@ -24,6 +24,13 @@
       "title": "Groupe introuvable"
     }
   },
+  "import": {
+    "copyName": "{{name}} (copie)",
+    "file": "Fichier du paquet",
+    "invalid": "Ce fichier n’est pas un paquet Trameset valide.",
+    "invalidTitle": "Import impossible",
+    "trigger": "Importer"
+  },
   "listLabel": "Groupes de questions",
   "loading": "Chargement des groupes",
   "new": {

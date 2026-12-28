@@ -24,6 +24,13 @@
       "title": "Group not found"
     }
   },
+  "import": {
+    "copyName": "{{name}} (copy)",
+    "file": "Deck file",
+    "invalid": "This file is not a valid Trameset deck.",
+    "invalidTitle": "Import failed",
+    "trigger": "Import"
+  },
   "listLabel": "Question groups",
   "loading": "Loading groups",
   "new": {
