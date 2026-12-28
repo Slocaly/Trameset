@@ -1,8 +1,8 @@
 import { Handle, Position } from '@xyflow/react'
 import type { JSX } from 'react'
-import type { QuestionSide } from '#src/db/question.collection.ts'
+import type { NodeSide } from '#src/db/node.collection.ts'
 
-const anchors: Record<QuestionSide, Position> = {
+const anchors: Record<NodeSide, Position> = {
   bottom: Position.Bottom,
   left: Position.Left,
   right: Position.Right,

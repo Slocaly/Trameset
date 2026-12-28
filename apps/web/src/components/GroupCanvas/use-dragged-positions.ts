@@ -1,6 +1,6 @@
 import type { Node, OnNodeDrag, OnNodesChange, XYPosition } from '@xyflow/react'
 import type { MindmapLabel } from './mindmap.ts'
-import { questionCollection } from '#src/db/question.collection.ts'
+import { nodeCollection } from '#src/db/node.collection.ts'
 import { useState } from 'react'
 
 type MindmapNode = Node<MindmapLabel>
@@ -18,7 +18,7 @@ interface DraggedPositions {
 }
 
 const onNodeDragStop: OnNodeDrag<MindmapNode> = (_event, node) => {
-  questionCollection.update(node.id, (draft) => {
+  nodeCollection.update(node.id, (draft) => {
     draft.position = node.position
   })
 }

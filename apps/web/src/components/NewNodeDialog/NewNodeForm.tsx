@@ -1,33 +1,33 @@
 import { Button } from '@trameset/canut/button'
 import { Form } from '#src/components/Form/Form.tsx'
 import type { JSX } from 'react'
-import type { NewQuestion } from './add-question.ts'
-import type { NewQuestionValues } from './NewQuestionForm.schema.ts'
+import type { NewNode } from './add-node.ts'
+import type { NewNodeValues } from './NewNodeForm.schema.ts'
 import { NodeKindField } from './NodeKindField.tsx'
 import { NodeTextField } from './NodeTextField.tsx'
-import { addQuestion } from './add-question.ts'
-import { createNewQuestionSchema } from './NewQuestionForm.schema.ts'
+import { addNode } from './add-node.ts'
+import { createNewNodeSchema } from './NewNodeForm.schema.ts'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { zodResolver } from '@hookform/resolvers/zod'
 
-type NewQuestionFormProps = Omit<NewQuestion, 'kind' | 'text'> & { readonly onCreated: () => void }
+type NewNodeFormProps = Omit<NewNode, 'kind' | 'text'> & { readonly onCreated: () => void }
 
-export function NewQuestionForm({
+export function NewNodeForm({
   groupId,
   onCreated,
   parentId,
   position,
-}: NewQuestionFormProps): JSX.Element {
+}: NewNodeFormProps): JSX.Element {
   const { t } = useTranslation('questions')
 
   const form = useForm({
-    defaultValues: { kind: 'question' as const, questionText: '' },
-    resolver: zodResolver(createNewQuestionSchema(t)),
+    defaultValues: { kind: 'question' as const, nodeText: '' },
+    resolver: zodResolver(createNewNodeSchema(t)),
   })
 
-  const createQuestion = ({ kind, questionText }: NewQuestionValues): void => {
-    addQuestion({ groupId, kind, parentId, position, text: questionText })
+  const createQuestion = ({ kind, nodeText }: NewNodeValues): void => {
+    addNode({ groupId, kind, parentId, position, text: nodeText })
     onCreated()
   }
 

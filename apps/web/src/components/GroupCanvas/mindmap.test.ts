@@ -1,9 +1,9 @@
-import type { Question } from '#src/db/question.collection.ts'
+import type { NodeRecord } from '#src/db/node.collection.ts'
 import { mindmapEdges } from './mindmap.ts'
 
 const group = { id: 'group-1', name: 'System design' }
 
-function question(id: string, position: Question['position'], parentId?: string): Question {
+function question(id: string, position: NodeRecord['position'], parentId?: string): NodeRecord {
   return { createdAt: 0, groupId: group.id, id, parentId, position, text: id }
 }
 

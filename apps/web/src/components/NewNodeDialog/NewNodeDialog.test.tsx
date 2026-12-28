@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { NewQuestionDialog } from './NewQuestionDialog.tsx'
+import { NewNodeDialog } from './NewNodeDialog.tsx'
 import userEvent from '@testing-library/user-event'
 
 const drop = {
@@ -13,7 +13,7 @@ describe('dropped question dialog', () => {
   it('names the question it hangs from', async () => {
     expect.hasAssertions()
 
-    render(<NewQuestionDialog drop={drop} onClose={vi.fn<() => void>()} />)
+    render(<NewNodeDialog drop={drop} onClose={vi.fn<() => void>()} />)
 
     await expect(
       screen.findByRole('dialog', { name: 'Nouveau nœud sous « Databases »' }),
@@ -24,7 +24,7 @@ describe('dropped question dialog', () => {
     expect.hasAssertions()
 
     const onClose = vi.fn<() => void>()
-    render(<NewQuestionDialog drop={drop} onClose={onClose} />)
+    render(<NewNodeDialog drop={drop} onClose={onClose} />)
     const user = userEvent.setup()
 
     await user.type(await screen.findByRole('textbox', { name: 'Question' }), 'What is an index?')
@@ -36,7 +36,7 @@ describe('dropped question dialog', () => {
   it('asks for a question before adding one', async () => {
     expect.hasAssertions()
 
-    render(<NewQuestionDialog drop={drop} onClose={vi.fn<() => void>()} />)
+    render(<NewNodeDialog drop={drop} onClose={vi.fn<() => void>()} />)
     const user = userEvent.setup()
 
     await user.click(await screen.findByRole('button', { name: 'Ajouter' }))
@@ -49,7 +49,7 @@ describe('dropped group node', () => {
   it('asks for a group name once Groupe is chosen', async () => {
     expect.hasAssertions()
 
-    render(<NewQuestionDialog drop={drop} onClose={vi.fn<() => void>()} />)
+    render(<NewNodeDialog drop={drop} onClose={vi.fn<() => void>()} />)
     const user = userEvent.setup()
 
     await user.click(await screen.findByRole('button', { name: 'Groupe' }))
