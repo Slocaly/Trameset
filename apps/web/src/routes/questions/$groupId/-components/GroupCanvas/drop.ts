@@ -1,5 +1,5 @@
-import { nodeHeight, nodeWidth } from './placement.ts'
-import type { MindmapGroup } from './mindmap.ts'
+import { nodeHeight, nodeWidth } from '#src/routes/-components/Mindmap/placement.ts'
+import type { MindmapGroup } from '#src/routes/-components/Mindmap/mindmap.ts'
 import type { NewNode } from '#src/routes/questions/$groupId/-components/NewNodeDialog/add-node.ts'
 import type { NodePosition } from '#src/routes/questions/-db/node.collection.ts'
 

@@ -1,5 +1,5 @@
 import type { DroppedNode } from './drop.ts'
-import type { MindmapGroup } from './mindmap.ts'
+import type { MindmapGroup } from '#src/routes/-components/Mindmap/mindmap.ts'
 import type { OnConnectEnd } from '@xyflow/react'
 import { dropFromPointer } from './drop.ts'
 import { useState } from 'react'
