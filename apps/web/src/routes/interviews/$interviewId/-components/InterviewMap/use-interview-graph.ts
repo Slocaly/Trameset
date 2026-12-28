@@ -1,13 +1,16 @@
 import type { Edge, Node } from '@xyflow/react'
-import type { MindmapGroup, MindmapLabel } from '#src/routes/-components/Mindmap/mindmap.ts'
 import { eq, useLiveQuery } from '@tanstack/react-db'
 import { mindmapEdges, mindmapNodes } from '#src/routes/-components/Mindmap/mindmap.ts'
+import type { InterviewNodeData } from './interview-node-data.ts'
+import type { MindmapGroup } from '#src/routes/-components/Mindmap/mindmap.ts'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
+import { shownRecords } from './shown-records.ts'
 import { useAnswerRatings } from '#src/routes/interviews/$interviewId/-db/use-answer-ratings.ts'
+import { useUnfoldedNodes } from './use-unfolded-nodes.ts'
 
 interface InterviewGraph {
   readonly edges: Edge[]
-  readonly nodes: Node<MindmapLabel & { readonly rating?: string | undefined }>[]
+  readonly nodes: Node<InterviewNodeData>[]
 }
 
 function useInterviewGraph(deck: MindmapGroup, interviewId: string): InterviewGraph {
@@ -18,10 +21,24 @@ function useInterviewGraph(deck: MindmapGroup, interviewId: string): InterviewGr
       .orderBy(({ question }) => question.createdAt, 'asc'),
   )
   const ratings = useAnswerRatings(interviewId)
-  const nodes = mindmapNodes(deck, questions).map((node) =>
-    Object.assign(node, { data: { label: node.data.label, rating: ratings.get(node.id) } }),
-  )
-  const edges = mindmapEdges(deck, questions)
+  const { toggle, unfolded } = useUnfoldedNodes()
+  const parentIds = new Set(questions.map(({ parentId }) => parentId))
+  const shownIds = new Set([deck.id, ...shownRecords(questions, unfolded).map(({ id }) => id)])
+  const nodes = mindmapNodes(deck, questions)
+    .filter(({ id }) => shownIds.has(id))
+    .map((node) =>
+      Object.assign(node, {
+        data: {
+          isUnfolded: parentIds.has(node.id) ? unfolded.has(node.id) : undefined,
+          label: node.data.label,
+          onToggle: (): void => {
+            toggle(node.id)
+          },
+          rating: ratings.get(node.id),
+        },
+      }),
+    )
+  const edges = mindmapEdges(deck, questions).filter(({ target }) => shownIds.has(target))
 
   return { edges, nodes }
 }

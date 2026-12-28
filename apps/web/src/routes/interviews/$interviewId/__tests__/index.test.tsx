@@ -6,6 +6,9 @@ import { questionGroupCollection } from '#src/routes/questions/-db/question-grou
 import { routeTree } from '#src/routeTree.gen.ts'
 import userEvent from '@testing-library/user-event'
 
+const CACHING = { name: 'Caching' }
+const FOLLOW_UPS = { name: 'Relances de How does eviction work?' }
+
 async function renderAt(path: string): Promise<void> {
   const history = createMemoryHistory({ initialEntries: [path] })
   const router = createRouter({ history, routeTree })
@@ -33,6 +36,13 @@ function seedInterview(): void {
     parentId: 'caching',
     text: 'How does eviction work?',
   })
+  nodeCollection.insert({
+    createdAt: 3,
+    groupId: 'deck-1',
+    id: 'lru',
+    parentId: 'eviction',
+    text: 'What is LRU?',
+  })
   interviewCollection.insert({
     createdAt: 1,
     date: '2026-03-14',
@@ -40,6 +50,12 @@ function seedInterview(): void {
     id: 'interview-1',
     intervieweeName: 'Ada',
   })
+}
+
+async function openUnfoldedInterview(): Promise<void> {
+  seedInterview()
+  await renderAt('/interviews/interview-1')
+  await userEvent.click(await screen.findByRole('button', CACHING))
 }
 
 describe('interview page', () => {
@@ -52,7 +68,7 @@ describe('interview page', () => {
     await userEvent.click(await screen.findByRole('link', { name: /Ada/u }))
 
     await expect(screen.findByRole('heading', { name: 'System design' })).resolves.toBeVisible()
-    await expect(screen.findByRole('heading', { name: 'Caching' })).resolves.toBeVisible()
+    await expect(screen.findByRole('button', { name: 'Caching' })).resolves.toBeVisible()
     expect(screen.queryByRole('navigation')).toBeNull()
   })
 
@@ -69,8 +85,7 @@ describe('question review', () => {
   it('rates a question in a modal and shows the rating on the map', async () => {
     expect.hasAssertions()
 
-    seedInterview()
-    await renderAt('/interviews/interview-1')
+    await openUnfoldedInterview()
     const user = userEvent.setup()
     const question = { name: 'How does eviction work?' }
 
@@ -90,9 +105,48 @@ describe('question review', () => {
     seedInterview()
     await renderAt('/interviews/interview-1')
 
-    const map = await screen.findByRole('region', { name: 'Plan du deck' })
+    await userEvent.click(await screen.findByRole('button', { name: 'Caching' }))
 
-    await expect(within(map).findByRole('heading', { name: 'Caching' })).resolves.toBeVisible()
-    expect(within(map).queryByRole('button', { name: 'Caching' })).toBeNull()
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+})
+
+describe('deck unfolding', () => {
+  it('shows only the direct children of the deck at first', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1')
+
+    await expect(screen.findByRole('button', CACHING)).resolves.toBeVisible()
+    expect(screen.queryByText('How does eviction work?')).toBeNull()
+  })
+
+  it('unfolds one level at a time without opening the review', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1')
+    await userEvent.click(await screen.findByRole('button', CACHING))
+
+    expect(screen.queryByText('What is LRU?')).toBeNull()
+
+    await userEvent.click(screen.getByRole('button', FOLLOW_UPS))
+
+    await expect(screen.findByText('What is LRU?')).resolves.toBeVisible()
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('folds a whole branch back', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1')
+    await userEvent.click(await screen.findByRole('button', CACHING))
+    await userEvent.click(screen.getByRole('button', FOLLOW_UPS))
+    await userEvent.click(screen.getByRole('button', CACHING))
+
+    expect(screen.queryByText('How does eviction work?')).toBeNull()
+    expect(screen.queryByText('What is LRU?')).toBeNull()
   })
 })

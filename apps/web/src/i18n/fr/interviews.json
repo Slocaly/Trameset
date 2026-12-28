@@ -20,6 +20,7 @@
   },
   "page": {
     "back": "Retour aux entretiens",
+    "followUps": "Relances de {{question}}",
     "map": "Plan du deck",
     "notFound": {
       "description": "Il a peut-être été supprimé.",
