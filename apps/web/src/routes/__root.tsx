@@ -1,7 +1,7 @@
 import { Outlet, createRootRoute } from '@tanstack/react-router'
-import { BottomNavigation } from '#src/components/BottomNavigation/BottomNavigation.tsx'
+import { BottomNavigation } from '#src/routes/-components/BottomNavigation/BottomNavigation.tsx'
 import type { JSX } from 'react'
-import { Sidebar } from '#src/components/Sidebar/Sidebar.tsx'
+import { Sidebar } from '#src/routes/-components/Sidebar/Sidebar.tsx'
 
 function RootLayout(): JSX.Element {
   return (

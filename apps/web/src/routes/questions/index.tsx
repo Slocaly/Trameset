@@ -1,6 +1,6 @@
-import { GroupList } from '#src/components/GroupList/GroupList.tsx'
+import { GroupList } from '#src/routes/questions/-components/GroupList/GroupList.tsx'
 import type { JSX } from 'react'
-import { NewGroupDialog } from '#src/components/NewGroupDialog/NewGroupDialog.tsx'
+import { NewGroupDialog } from '#src/routes/questions/-components/NewGroupDialog/NewGroupDialog.tsx'
 import { createFileRoute } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 

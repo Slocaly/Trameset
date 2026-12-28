@@ -40,14 +40,14 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 
 ## Web app
 
-- Routing is file-based with TanStack Router: one file per route in `apps/web/src/routes`, with its page component in the same file. `routeTree.gen.ts` is generated and committed: never edit it.
+- Routing is file-based with TanStack Router, and `apps/web/src/routes` holds everything a route uses. Every route is a folder with an `index.tsx` holding its page component, never a `$id.tsx` or `name.tsx` file. What a route uses lives in its private `-components/` and `-db/` folders next to its `index.tsx`. What two routes share lives in those folders at their closest common parent route. Only app bootstrap (`main.tsx`, `router.ts`, `i18n`, `theme`, `index.css`) stays outside `routes`. `routeTree.gen.ts` is generated and committed: never edit it.
 - In `apps/web`, split a component into files instead of holding JSX in variables above the `return`. Several components in one file are not a fix for lint's JSX depth limit.
 - In `apps/web`, import across folders with `#src/...`, never with `../`.
 - An accessible name says what the element is, never how or where it is displayed: no "mobile" or "desktop" in it.
 - Write the items of a Canut list as JSX, one `<Item>` after another, never with `.map` over a constant array, and give each icon its own component file instead of a lookup of paths.
 - When a type, a field or a component starts serving more than one kind of thing, rename it after the general concept in the same change, such as `node` and not `question` once groups are nodes too.
 - Name a variable or a prop after what it holds, never `data`: use the name of the thing, such as `label` or `groupId`. A name a library imposes is fine, and you can rename it when you destructure it.
-- Name each TanStack DB collection after its domain, such as `questionGroupCollection`, in `apps/web/src/db/<domain>.collection.ts`. Whoever reads a collection handles its loading state, so a local collection can become a remote one without touching the components.
+- Name each TanStack DB collection after its domain, such as `questionGroupCollection`, in a `-db/` folder, as `<domain>.collection.ts`, at the route that owns it. Whoever reads a collection handles its loading state, so a local collection can become a remote one without touching the components.
 - Every form uses react-hook-form with a zod schema through `zodResolver`: `<Form form onSubmit>` wraps `<FormField label name>`, which registers its Canut control. Never hold form values in `useState`.
 - Translations live in `apps/web/src/i18n/<language>/<domain>.json`, one file per domain, loaded on demand. A component calls `useTranslation("<domain>")` and uses `t` as it comes, never renamed. Every visible string goes through them.
 
