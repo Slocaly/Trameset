@@ -26,6 +26,7 @@
       "question": "Question",
       "root": "Départ"
     },
+    "map": "Plan du deck",
     "notFound": {
       "description": "Il a peut-être été supprimé.",
       "title": "Entretien introuvable"

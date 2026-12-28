@@ -26,6 +26,7 @@
       "question": "Question",
       "root": "Start"
     },
+    "map": "Deck map",
     "notFound": {
       "description": "It may have been deleted.",
       "title": "Interview not found"

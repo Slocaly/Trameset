@@ -1,5 +1,5 @@
 import { RouterProvider, createMemoryHistory, createRouter } from '@tanstack/react-router'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { interviewCollection } from '#src/routes/interviews/-db/interview.collection.ts'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { questionGroupCollection } from '#src/routes/questions/-db/question-group.collection.ts'
@@ -51,7 +51,9 @@ describe('interview page', () => {
 
     await userEvent.click(await screen.findByRole('link', { name: /Ada/u }))
 
-    await expect(screen.findByRole('heading', { name: 'System design' })).resolves.toBeVisible()
+    const [title] = await screen.findAllByRole('heading', { name: 'System design' })
+
+    expect(title).toBeVisible()
     expect(screen.getByRole('link', { name: 'Caching' })).toBeVisible()
   })
 
@@ -109,5 +111,37 @@ describe('answer rating', () => {
 
     await expect(screen.findByRole('heading', { level: 2, name: 'Caching' })).resolves.toBeVisible()
     expect(screen.queryByRole('group', { name: 'Réponse' })).toBeNull()
+  })
+})
+
+describe('question review', () => {
+  it('rates a question in a modal and shows the rating on the map', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1')
+    const user = userEvent.setup()
+    const question = { name: 'How does eviction work?' }
+
+    await user.click(await screen.findByRole('button', question))
+    const dialog = await screen.findByRole('dialog', question)
+    await user.click(await within(dialog).findByRole('button', { name: 'Bonne' }))
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }))
+
+    await expect(
+      screen.findByRole('button', { ...question, description: 'Bonne' }),
+    ).resolves.toBeVisible()
+  })
+
+  it('is not offered on a group', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1')
+
+    const map = await screen.findByRole('region', { name: 'Plan du deck' })
+
+    await expect(within(map).findByRole('heading', { name: 'Caching' })).resolves.toBeVisible()
+    expect(within(map).queryByRole('button', { name: 'Caching' })).toBeNull()
   })
 })
