@@ -33,3 +33,19 @@ describe('group canvas', () => {
     ).resolves.toBeVisible()
   })
 })
+
+describe('a question saved without a position', () => {
+  it('still shows the question on the canvas', async () => {
+    expect.hasAssertions()
+
+    questionCollection.insert({
+      createdAt: 1,
+      groupId: 'legacy-1',
+      id: 'legacy-1-a',
+      text: 'Saved earlier',
+    })
+    render(<GroupCanvas group={{ id: 'legacy-1', name: 'Legacy' }} />)
+
+    await expect(screen.findByRole('heading', { name: 'Saved earlier' })).resolves.toBeVisible()
+  })
+})

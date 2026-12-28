@@ -1,6 +1,15 @@
 import type { Edge, Node } from '@xyflow/react'
-import { nodeHeight, nodeWidth, opposites, rootPosition, sideToward } from './placement.ts'
-import type { Question } from '#src/db/question.collection.ts'
+import type { Question, QuestionPosition } from '#src/db/question.collection.ts'
+import {
+  legacyPosition,
+  nodeHeight,
+  nodeWidth,
+  opposites,
+  rootPosition,
+  sideToward,
+} from './placement.ts'
+
+type PlacedQuestion = Question & { readonly position: QuestionPosition }
 
 interface MindmapGroup {
   readonly id: string
@@ -11,13 +20,18 @@ interface MindmapLabel extends Record<string, unknown> {
   readonly label: string
 }
 
-function mindmapEdges(group: MindmapGroup, questions: readonly Question[]): Edge[] {
-  const positions = new Map<string, Question['position']>([
+function withPositions(questions: readonly Question[]): PlacedQuestion[] {
+  return questions.map((question, index) => ({
+    ...question,
+    position: question.position ?? legacyPosition(index),
+  }))
+}
+
+function mindmapEdges(group: MindmapGroup, allQuestions: readonly Question[]): Edge[] {
+  const questions = withPositions(allQuestions)
+  const positions = new Map<string, QuestionPosition>([
     [group.id, rootPosition],
-    ...questions.map((question): [string, Question['position']] => [
-      question.id,
-      question.position,
-    ]),
+    ...questions.map((question): [string, QuestionPosition] => [question.id, question.position]),
   ])
 
   return questions.map((question) => {
@@ -34,21 +48,24 @@ function mindmapEdges(group: MindmapGroup, questions: readonly Question[]): Edge
   })
 }
 
-function mindmapNodes(group: MindmapGroup, questions: readonly Question[]): Node<MindmapLabel>[] {
+function mindmapNodes(
+  group: MindmapGroup,
+  allQuestions: readonly Question[],
+): Node<MindmapLabel>[] {
   const root: Node<MindmapLabel> = {
     data: { label: group.name },
     draggable: false,
-    height: nodeHeight,
     id: group.id,
+    initialHeight: nodeHeight,
     position: rootPosition,
     type: 'root',
     width: nodeWidth,
   }
 
-  const branches = questions.map((question): Node<MindmapLabel> => ({
+  const branches = withPositions(allQuestions).map((question): Node<MindmapLabel> => ({
     data: { label: question.text },
-    height: nodeHeight,
     id: question.id,
+    initialHeight: nodeHeight,
     position: question.position,
     type: 'question',
     width: nodeWidth,

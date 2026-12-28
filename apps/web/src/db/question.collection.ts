@@ -12,7 +12,7 @@ interface Question {
   readonly groupId: string
   readonly id: string
   readonly parentId?: string | undefined
-  readonly position: QuestionPosition
+  readonly position?: QuestionPosition | undefined
   readonly text: string
 }
 
