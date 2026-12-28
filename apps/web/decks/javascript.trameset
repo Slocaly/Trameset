@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "group": {
+    "id": "sample-javascript",
+    "name": "Sample: JavaScript",
+    "createdAt": 1
+  },
+  "nodes": [
+    {
+      "id": "sample-javascript-language",
+      "kind": "group",
+      "text": "Language",
+      "position": {
+        "x": -320,
+        "y": 0
+      },
+      "createdAt": 1
+    },
+    {
+      "id": "sample-javascript-closure",
+      "kind": "question",
+      "text": "What is a closure?",
+      "position": {
+        "x": -640,
+        "y": -80
+      },
+      "createdAt": 2,
+      "parentId": "sample-javascript-language"
+    },
+    {
+      "id": "sample-javascript-hoisting",
+      "kind": "question",
+      "text": "What is hoisting?",
+      "position": {
+        "x": -640,
+        "y": 80
+      },
+      "createdAt": 3,
+      "parentId": "sample-javascript-language"
+    },
+    {
+      "id": "sample-javascript-async",
+      "kind": "group",
+      "text": "Asynchronous code",
+      "position": {
+        "x": 320,
+        "y": 0
+      },
+      "createdAt": 4
+    },
+    {
+      "id": "sample-javascript-promise",
+      "kind": "question",
+      "text": "What is a promise?",
+      "position": {
+        "x": 640,
+        "y": 0
+      },
+      "createdAt": 5,
+      "parentId": "sample-javascript-async"
+    },
+    {
+      "id": "sample-javascript-await",
+      "kind": "question",
+      "text": "What does await do with a rejected promise?",
+      "position": {
+        "x": 960,
+        "y": 0
+      },
+      "createdAt": 6,
+      "parentId": "sample-javascript-promise"
+    }
+  ]
+}
