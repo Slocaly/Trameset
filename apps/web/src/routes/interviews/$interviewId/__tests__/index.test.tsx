@@ -1,6 +1,7 @@
 import { RouterProvider, createMemoryHistory, createRouter } from '@tanstack/react-router'
 import { render, screen } from '@testing-library/react'
 import { interviewCollection } from '#src/routes/interviews/-db/interview.collection.ts'
+import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { questionGroupCollection } from '#src/routes/questions/-db/question-group.collection.ts'
 import { routeTree } from '#src/routeTree.gen.ts'
 import userEvent from '@testing-library/user-event'
@@ -13,7 +14,25 @@ async function renderAt(path: string): Promise<void> {
 }
 
 function seedInterview(): void {
+  if (questionGroupCollection.has('deck-1')) {
+    return
+  }
+
   questionGroupCollection.insert({ createdAt: 1, id: 'deck-1', name: 'System design' })
+  nodeCollection.insert({
+    createdAt: 1,
+    groupId: 'deck-1',
+    id: 'caching',
+    kind: 'group',
+    text: 'Caching',
+  })
+  nodeCollection.insert({
+    createdAt: 2,
+    groupId: 'deck-1',
+    id: 'eviction',
+    parentId: 'caching',
+    text: 'How does eviction work?',
+  })
   interviewCollection.insert({
     createdAt: 1,
     date: '2026-03-14',
@@ -33,6 +52,26 @@ describe('interview page', () => {
     await userEvent.click(await screen.findByRole('link', { name: /Ada/u }))
 
     await expect(screen.findByRole('heading', { name: 'System design' })).resolves.toBeVisible()
+    expect(screen.getByRole('link', { name: 'Caching' })).toBeVisible()
+  })
+
+  it('goes down to a child and back up to its parent', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1')
+    const user = userEvent.setup()
+
+    await user.click(await screen.findByRole('link', { name: 'Caching' }))
+    await user.click(await screen.findByRole('link', { name: 'How does eviction work?' }))
+
+    await expect(
+      screen.findByRole('heading', { level: 2, name: 'How does eviction work?' }),
+    ).resolves.toBeVisible()
+
+    await user.click(screen.getByRole('link', { name: 'Remonter à Caching' }))
+
+    await expect(screen.findByRole('heading', { level: 2, name: 'Caching' })).resolves.toBeVisible()
   })
 
   it('says when the interview does not exist', async () => {

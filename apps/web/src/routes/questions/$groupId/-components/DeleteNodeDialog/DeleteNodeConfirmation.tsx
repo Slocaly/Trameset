@@ -1,6 +1,6 @@
 import { Button } from '@trameset/canut/button'
 import type { JSX } from 'react'
-import { nodeCollection } from '#src/routes/questions/$groupId/-db/node.collection.ts'
+import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { subtreeIds } from './subtree-ids.ts'
 import { useLiveQuery } from '@tanstack/react-db'
 import { useTranslation } from 'react-i18next'

@@ -1,8 +1,5 @@
 import type { Edge, Node } from '@xyflow/react'
-import type {
-  NodePosition,
-  NodeRecord,
-} from '#src/routes/questions/$groupId/-db/node.collection.ts'
+import type { NodePosition, NodeRecord } from '#src/routes/questions/-db/node.collection.ts'
 import {
   legacyPosition,
   nodeHeight,

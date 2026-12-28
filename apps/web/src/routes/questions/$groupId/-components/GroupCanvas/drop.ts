@@ -1,7 +1,7 @@
 import { nodeHeight, nodeWidth } from './placement.ts'
 import type { MindmapGroup } from './mindmap.ts'
 import type { NewNode } from '#src/routes/questions/$groupId/-components/NewNodeDialog/add-node.ts'
-import type { NodePosition } from '#src/routes/questions/$groupId/-db/node.collection.ts'
+import type { NodePosition } from '#src/routes/questions/-db/node.collection.ts'
 
 type DroppedNode = Omit<NewNode, 'kind' | 'text'> & { readonly parentLabel: string }
 

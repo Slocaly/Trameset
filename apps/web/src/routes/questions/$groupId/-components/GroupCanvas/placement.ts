@@ -1,4 +1,4 @@
-import type { NodePosition, NodeSide } from '#src/routes/questions/$groupId/-db/node.collection.ts'
+import type { NodePosition, NodeSide } from '#src/routes/questions/-db/node.collection.ts'
 
 const nodeWidth = 224
 const nodeHeight = 72

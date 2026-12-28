@@ -1,4 +1,4 @@
-import type { NodeRecord } from '#src/routes/questions/$groupId/-db/node.collection.ts'
+import type { NodeRecord } from '#src/routes/questions/-db/node.collection.ts'
 
 function subtreeIds(records: readonly NodeRecord[], rootId: string): string[] {
   const children = records.filter((record) => record.parentId === rootId)

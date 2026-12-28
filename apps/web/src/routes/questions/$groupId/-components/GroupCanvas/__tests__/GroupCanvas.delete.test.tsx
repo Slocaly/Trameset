@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import { GroupCanvas } from '#src/routes/questions/$groupId/-components/GroupCanvas/GroupCanvas.tsx'
-import type { NodeRecord } from '#src/routes/questions/$groupId/-db/node.collection.ts'
-import { nodeCollection } from '#src/routes/questions/$groupId/-db/node.collection.ts'
+import type { NodeRecord } from '#src/routes/questions/-db/node.collection.ts'
+import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import userEvent from '@testing-library/user-event'
 
 function seed(groupId: string): void {

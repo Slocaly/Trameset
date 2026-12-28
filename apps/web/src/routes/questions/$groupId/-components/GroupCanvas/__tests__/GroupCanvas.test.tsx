@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { GroupCanvas } from '#src/routes/questions/$groupId/-components/GroupCanvas/GroupCanvas.tsx'
-import { nodeCollection } from '#src/routes/questions/$groupId/-db/node.collection.ts'
+import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 
 describe('group canvas', () => {
   it('shows the group as the root with its questions as branches', async () => {

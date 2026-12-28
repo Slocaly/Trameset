@@ -1,6 +1,6 @@
 import type { Node, OnNodeDrag, OnNodesChange, XYPosition } from '@xyflow/react'
 import type { MindmapLabel } from './mindmap.ts'
-import { nodeCollection } from '#src/routes/questions/$groupId/-db/node.collection.ts'
+import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { useState } from 'react'
 
 type MindmapNode = Node<MindmapLabel>

@@ -1,6 +1,6 @@
 import { Handle, Position } from '@xyflow/react'
 import type { JSX } from 'react'
-import type { NodeSide } from '#src/routes/questions/$groupId/-db/node.collection.ts'
+import type { NodeSide } from '#src/routes/questions/-db/node.collection.ts'
 
 const anchors: Record<NodeSide, Position> = {
   bottom: Position.Bottom,
