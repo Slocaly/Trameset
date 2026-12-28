@@ -4,6 +4,12 @@ import { questionCollection } from '#src/db/question.collection.ts'
 import { useState } from 'react'
 
 type MindmapNode = Node<MindmapLabel>
+interface NodeState {
+  readonly dragging: boolean
+  readonly measured: NonNullable<MindmapNode['measured']>
+  readonly position: XYPosition
+  readonly selected: boolean
+}
 
 interface DraggedPositions {
   readonly nodes: MindmapNode[]
@@ -11,29 +17,32 @@ interface DraggedPositions {
   readonly onNodesChange: OnNodesChange<MindmapNode>
 }
 
-function useDraggedPositions(stored: readonly MindmapNode[]): DraggedPositions {
-  const [dragged, setDragged] = useState<Record<string, XYPosition>>({})
-
-  const nodes = stored.map((node) => {
-    const position = dragged[node.id]
-
-    return position ? { ...node, position } : node
+const onNodeDragStop: OnNodeDrag<MindmapNode> = (_event, node) => {
+  questionCollection.update(node.id, (draft) => {
+    draft.position = node.position
   })
+}
+
+function useDraggedPositions(stored: readonly MindmapNode[]): DraggedPositions {
+  const [states, setStates] = useState<Record<string, NodeState>>({})
+
+  const nodes = stored.map((node) => ({ ...node, ...states[node.id] }))
 
   const onNodesChange: OnNodesChange<MindmapNode> = (changes) => {
-    for (const change of changes) {
-      if (change.type === 'position' && change.position !== undefined) {
-        const { id, position } = change
-        setDragged((current) => ({ ...current, [id]: position }))
-      }
-    }
-  }
-
-  const onNodeDragStop: OnNodeDrag<MindmapNode> = (_event, node) => {
-    questionCollection.update(node.id, (draft) => {
-      draft.position = node.position
-    })
-    setDragged({})
+    const changed = changes.applyTo(nodes)
+    setStates(
+      Object.fromEntries(
+        changed.map(({ dragging, id, measured, position, selected }) => [
+          id,
+          {
+            dragging: dragging === true,
+            measured: measured ?? {},
+            position,
+            selected: selected === true,
+          },
+        ]),
+      ),
+    )
   }
 
   return { nodes, onNodeDragStop, onNodesChange }
