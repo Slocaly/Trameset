@@ -1,3 +1,22 @@
 {
+  "deckMissing": "Deleted deck",
+  "empty": {
+    "description": "Schedule your first interview to get started.",
+    "title": "No interviews yet"
+  },
+  "listLabel": "Interviews",
+  "loading": "Loading interviews",
+  "new": {
+    "date": "Date",
+    "dateRequired": "Pick a date",
+    "deck": "Question deck",
+    "deckPlaceholder": "Choose a deck",
+    "deckRequired": "Choose a question deck",
+    "interviewee": "Interviewee name",
+    "intervieweeRequired": "Enter the interviewee name",
+    "submit": "Create",
+    "title": "New interview",
+    "trigger": "New interview"
+  },
   "title": "My interviews"
 }

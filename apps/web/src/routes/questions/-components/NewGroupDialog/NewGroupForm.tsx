@@ -1,6 +1,6 @@
 import { Button } from '@trameset/canut/button'
-import { Form } from '#src/routes/questions/-components/Form/Form.tsx'
-import { FormField } from '#src/routes/questions/-components/FormField/FormField.tsx'
+import { Form } from '#src/routes/-components/Form/Form.tsx'
+import { FormField } from '#src/routes/-components/FormField/FormField.tsx'
 import { Input } from '@trameset/canut/input'
 import type { JSX } from 'react'
 import type { NewGroupValues } from './NewGroupForm.schema.ts'

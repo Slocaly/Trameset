@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import type { FieldValues } from 'react-hook-form'
-import { FormField } from '#src/routes/questions/-components/FormField/FormField.tsx'
+import { FormField } from '#src/routes/-components/FormField/FormField.tsx'
 import { Input } from '@trameset/canut/input'
-import { TestForm } from '#src/routes/questions/-components/FormField/__tests__/TestForm.tsx'
+import { TestForm } from '#src/routes/-components/FormField/__tests__/TestForm.tsx'
 import userEvent from '@testing-library/user-event'
 import { z } from 'zod'
 

@@ -1,3 +1,22 @@
 {
+  "deckMissing": "Paquet supprimé",
+  "empty": {
+    "description": "Planifiez votre premier entretien pour commencer.",
+    "title": "Aucun entretien pour l’instant"
+  },
+  "listLabel": "Entretiens",
+  "loading": "Chargement des entretiens",
+  "new": {
+    "date": "Date",
+    "dateRequired": "Choisissez une date",
+    "deck": "Groupe de questions",
+    "deckPlaceholder": "Choisir un groupe de questions",
+    "deckRequired": "Choisissez un groupe de questions",
+    "interviewee": "Nom de la personne interviewée",
+    "intervieweeRequired": "Saisissez le nom de la personne interviewée",
+    "submit": "Créer",
+    "title": "Nouvel entretien",
+    "trigger": "Nouvel entretien"
+  },
   "title": "Mes entretiens"
 }
