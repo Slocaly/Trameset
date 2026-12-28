@@ -19,8 +19,10 @@
     "trigger": "Nouvel entretien"
   },
   "page": {
+    "actions": "Actions de l'entretien",
     "back": "Retour aux entretiens",
     "followUps": "Relances de {{question}}",
+    "hideClouds": "Masquer les nuages",
     "map": "Plan du deck",
     "notFound": {
       "description": "Il a peut-être été supprimé.",
@@ -31,7 +33,9 @@
       "good": "Bonne",
       "label": "Réponse",
       "weak": "Faible"
-    }
+    },
+    "recenter": "Recentrer la carte",
+    "showClouds": "Afficher les nuages"
   },
   "title": "Mes entretiens"
 }

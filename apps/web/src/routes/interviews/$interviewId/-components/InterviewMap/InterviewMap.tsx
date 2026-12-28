@@ -1,6 +1,8 @@
 import '@xyflow/react/dist/style.css'
 import { ConnectionMode, ReactFlow } from '@xyflow/react'
 import type { MindmapGroup, MindmapLabel } from '#src/routes/-components/Mindmap/mindmap.ts'
+import { FIT_VIEW } from './fit-view.ts'
+import { InterviewToolbar } from './InterviewToolbar.tsx'
 import type { JSX } from 'react'
 import type { Node } from '@xyflow/react'
 import { RatingClouds } from './RatingClouds.tsx'
@@ -9,8 +11,6 @@ import { interviewNodeTypes } from './interview-node-types.ts'
 import { useInterviewGraph } from './use-interview-graph.ts'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-
-const FIT_VIEW = { maxZoom: 1.2, minZoom: 0.7 }
 
 interface InterviewMapProps {
   readonly deck: MindmapGroup
@@ -21,6 +21,11 @@ export function InterviewMap({ deck, interviewId }: InterviewMapProps): JSX.Elem
   const { t } = useTranslation('interviews')
   const { edges, nodes } = useInterviewGraph(deck, interviewId)
   const [reviewed, setReviewed] = useState<Node<MindmapLabel>>()
+  const [cloudsShown, setCloudsShown] = useState(true)
+  const toggleClouds = (): void => {
+    setCloudsShown((shown) => !shown)
+  }
+
   const review = (_event: unknown, node: Node<MindmapLabel>): void => {
     if (node.type === 'question') {
       setReviewed(node)
@@ -46,7 +51,8 @@ export function InterviewMap({ deck, interviewId }: InterviewMapProps): JSX.Elem
         nodeTypes={interviewNodeTypes}
         onNodeClick={review}
       >
-        <RatingClouds nodes={nodes} />
+        {cloudsShown ? <RatingClouds nodes={nodes} /> : undefined}
+        <InterviewToolbar cloudsShown={cloudsShown} onToggleClouds={toggleClouds} />
       </ReactFlow>
       <ReviewDialog interviewId={interviewId} onClose={closeReview} question={reviewed} />
     </section>

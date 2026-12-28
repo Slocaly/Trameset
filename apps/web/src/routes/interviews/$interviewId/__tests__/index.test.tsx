@@ -150,3 +150,19 @@ describe('deck unfolding', () => {
     expect(screen.queryByText('What is LRU?')).toBeNull()
   })
 })
+
+describe('interview toolbar', () => {
+  it('hides the clouds and shows them again', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1')
+    const user = userEvent.setup()
+
+    await user.click(await screen.findByRole('button', { name: 'Masquer les nuages' }))
+    await user.click(screen.getByRole('button', { name: 'Afficher les nuages' }))
+
+    expect(screen.getByRole('button', { name: 'Masquer les nuages' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Recentrer la carte' })).toBeVisible()
+  })
+})
