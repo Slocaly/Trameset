@@ -4,6 +4,7 @@
     "description": "Planifiez votre premier entretien pour commencer.",
     "title": "Aucun entretien pour l’instant"
   },
+  "finished": "Terminé",
   "listLabel": "Entretiens",
   "loading": "Chargement des entretiens",
   "new": {
@@ -21,6 +22,13 @@
   "page": {
     "actions": "Actions de l'entretien",
     "back": "Retour aux entretiens",
+    "finish": {
+      "action": "Terminer l'entretien",
+      "cancel": "Annuler",
+      "confirm": "Terminer",
+      "description": "Il apparaîtra comme terminé dans vos entretiens.",
+      "title": "Terminer cet entretien ?"
+    },
     "followUps": "Relances de {{question}}",
     "hideClouds": "Masquer les nuages",
     "map": "Plan du deck",

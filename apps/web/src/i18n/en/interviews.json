@@ -4,6 +4,7 @@
     "description": "Schedule your first interview to get started.",
     "title": "No interviews yet"
   },
+  "finished": "Finished",
   "listLabel": "Interviews",
   "loading": "Loading interviews",
   "new": {
@@ -21,6 +22,13 @@
   "page": {
     "actions": "Interview actions",
     "back": "Back to interviews",
+    "finish": {
+      "action": "Finish interview",
+      "cancel": "Cancel",
+      "confirm": "Finish",
+      "description": "It will show as finished in your interviews.",
+      "title": "Finish this interview?"
+    },
     "followUps": "Follow-ups of {{question}}",
     "hideClouds": "Hide clouds",
     "map": "Deck map",

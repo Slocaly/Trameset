@@ -86,6 +86,7 @@ export default defineConfig({
       {
         files: [
           'apps/web/src/routes/-components/Form/Form.tsx',
+          'apps/web/src/routes/interviews/*/-components/InterviewMap/FinishDialog.tsx',
           'apps/web/src/routes/interviews/*/-components/InterviewMap/RecenterButton.tsx',
         ],
         rules: { 'eslint/no-void': 'off' },

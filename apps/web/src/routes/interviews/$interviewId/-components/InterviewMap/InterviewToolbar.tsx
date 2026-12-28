@@ -1,31 +1,35 @@
+import { FinishDialog } from './FinishDialog.tsx'
 import type { JSX } from 'react'
-import { ToolbarActions } from './ToolbarActions.tsx'
+import { PlacedToolbarActions } from './PlacedToolbarActions.tsx'
+import { useState } from 'react'
 
 interface InterviewToolbarProps {
   readonly cloudsShown: boolean
+  readonly finished: boolean
+  readonly interviewId: string
   readonly onToggleClouds: () => void
 }
 
 export function InterviewToolbar({
   cloudsShown,
+  finished,
+  interviewId,
   onToggleClouds,
 }: InterviewToolbarProps): JSX.Element {
+  const [finishing, setFinishing] = useState(false)
+  const finish = (): void => {
+    setFinishing(true)
+  }
+
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 flex justify-center *:pointer-events-auto md:inset-y-0 md:right-4 md:bottom-0 md:left-auto md:items-center">
-      <div className="md:hidden">
-        <ToolbarActions
-          cloudsShown={cloudsShown}
-          onToggleClouds={onToggleClouds}
-          orientation="horizontal"
-        />
-      </div>
-      <div className="hidden md:block">
-        <ToolbarActions
-          cloudsShown={cloudsShown}
-          onToggleClouds={onToggleClouds}
-          orientation="vertical"
-        />
-      </div>
-    </div>
+    <>
+      <PlacedToolbarActions
+        cloudsShown={cloudsShown}
+        finished={finished}
+        onFinish={finish}
+        onToggleClouds={onToggleClouds}
+      />
+      <FinishDialog interviewId={interviewId} onOpenChange={setFinishing} open={finishing} />
+    </>
   )
 }

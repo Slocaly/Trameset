@@ -6,6 +6,7 @@ export interface Interview {
   readonly deckId: string
   readonly id: string
   readonly intervieweeName: string
+  readonly status?: 'finished' | undefined
 }
 
 export const interviewCollection = createCollection(

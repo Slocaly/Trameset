@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next'
 interface InterviewListItemProps {
   readonly date: string
   readonly deckName: string
+  readonly finished: boolean
   readonly id: string
   readonly intervieweeName: string
 }
@@ -15,13 +16,16 @@ interface InterviewListItemProps {
 export function InterviewListItem({
   date,
   deckName,
+  finished,
   id,
   intervieweeName,
 }: InterviewListItemProps): JSX.Element {
-  const { i18n } = useTranslation('interviews')
+  const { i18n, t } = useTranslation('interviews')
   const formattedDate = new Date(`${date}T00:00`).toLocaleDateString(i18n.language, {
     dateStyle: 'long',
   })
+
+  const summary = `${deckName} · ${formattedDate}`
 
   const interviewLink = <Link params={{ interviewId: id }} to="/interviews/$interviewId" />
 
@@ -29,7 +33,7 @@ export function InterviewListItem({
     <li>
       <Card as={interviewLink}>
         <CardTitle level="h2">{intervieweeName}</CardTitle>
-        <CardDescription>{`${deckName} · ${formattedDate}`}</CardDescription>
+        <CardDescription>{finished ? `${summary} · ${t('finished')}` : summary}</CardDescription>
       </Card>
     </li>
   )

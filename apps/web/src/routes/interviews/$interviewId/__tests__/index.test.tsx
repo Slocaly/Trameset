@@ -173,3 +173,32 @@ describe('interview toolbar', () => {
     expect(actions.getByRole('button', { name: 'Recentrer la carte' })).toBeVisible()
   })
 })
+
+async function openFinishDialog(user: ReturnType<typeof userEvent.setup>): Promise<HTMLElement> {
+  seedInterview()
+  interviewCollection.insert({
+    createdAt: 2,
+    date: '2026-03-15',
+    deckId: 'deck-1',
+    id: 'interview-2',
+    intervieweeName: 'Grace',
+  })
+  await renderAt('/interviews/interview-2')
+  const actions = within(await findToolbar())
+  await user.click(actions.getByRole('button', { name: "Terminer l'entretien" }))
+
+  return screen.findByRole('dialog', { name: 'Terminer cet entretien ?' })
+}
+
+describe('finishing an interview', () => {
+  it('goes back to the list, where it shows as finished, once confirmed', async () => {
+    expect.hasAssertions()
+
+    const user = userEvent.setup()
+    const dialog = await openFinishDialog(user)
+
+    await user.click(within(dialog).getByRole('button', { name: 'Terminer' }))
+
+    await expect(screen.findByRole('link', { name: /Grace.*Terminé/u })).resolves.toBeVisible()
+  })
+})

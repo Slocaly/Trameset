@@ -31,6 +31,7 @@ export function InterviewList(): JSX.Element {
       {interviews.map(({ group, interview }) => (
         <InterviewListItem
           date={interview.date}
+          finished={interview.status === 'finished'}
           deckName={group?.name ?? t('deckMissing')}
           id={interview.id}
           intervieweeName={interview.intervieweeName}
