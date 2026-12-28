@@ -14,7 +14,7 @@ async function renderInterviews(): Promise<void> {
 async function createInterview(user: ReturnType<typeof userEvent.setup>): Promise<void> {
   await user.click(await screen.findByRole('button', { name: 'Nouvel entretien' }))
   await user.type(screen.getByRole('textbox', { name: 'Nom de la personne interviewée' }), 'Ada')
-  await user.click(screen.getByRole('combobox', { name: 'Paquet de questions' }))
+  await user.click(screen.getByRole('combobox', { name: 'Groupe de questions' }))
   await user.click(await screen.findByRole('option', { name: 'System design' }))
   await user.type(screen.getByLabelText('Date'), '2026-03-14')
   await user.click(screen.getByRole('button', { name: 'Créer' }))
@@ -54,7 +54,7 @@ describe('interviews page', () => {
     await expect(
       screen.findByText('Saisissez le nom de la personne interviewée'),
     ).resolves.toBeVisible()
-    expect(screen.getByText('Choisissez un paquet de questions')).toBeVisible()
+    expect(screen.getByText('Choisissez un groupe de questions')).toBeVisible()
     expect(screen.getByText('Choisissez une date')).toBeVisible()
   })
 })
