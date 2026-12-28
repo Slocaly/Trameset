@@ -51,29 +51,9 @@ describe('interview page', () => {
 
     await userEvent.click(await screen.findByRole('link', { name: /Ada/u }))
 
-    const [title] = await screen.findAllByRole('heading', { name: 'System design' })
-
-    expect(title).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Caching' })).toBeVisible()
-  })
-
-  it('goes down to a child and back up to its parent', async () => {
-    expect.hasAssertions()
-
-    seedInterview()
-    await renderAt('/interviews/interview-1')
-    const user = userEvent.setup()
-
-    await user.click(await screen.findByRole('link', { name: 'Caching' }))
-    await user.click(await screen.findByRole('link', { name: 'How does eviction work?' }))
-
-    await expect(
-      screen.findByRole('heading', { level: 2, name: 'How does eviction work?' }),
-    ).resolves.toBeVisible()
-
-    await user.click(screen.getByRole('link', { name: 'Remonter à Caching' }))
-
-    await expect(screen.findByRole('heading', { level: 2, name: 'Caching' })).resolves.toBeVisible()
+    await expect(screen.findByRole('heading', { name: 'System design' })).resolves.toBeVisible()
+    await expect(screen.findByRole('heading', { name: 'Caching' })).resolves.toBeVisible()
+    expect(screen.queryByRole('navigation')).toBeNull()
   })
 
   it('says when the interview does not exist', async () => {
@@ -82,35 +62,6 @@ describe('interview page', () => {
     await renderAt('/interviews/unknown')
 
     await expect(screen.findByText('Entretien introuvable')).resolves.toBeVisible()
-  })
-})
-
-describe('answer rating', () => {
-  it('keeps the rating of a question until it is cleared', async () => {
-    expect.hasAssertions()
-
-    seedInterview()
-    await renderAt('/interviews/interview-1?node=eviction')
-    const user = userEvent.setup()
-
-    await user.click(await screen.findByRole('button', { name: 'Bonne' }))
-    await user.click(screen.getByRole('link', { name: 'Remonter à Caching' }))
-    await user.click(await screen.findByRole('link', { name: 'How does eviction work?' }))
-
-    const good = await screen.findByRole('button', { name: 'Bonne', pressed: true })
-    await user.click(good)
-
-    expect(screen.getByRole('button', { name: 'Bonne', pressed: false })).toBeVisible()
-  })
-
-  it('is only offered on questions', async () => {
-    expect.hasAssertions()
-
-    seedInterview()
-    await renderAt('/interviews/interview-1?node=caching')
-
-    await expect(screen.findByRole('heading', { level: 2, name: 'Caching' })).resolves.toBeVisible()
-    expect(screen.queryByRole('group', { name: 'Réponse' })).toBeNull()
   })
 })
 

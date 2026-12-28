@@ -1,9 +1,19 @@
-import { Outlet, createRootRoute } from '@tanstack/react-router'
+import { Outlet, createRootRoute, useMatch } from '@tanstack/react-router'
 import { BottomNavigation } from '#src/routes/-components/BottomNavigation/BottomNavigation.tsx'
 import type { JSX } from 'react'
 import { Sidebar } from '#src/routes/-components/Sidebar/Sidebar.tsx'
 
 function RootLayout(): JSX.Element {
+  const interview = useMatch({ from: '/interviews/$interviewId/', shouldThrow: false })
+
+  if (interview) {
+    return (
+      <main className="h-dvh bg-canvas text-fg">
+        <Outlet />
+      </main>
+    )
+  }
+
   return (
     <div className="flex h-screen bg-canvas text-fg">
       <div className="hidden h-full md:block">

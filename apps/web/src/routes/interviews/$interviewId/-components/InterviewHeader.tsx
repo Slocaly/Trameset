@@ -11,12 +11,11 @@ export function InterviewHeader({ intervieweeName }: InterviewHeaderProps): JSX.
   const { t } = useTranslation('interviews')
 
   return (
-    <div className="grid gap-4">
-      <div className="flex items-center gap-2 text-fg-muted">
-        <ArrowLeft aria-hidden="true" size={16} />
-        <Link to="/interviews">{t('page.back')}</Link>
-      </div>
-      <h1 className="text-2xl font-semibold">{intervieweeName}</h1>
+    <div className="flex items-center gap-3">
+      <Link aria-label={t('page.back')} to="/interviews">
+        <ArrowLeft aria-hidden="true" size={20} />
+      </Link>
+      <h1 className="font-semibold">{intervieweeName}</h1>
     </div>
   )
 }

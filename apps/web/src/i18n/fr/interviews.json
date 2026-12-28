@@ -20,18 +20,11 @@
   },
   "page": {
     "back": "Retour aux entretiens",
-    "children": "Nœuds suivants",
-    "kind": {
-      "group": "Groupe",
-      "question": "Question",
-      "root": "Départ"
-    },
     "map": "Plan du deck",
     "notFound": {
       "description": "Il a peut-être été supprimé.",
       "title": "Entretien introuvable"
     },
-    "parent": "Remonter à {{label}}",
     "rating": {
       "average": "Moyenne",
       "good": "Bonne",
