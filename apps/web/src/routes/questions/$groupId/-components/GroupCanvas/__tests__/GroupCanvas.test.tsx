@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { GroupCanvas } from './GroupCanvas.tsx'
+import { GroupCanvas } from '#src/routes/questions/$groupId/-components/GroupCanvas/GroupCanvas.tsx'
 import { nodeCollection } from '#src/routes/questions/$groupId/-db/node.collection.ts'
 
 describe('group canvas', () => {

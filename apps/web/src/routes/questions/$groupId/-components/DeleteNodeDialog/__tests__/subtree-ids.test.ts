@@ -1,4 +1,4 @@
-import { subtreeIds } from './subtree-ids.ts'
+import { subtreeIds } from '#src/routes/questions/$groupId/-components/DeleteNodeDialog/subtree-ids.ts'
 
 function question(id: string, parentId?: string): Parameters<typeof subtreeIds>[0][number] {
   return {

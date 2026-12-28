@@ -1,4 +1,4 @@
-import { dropFromPointer } from './drop.ts'
+import { dropFromPointer } from '#src/routes/questions/$groupId/-components/GroupCanvas/drop.ts'
 
 const group = { id: 'group-1', name: 'System design' }
 const source = { id: 'group-1', label: 'System design' }
