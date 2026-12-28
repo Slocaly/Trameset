@@ -12,6 +12,13 @@ const opposites: Record<QuestionSide, QuestionSide> = {
   top: 'bottom',
 }
 
+const legacyGap = 24
+const firstLegacyRow = 1
+
+function legacyPosition(index: number): QuestionPosition {
+  return { x: 0, y: (index + firstLegacyRow) * (nodeHeight + legacyGap) }
+}
+
 function sideToward(origin: QuestionPosition, target: QuestionPosition): QuestionSide {
   const deltaX = target.x - origin.x
   const deltaY = target.y - origin.y
@@ -23,4 +30,4 @@ function sideToward(origin: QuestionPosition, target: QuestionPosition): Questio
   return deltaY >= 0 ? 'bottom' : 'top'
 }
 
-export { nodeHeight, nodeWidth, opposites, rootPosition, sideToward }
+export { legacyPosition, nodeHeight, nodeWidth, opposites, rootPosition, sideToward }
