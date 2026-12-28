@@ -82,3 +82,32 @@ describe('interview page', () => {
     await expect(screen.findByText('Entretien introuvable')).resolves.toBeVisible()
   })
 })
+
+describe('answer rating', () => {
+  it('keeps the rating of a question until it is cleared', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1?node=eviction')
+    const user = userEvent.setup()
+
+    await user.click(await screen.findByRole('button', { name: 'Bonne' }))
+    await user.click(screen.getByRole('link', { name: 'Remonter à Caching' }))
+    await user.click(await screen.findByRole('link', { name: 'How does eviction work?' }))
+
+    const good = await screen.findByRole('button', { name: 'Bonne', pressed: true })
+    await user.click(good)
+
+    expect(screen.getByRole('button', { name: 'Bonne', pressed: false })).toBeVisible()
+  })
+
+  it('is only offered on questions', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1?node=caching')
+
+    await expect(screen.findByRole('heading', { level: 2, name: 'Caching' })).resolves.toBeVisible()
+    expect(screen.queryByRole('group', { name: 'Réponse' })).toBeNull()
+  })
+})

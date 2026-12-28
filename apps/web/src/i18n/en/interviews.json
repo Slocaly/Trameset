@@ -30,7 +30,13 @@
       "description": "It may have been deleted.",
       "title": "Interview not found"
     },
-    "parent": "Up to {{label}}"
+    "parent": "Up to {{label}}",
+    "rating": {
+      "average": "Average",
+      "good": "Good",
+      "label": "Answer",
+      "weak": "Weak"
+    }
   },
   "title": "My interviews"
 }

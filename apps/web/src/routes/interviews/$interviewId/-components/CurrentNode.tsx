@@ -1,25 +1,22 @@
-import { Card } from '@trameset/canut/card'
-import { CardTitle } from '@trameset/canut/card-title'
+import { AnswerScale } from './AnswerScale.tsx'
 import type { JSX } from 'react'
+import { NodeCard } from './NodeCard.tsx'
 import type { NodeKind } from '#src/routes/questions/-db/node.collection.ts'
-import { useTranslation } from 'react-i18next'
 
 interface CurrentNodeProps {
+  readonly interviewId: string
   readonly kind: NodeKind | 'root'
   readonly label: string
+  readonly nodeId?: string | undefined
 }
 
-export function CurrentNode({ kind, label }: CurrentNodeProps): JSX.Element {
-  const { t } = useTranslation('interviews')
-
+export function CurrentNode({ interviewId, kind, label, nodeId }: CurrentNodeProps): JSX.Element {
   return (
-    <div aria-live="polite" className="rounded-lg text-center shadow-md ring-2 ring-accent">
-      <Card>
-        <p className="text-xs font-semibold tracking-wide text-accent uppercase">
-          {t(`page.kind.${kind}`)}
-        </p>
-        <CardTitle level="h2">{label}</CardTitle>
-      </Card>
+    <div className="flex items-center gap-4">
+      <NodeCard kind={kind} label={label} />
+      {kind === 'question' && nodeId !== undefined && (
+        <AnswerScale interviewId={interviewId} key={nodeId} nodeId={nodeId} />
+      )}
     </div>
   )
 }

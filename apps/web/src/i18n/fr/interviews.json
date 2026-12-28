@@ -30,7 +30,13 @@
       "description": "Il a peut-être été supprimé.",
       "title": "Entretien introuvable"
     },
-    "parent": "Remonter à {{label}}"
+    "parent": "Remonter à {{label}}",
+    "rating": {
+      "average": "Moyenne",
+      "good": "Bonne",
+      "label": "Réponse",
+      "weak": "Faible"
+    }
   },
   "title": "Mes entretiens"
 }
