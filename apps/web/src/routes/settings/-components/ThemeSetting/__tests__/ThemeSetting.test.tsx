@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { ThemeSetting } from './ThemeSetting.tsx'
+import { ThemeSetting } from '#src/routes/settings/-components/ThemeSetting/ThemeSetting.tsx'
 import { startTheme } from '#src/theme/theme.ts'
 import userEvent from '@testing-library/user-event'
 

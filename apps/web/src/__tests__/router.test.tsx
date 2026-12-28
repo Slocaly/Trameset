@@ -1,7 +1,7 @@
 import { RouterProvider, createMemoryHistory, createRouter } from '@tanstack/react-router'
 import { render, screen, within } from '@testing-library/react'
-import { i18n } from './i18n/index.ts'
-import { routeTree } from './routeTree.gen.ts'
+import { i18n } from '#src/i18n/index.ts'
+import { routeTree } from '#src/routeTree.gen.ts'
 import userEvent from '@testing-library/user-event'
 
 async function renderAt(path: string): Promise<void> {

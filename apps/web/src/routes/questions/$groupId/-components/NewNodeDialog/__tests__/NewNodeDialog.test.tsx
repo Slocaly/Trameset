@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { NewNodeDialog } from './NewNodeDialog.tsx'
+import { NewNodeDialog } from '#src/routes/questions/$groupId/-components/NewNodeDialog/NewNodeDialog.tsx'
 import userEvent from '@testing-library/user-event'
 
 const drop = {

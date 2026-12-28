@@ -1,5 +1,5 @@
 import type { NodeRecord } from '#src/routes/questions/$groupId/-db/node.collection.ts'
-import { mindmapEdges } from './mindmap.ts'
+import { mindmapEdges } from '#src/routes/questions/$groupId/-components/GroupCanvas/mindmap.ts'
 
 const group = { id: 'group-1', name: 'System design' }
 
