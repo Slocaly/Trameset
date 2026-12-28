@@ -47,6 +47,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - Write the items of a Canut list as JSX, one `<Item>` after another, never with `.map` over a constant array, and give each icon its own component file instead of a lookup of paths.
 - When a type, a field or a component starts serving more than one kind of thing, rename it after the general concept in the same change, such as `node` and not `question` once groups are nodes too.
 - Do not create a component whose only job is to wrap one `FormField` and its control. Put the `FormField` in the form or fields component that uses it.
+- Do not create a component that only renders one item of a list by passing its props to Canut components. Write the item in the list component.
 - Name a variable or a prop after what it holds, never `data`: use the name of the thing, such as `label` or `groupId`. A name a library imposes is fine, and you can rename it when you destructure it.
 - Name each TanStack DB collection after its domain, such as `questionGroupCollection`, in a `-db/` folder, as `<domain>.collection.ts`, at the route that owns it. Whoever reads a collection handles its loading state, so a local collection can become a remote one without touching the components.
 - Every form uses react-hook-form with a zod schema through `zodResolver`: `<Form form onSubmit>` wraps `<FormField label name>`, which registers its Canut control. Never hold form values in `useState`.

@@ -1,20 +1,22 @@
 import { Card } from '@trameset/canut/card'
 import { CardTitle } from '@trameset/canut/card-title'
 import type { JSX } from 'react'
+import type { NodeKind } from '#src/routes/questions/-db/node.collection.ts'
 import { useTranslation } from 'react-i18next'
 
 interface CurrentNodeProps {
+  readonly kind: NodeKind | 'root'
   readonly label: string
 }
 
-export function CurrentNode({ label }: CurrentNodeProps): JSX.Element {
+export function CurrentNode({ kind, label }: CurrentNodeProps): JSX.Element {
   const { t } = useTranslation('interviews')
 
   return (
-    <div className="rounded-lg text-center shadow-md ring-2 ring-accent">
+    <div aria-live="polite" className="rounded-lg text-center shadow-md ring-2 ring-accent">
       <Card>
         <p className="text-xs font-semibold tracking-wide text-accent uppercase">
-          {t('page.kind.root')}
+          {t(`page.kind.${kind}`)}
         </p>
         <CardTitle level="h2">{label}</CardTitle>
       </Card>

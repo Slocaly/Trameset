@@ -1,5 +1,5 @@
-import type { NodeKind, NodePosition } from '#src/routes/questions/$groupId/-db/node.collection.ts'
-import { nodeCollection } from '#src/routes/questions/$groupId/-db/node.collection.ts'
+import type { NodeKind, NodePosition } from '#src/routes/questions/-db/node.collection.ts'
+import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 
 interface NewNode {
   readonly groupId: string
