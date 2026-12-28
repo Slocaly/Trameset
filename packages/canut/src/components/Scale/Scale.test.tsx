@@ -3,11 +3,12 @@ import { useCallback, useState } from 'react'
 import type { ReactElement } from 'react'
 import { Scale } from './Scale.tsx'
 import { ScaleItem } from './ScaleItem.tsx'
+import type { ScaleProps } from './Scale.tsx'
 import userEvent from '@testing-library/user-event'
 
 const onValueChange = vi.fn<(value: string) => void>()
 
-function AnswerScale(): ReactElement {
+function AnswerScale({ variant }: Pick<ScaleProps, 'variant'>): ReactElement {
   const [value, setValue] = useState('')
 
   const changeValue = useCallback((chosen: string): void => {
@@ -16,7 +17,7 @@ function AnswerScale(): ReactElement {
   }, [])
 
   return (
-    <Scale aria-label="Answer" onValueChange={changeValue} value={value}>
+    <Scale aria-label="Answer" onValueChange={changeValue} value={value} variant={variant}>
       <ScaleItem value="good" variant="success">
         Good
       </ScaleItem>
@@ -75,6 +76,19 @@ describe('scale', () => {
     render(<AnswerScale />)
     await user.tab()
     await user.keyboard('{ArrowDown} ')
+
+    expect(pressed('Weak')).toBe('true')
+  })
+})
+
+describe('horizontal scale', () => {
+  it('moves along the row with the arrow keys when horizontal', async () => {
+    expect.hasAssertions()
+
+    const user = userEvent.setup()
+    render(<AnswerScale variant="horizontal" />)
+    await user.tab()
+    await user.keyboard('{ArrowRight} ')
 
     expect(pressed('Weak')).toBe('true')
   })

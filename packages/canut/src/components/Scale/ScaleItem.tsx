@@ -12,7 +12,7 @@ export interface ScaleItemProps {
 
 export function ScaleItem({ children, disabled, value, variant }: ScaleItemProps): ReactElement {
   return (
-    <BaseToggle className={scaleItemStyles} disabled={disabled} value={value}>
+    <BaseToggle className={scaleItemStyles({ variant })} disabled={disabled} value={value}>
       <span aria-hidden="true" className={scaleDotStyles({ variant })} />
       {children}
     </BaseToggle>
