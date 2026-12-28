@@ -7,5 +7,5 @@
     "types": ["node"],
     "skipLibCheck": true
   },
-  "include": ["vite.config.ts", "vitest.config.ts"]
+  "include": ["offline-plugin.ts", "vite.config.ts", "vitest.config.ts"]
 }
