@@ -25,10 +25,15 @@
     }
   },
   "import": {
+    "cancel": "Annuler",
+    "conflict": "Vous avez déjà ce paquet. Le remplacer écrase ses questions.",
+    "conflictTitle": "Paquet déjà importé",
+    "copy": "Garder une copie",
     "copyName": "{{name}} (copie)",
     "file": "Fichier du paquet",
     "invalid": "Ce fichier n’est pas un paquet Trameset valide.",
     "invalidTitle": "Import impossible",
+    "replace": "Remplacer",
     "trigger": "Importer"
   },
   "listLabel": "Groupes de questions",

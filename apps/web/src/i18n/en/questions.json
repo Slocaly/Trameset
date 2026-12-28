@@ -25,10 +25,15 @@
     }
   },
   "import": {
+    "cancel": "Cancel",
+    "conflict": "You already have this deck. Replacing it overwrites its questions.",
+    "conflictTitle": "Deck already imported",
+    "copy": "Keep a copy",
     "copyName": "{{name}} (copy)",
     "file": "Deck file",
     "invalid": "This file is not a valid Trameset deck.",
     "invalidTitle": "Import failed",
+    "replace": "Replace",
     "trigger": "Import"
   },
   "listLabel": "Question groups",
