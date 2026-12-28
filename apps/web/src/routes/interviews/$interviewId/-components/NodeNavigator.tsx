@@ -42,8 +42,10 @@ export function NodeNavigator({ deck, interviewId }: NodeNavigatorProps): JSX.El
         />
       )}
       <CurrentNode
+        interviewId={interviewId}
         kind={current ? (current.kind ?? 'question') : 'root'}
         label={current?.text ?? deck.name}
+        nodeId={current?.id}
       />
       <ChildNodes interviewId={interviewId} nodes={children} />
     </div>
