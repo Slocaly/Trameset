@@ -20,6 +20,7 @@
   },
   "page": {
     "back": "Back to interviews",
+    "followUps": "Follow-ups of {{question}}",
     "map": "Deck map",
     "notFound": {
       "description": "It may have been deleted.",
