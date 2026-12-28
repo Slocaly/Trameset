@@ -33,6 +33,11 @@
     "trigger": "New group"
   },
   "question": {
+    "dialogTitle": "New node under “{{parent}}”",
+    "groupName": "Group name",
+    "kind": "Node type",
+    "kindGroup": "Group",
+    "kindQuestion": "Question",
     "submit": "Add",
     "text": "Question",
     "textRequired": "Enter a question",

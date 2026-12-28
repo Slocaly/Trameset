@@ -1,11 +1,11 @@
-import type { QuestionPosition, QuestionSide } from '#src/db/question.collection.ts'
+import type { NodePosition, NodeSide } from '#src/db/node.collection.ts'
 
 const nodeWidth = 224
 const nodeHeight = 72
 
-const rootPosition: QuestionPosition = { x: 0, y: 0 }
+const rootPosition: NodePosition = { x: 0, y: 0 }
 
-const opposites: Record<QuestionSide, QuestionSide> = {
+const opposites: Record<NodeSide, NodeSide> = {
   bottom: 'top',
   left: 'right',
   right: 'left',
@@ -15,11 +15,11 @@ const opposites: Record<QuestionSide, QuestionSide> = {
 const legacyGap = 24
 const firstLegacyRow = 1
 
-function legacyPosition(index: number): QuestionPosition {
+function legacyPosition(index: number): NodePosition {
   return { x: 0, y: (index + firstLegacyRow) * (nodeHeight + legacyGap) }
 }
 
-function sideToward(origin: QuestionPosition, target: QuestionPosition): QuestionSide {
+function sideToward(origin: NodePosition, target: NodePosition): NodeSide {
   const deltaX = target.x - origin.x
   const deltaY = target.y - origin.y
 

@@ -1,20 +1,17 @@
 import { Button } from '@trameset/canut/button'
-import { DeleteQuestionConfirmation } from './DeleteQuestionConfirmation.tsx'
+import { DeleteNodeConfirmation } from './DeleteNodeConfirmation.tsx'
 import { Dialog } from '@trameset/canut/dialog'
 import type { JSX } from 'react'
 import { Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-interface DeleteQuestionDialogProps {
+interface DeleteNodeDialogProps {
   readonly label: string
-  readonly questionId: string
+  readonly nodeId: string
 }
 
-export function DeleteQuestionDialog({
-  label,
-  questionId,
-}: DeleteQuestionDialogProps): JSX.Element {
+export function DeleteNodeDialog({ label, nodeId }: DeleteNodeDialogProps): JSX.Element {
   const { t } = useTranslation('questions')
   const [open, setOpen] = useState(false)
 
@@ -37,7 +34,7 @@ export function DeleteQuestionDialog({
         <Trash2 aria-hidden="true" size={16} />
       </Button>
       <Dialog onOpenChange={setOpen} open={open} title={t('delete.title', { question: label })}>
-        <DeleteQuestionConfirmation onDone={closeDialog} questionId={questionId} />
+        <DeleteNodeConfirmation onDone={closeDialog} nodeId={nodeId} />
       </Dialog>
     </div>
   )

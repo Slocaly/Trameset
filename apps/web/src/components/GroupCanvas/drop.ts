@@ -1,9 +1,9 @@
 import { nodeHeight, nodeWidth } from './placement.ts'
 import type { MindmapGroup } from './mindmap.ts'
-import type { NewQuestion } from '#src/components/NewQuestionDialog/add-question.ts'
-import type { QuestionPosition } from '#src/db/question.collection.ts'
+import type { NewNode } from '#src/components/NewNodeDialog/add-node.ts'
+import type { NodePosition } from '#src/db/node.collection.ts'
 
-type DroppedQuestion = Omit<NewQuestion, 'text'> & { readonly parentLabel: string }
+type DroppedNode = Omit<NewNode, 'kind' | 'text'> & { readonly parentLabel: string }
 
 interface DropSource {
   readonly id: string
@@ -15,8 +15,8 @@ const half = 2
 function dropFromPointer(
   group: MindmapGroup,
   source: DropSource,
-  pointer: QuestionPosition,
-): DroppedQuestion {
+  pointer: NodePosition,
+): DroppedNode {
   const position = { x: pointer.x - nodeWidth / half, y: pointer.y - nodeHeight / half }
 
   return {
@@ -28,4 +28,4 @@ function dropFromPointer(
 }
 
 export { dropFromPointer }
-export type { DroppedQuestion }
+export type { DroppedNode }

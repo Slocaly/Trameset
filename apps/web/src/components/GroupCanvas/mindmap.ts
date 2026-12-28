@@ -1,5 +1,5 @@
 import type { Edge, Node } from '@xyflow/react'
-import type { Question, QuestionPosition } from '#src/db/question.collection.ts'
+import type { NodePosition, NodeRecord } from '#src/db/node.collection.ts'
 import {
   legacyPosition,
   nodeHeight,
@@ -9,7 +9,7 @@ import {
   sideToward,
 } from './placement.ts'
 
-type PlacedQuestion = Question & { readonly position: QuestionPosition }
+type PlacedNode = NodeRecord & { readonly position: NodePosition }
 
 interface MindmapGroup {
   readonly id: string
@@ -20,36 +20,36 @@ interface MindmapLabel extends Record<string, unknown> {
   readonly label: string
 }
 
-function withPositions(questions: readonly Question[]): PlacedQuestion[] {
-  return questions.map((question, index) => ({
-    ...question,
-    position: question.position ?? legacyPosition(index),
+function withPositions(records: readonly NodeRecord[]): PlacedNode[] {
+  return records.map((record, index) => ({
+    ...record,
+    position: record.position ?? legacyPosition(index),
   }))
 }
 
-function questionsAt(questions: readonly Question[], nodes: readonly Node[]): Question[] {
-  return questions.map((question) => ({
-    ...question,
-    position: nodes.find((node) => node.id === question.id)?.position ?? question.position,
+function nodesAt(records: readonly NodeRecord[], nodes: readonly Node[]): NodeRecord[] {
+  return records.map((record) => ({
+    ...record,
+    position: nodes.find((node) => node.id === record.id)?.position ?? record.position,
   }))
 }
 
-function mindmapEdges(group: MindmapGroup, allQuestions: readonly Question[]): Edge[] {
-  const questions = withPositions(allQuestions)
-  const positions = new Map<string, QuestionPosition>([
+function mindmapEdges(group: MindmapGroup, allRecords: readonly NodeRecord[]): Edge[] {
+  const records = withPositions(allRecords)
+  const positions = new Map<string, NodePosition>([
     [group.id, rootPosition],
-    ...questions.map((question): [string, QuestionPosition] => [question.id, question.position]),
+    ...records.map((record): [string, NodePosition] => [record.id, record.position]),
   ])
 
-  return questions.map((question) => {
-    const source = question.parentId ?? group.id
-    const side = sideToward(positions.get(source) ?? rootPosition, question.position)
+  return records.map((record) => {
+    const source = record.parentId ?? group.id
+    const side = sideToward(positions.get(source) ?? rootPosition, record.position)
 
     return {
-      id: `${source}-${question.id}`,
+      id: `${source}-${record.id}`,
       source,
       sourceHandle: side,
-      target: question.id,
+      target: record.id,
       targetHandle: opposites[side],
     }
   })
@@ -57,7 +57,7 @@ function mindmapEdges(group: MindmapGroup, allQuestions: readonly Question[]): E
 
 function mindmapNodes(
   group: MindmapGroup,
-  allQuestions: readonly Question[],
+  allRecords: readonly NodeRecord[],
 ): Node<MindmapLabel>[] {
   const root: Node<MindmapLabel> = {
     data: { label: group.name },
@@ -69,12 +69,12 @@ function mindmapNodes(
     width: nodeWidth,
   }
 
-  const branches = withPositions(allQuestions).map((question): Node<MindmapLabel> => ({
-    data: { label: question.text },
-    id: question.id,
+  const branches = withPositions(allRecords).map((record): Node<MindmapLabel> => ({
+    data: { label: record.text },
+    id: record.id,
     initialHeight: nodeHeight,
-    position: question.position,
-    type: 'question',
+    position: record.position,
+    type: record.kind === 'group' ? 'section' : 'question',
     width: nodeWidth,
   }))
 
@@ -82,4 +82,4 @@ function mindmapNodes(
 }
 
 export type { MindmapGroup, MindmapLabel }
-export { mindmapEdges, mindmapNodes, questionsAt }
+export { mindmapEdges, mindmapNodes, nodesAt }

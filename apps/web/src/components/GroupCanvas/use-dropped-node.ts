@@ -1,17 +1,17 @@
-import type { DroppedQuestion } from './drop.ts'
+import type { DroppedNode } from './drop.ts'
 import type { MindmapGroup } from './mindmap.ts'
 import type { OnConnectEnd } from '@xyflow/react'
 import { dropFromPointer } from './drop.ts'
 import { useState } from 'react'
 
-interface DroppedQuestionState {
+interface DroppedNodeState {
   readonly closeDrop: () => void
-  readonly drop: DroppedQuestion | undefined
+  readonly drop: DroppedNode | undefined
   readonly startDrop: OnConnectEnd
 }
 
-function useDroppedQuestion(group: MindmapGroup): DroppedQuestionState {
-  const [drop, setDrop] = useState<DroppedQuestion>()
+function useDroppedNode(group: MindmapGroup): DroppedNodeState {
+  const [drop, setDrop] = useState<DroppedNode>()
 
   const startDrop: OnConnectEnd = (_event, { fromNode, isValid, to, toNode }) => {
     if (isValid === true || toNode || !to) {
@@ -35,4 +35,4 @@ function useDroppedQuestion(group: MindmapGroup): DroppedQuestionState {
   return { closeDrop, drop, startDrop }
 }
 
-export { useDroppedQuestion }
+export { useDroppedNode }

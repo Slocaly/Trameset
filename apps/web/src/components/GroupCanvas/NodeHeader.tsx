@@ -1,5 +1,5 @@
 import { CardTitle } from '@trameset/canut/card-title'
-import { DeleteQuestionDialog } from '#src/components/DeleteQuestionDialog/DeleteQuestionDialog.tsx'
+import { DeleteNodeDialog } from '#src/components/DeleteNodeDialog/DeleteNodeDialog.tsx'
 import type { JSX } from 'react'
 
 interface QuestionNodeHeaderProps {
@@ -7,11 +7,11 @@ interface QuestionNodeHeaderProps {
   readonly label: string
 }
 
-export function QuestionNodeHeader({ id, label }: QuestionNodeHeaderProps): JSX.Element {
+export function NodeHeader({ id, label }: QuestionNodeHeaderProps): JSX.Element {
   return (
     <div className="flex items-center justify-between gap-2">
       <CardTitle level="h3">{label}</CardTitle>
-      <DeleteQuestionDialog label={label} questionId={id} />
+      <DeleteNodeDialog label={label} nodeId={id} />
     </div>
   )
 }

@@ -1,15 +1,15 @@
 import { Dialog } from '@trameset/canut/dialog'
-import type { DroppedQuestion } from '#src/components/GroupCanvas/drop.ts'
+import type { DroppedNode } from '#src/components/GroupCanvas/drop.ts'
 import type { JSX } from 'react'
-import { NewQuestionForm } from './NewQuestionForm.tsx'
+import { NewNodeForm } from './NewNodeForm.tsx'
 import { useTranslation } from 'react-i18next'
 
-interface NewQuestionDialogProps {
-  readonly drop: DroppedQuestion
+interface NewNodeDialogProps {
+  readonly drop: DroppedNode
   readonly onClose: () => void
 }
 
-export function NewQuestionDialog({ drop, onClose }: NewQuestionDialogProps): JSX.Element {
+export function NewNodeDialog({ drop, onClose }: NewNodeDialogProps): JSX.Element {
   const { t } = useTranslation('questions')
 
   const changeOpen = (open: boolean): void => {
@@ -22,9 +22,9 @@ export function NewQuestionDialog({ drop, onClose }: NewQuestionDialogProps): JS
     <Dialog
       onOpenChange={changeOpen}
       open
-      title={t('question.title', { parent: drop.parentLabel })}
+      title={t('question.dialogTitle', { parent: drop.parentLabel })}
     >
-      <NewQuestionForm
+      <NewNodeForm
         groupId={drop.groupId}
         onCreated={onClose}
         parentId={drop.parentId}

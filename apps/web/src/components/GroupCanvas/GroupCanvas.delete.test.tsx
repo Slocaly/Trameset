@@ -1,18 +1,18 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import { GroupCanvas } from './GroupCanvas.tsx'
-import type { Question } from '#src/db/question.collection.ts'
-import { questionCollection } from '#src/db/question.collection.ts'
+import type { NodeRecord } from '#src/db/node.collection.ts'
+import { nodeCollection } from '#src/db/node.collection.ts'
 import userEvent from '@testing-library/user-event'
 
 function seed(groupId: string): void {
   const base = { createdAt: 1, groupId, position: { x: 0, y: 0 } } as const
-  const questions: Question[] = [
+  const questions: NodeRecord[] = [
     { ...base, id: `${groupId}-a`, text: 'Parent question' },
     { ...base, id: `${groupId}-b`, parentId: `${groupId}-a`, text: 'Child question' },
     { ...base, id: `${groupId}-c`, text: 'Other question' },
   ]
   for (const question of questions) {
-    questionCollection.insert(question)
+    nodeCollection.insert(question)
   }
 }
 

@@ -1,14 +1,14 @@
 import '@xyflow/react/dist/style.css'
 import { ConnectionMode, ReactFlow } from '@xyflow/react'
 import { eq, useLiveQuery } from '@tanstack/react-db'
-import { mindmapEdges, mindmapNodes, questionsAt } from './mindmap.ts'
+import { mindmapEdges, mindmapNodes, nodesAt } from './mindmap.ts'
 import type { JSX } from 'react'
 import type { MindmapGroup } from './mindmap.ts'
-import { NewQuestionDialog } from '#src/components/NewQuestionDialog/NewQuestionDialog.tsx'
+import { NewNodeDialog } from '#src/components/NewNodeDialog/NewNodeDialog.tsx'
+import { nodeCollection } from '#src/db/node.collection.ts'
 import { nodeTypes } from './node-types.ts'
-import { questionCollection } from '#src/db/question.collection.ts'
 import { useDraggedPositions } from './use-dragged-positions.ts'
-import { useDroppedQuestion } from './use-dropped-question.ts'
+import { useDroppedNode } from './use-dropped-node.ts'
 import { useTranslation } from 'react-i18next'
 
 interface GroupCanvasProps {
@@ -19,7 +19,7 @@ export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
   const { t } = useTranslation('questions')
   const { data: questions } = useLiveQuery((query) =>
     query
-      .from({ question: questionCollection })
+      .from({ question: nodeCollection })
       .where(({ question }) => eq(question.groupId, group.id))
       .orderBy(({ question }) => question.createdAt, 'asc'),
   )
@@ -27,7 +27,7 @@ export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
   const { nodes, onNodeDragStop, onNodesChange } = useDraggedPositions(
     mindmapNodes(group, questions),
   )
-  const { closeDrop, drop, startDrop } = useDroppedQuestion(group)
+  const { closeDrop, drop, startDrop } = useDroppedNode(group)
 
   return (
     <section
@@ -36,7 +36,7 @@ export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
     >
       <ReactFlow
         connectionMode={ConnectionMode.Loose}
-        edges={mindmapEdges(group, questionsAt(questions, nodes))}
+        edges={mindmapEdges(group, nodesAt(questions, nodes))}
         fitView
         nodes={nodes}
         nodesConnectable
@@ -45,7 +45,7 @@ export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
         onNodesChange={onNodesChange}
         nodeTypes={nodeTypes}
       />
-      {drop && <NewQuestionDialog drop={drop} onClose={closeDrop} />}
+      {drop && <NewNodeDialog drop={drop} onClose={closeDrop} />}
     </section>
   )
 }
