@@ -1,20 +1,29 @@
 import { render, screen } from '@testing-library/react'
+import { useCallback, useState } from 'react'
+import type { ReactElement } from 'react'
 import { Scale } from './Scale.tsx'
 import { ScaleItem } from './ScaleItem.tsx'
 import userEvent from '@testing-library/user-event'
 
 const onValueChange = vi.fn<(value: string) => void>()
 
-function renderScale(): void {
-  render(
-    <Scale aria-label="Answer" onValueChange={onValueChange}>
+function AnswerScale(): ReactElement {
+  const [value, setValue] = useState('')
+
+  const changeValue = useCallback((chosen: string): void => {
+    setValue(chosen)
+    onValueChange(chosen)
+  }, [])
+
+  return (
+    <Scale aria-label="Answer" onValueChange={changeValue} value={value}>
       <ScaleItem value="good" variant="success">
         Good
       </ScaleItem>
       <ScaleItem value="weak" variant="danger">
         Weak
       </ScaleItem>
-    </Scale>,
+    </Scale>
   )
 }
 
@@ -30,7 +39,7 @@ describe('scale', () => {
   it('starts with nothing picked under its name', () => {
     expect.hasAssertions()
 
-    renderScale()
+    render(<AnswerScale />)
 
     expect(screen.getByRole('group', { name: 'Answer' })).toBeDefined()
     expect(pressed('Good')).toBe('false')
@@ -40,7 +49,7 @@ describe('scale', () => {
   it('picks a dot and reports its value', async () => {
     expect.hasAssertions()
 
-    renderScale()
+    render(<AnswerScale />)
     await userEvent.click(screen.getByRole('button', { name: 'Weak' }))
 
     expect(pressed('Weak')).toBe('true')
@@ -51,7 +60,7 @@ describe('scale', () => {
     expect.hasAssertions()
 
     const user = userEvent.setup()
-    renderScale()
+    render(<AnswerScale />)
     await user.click(screen.getByRole('button', { name: 'Good' }))
     await user.click(screen.getByRole('button', { name: 'Good' }))
 
@@ -63,7 +72,7 @@ describe('scale', () => {
     expect.hasAssertions()
 
     const user = userEvent.setup()
-    renderScale()
+    render(<AnswerScale />)
     await user.tab()
     await user.keyboard('{ArrowDown} ')
 

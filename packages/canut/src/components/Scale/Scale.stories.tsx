@@ -1,24 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useCallback, useState } from 'react'
 import type { ReactElement } from 'react'
 import { Scale } from './Scale.tsx'
 import { ScaleItem } from './ScaleItem.tsx'
+import type { ScaleProps } from './Scale.tsx'
 
-const meta = {
-  argTypes: {
-    defaultValue: { control: 'inline-radio', options: ['good', 'average', 'weak'] },
-  },
-  args: { 'aria-label': 'Answer', defaultValue: 'average' },
-  component: Scale,
-  parameters: {
-    docs: {
-      description: {
-        component:
-          'A vertical track of dots, like the Trameset logo, to judge something. It needs an aria-label that names it, and each ScaleItem takes a value, a text label and a success, warning or danger variant. Picking the chosen dot again clears it, and the value is then an empty string. Use a SegmentedControl instead when one choice must stay on. It cannot be restyled.',
-      },
+function Render({ value: chosenValue, ...args }: ScaleProps): ReactElement {
+  const [picked, setPicked] = useState({ from: chosenValue, value: chosenValue })
+  const value = picked.from === chosenValue ? picked.value : chosenValue
+  const pickValue = useCallback(
+    (nextValue: string): void => {
+      setPicked({ from: chosenValue, value: nextValue })
     },
-  },
-  render: (args): ReactElement => (
-    <Scale {...args}>
+    [chosenValue],
+  )
+
+  return (
+    <Scale {...args} onValueChange={pickValue} value={value}>
       <ScaleItem value="good" variant="success">
         Good
       </ScaleItem>
@@ -29,7 +27,24 @@ const meta = {
         Weak
       </ScaleItem>
     </Scale>
-  ),
+  )
+}
+
+const meta = {
+  argTypes: {
+    value: { control: 'inline-radio', options: ['', 'good', 'average', 'weak'] },
+  },
+  args: { 'aria-label': 'Answer', value: 'average' },
+  component: Scale,
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'A vertical track of dots, like the Trameset logo, to judge something. It needs an aria-label that names it, and each ScaleItem takes a value, a text label and a success, warning or danger variant. Picking the chosen dot again clears it, and the value is then an empty string. Use a SegmentedControl instead when one choice must stay on. It cannot be restyled.',
+      },
+    },
+  },
+  render: Render,
   title: 'Scale',
 } satisfies Meta<typeof Scale>
 
