@@ -37,6 +37,13 @@ export default defineConfig({
       {
         files: ['apps/web/**'],
         rules: {
+          'eslint/no-restricted-globals': [
+            'error',
+            {
+              message: 'Adapt to the screen size with Tailwind breakpoints, not JavaScript.',
+              name: 'matchMedia',
+            },
+          ],
           'eslint/no-restricted-imports': [
             'error',
             {
@@ -77,7 +84,10 @@ export default defineConfig({
         },
       },
       {
-        files: ['apps/web/src/routes/-components/Form/Form.tsx'],
+        files: [
+          'apps/web/src/routes/-components/Form/Form.tsx',
+          'apps/web/src/routes/interviews/*/-components/InterviewMap/RecenterButton.tsx',
+        ],
         rules: { 'eslint/no-void': 'off' },
       },
       {
@@ -86,6 +96,10 @@ export default defineConfig({
           'apps/web/src/routes/-components/FormField/FormField.tsx',
         ],
         rules: { 'react/jsx-props-no-spreading': 'off', 'react/no-clone-element': 'off' },
+      },
+      {
+        files: ['apps/web/src/theme/theme.ts'],
+        rules: { 'eslint/no-restricted-globals': 'off' },
       },
       { files: ['**/*.config.ts'], rules: { 'import/no-default-export': 'off' } },
       {

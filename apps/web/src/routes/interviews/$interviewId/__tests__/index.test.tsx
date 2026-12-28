@@ -58,6 +58,12 @@ async function openUnfoldedInterview(): Promise<void> {
   await userEvent.click(await screen.findByRole('button', CACHING))
 }
 
+async function findToolbar(): Promise<HTMLElement> {
+  const toolbars = await screen.findAllByRole('toolbar', { name: "Actions de l'entretien" })
+
+  return toolbars.at(0) ?? document.body
+}
+
 describe('interview page', () => {
   it('opens on the root when an interview is chosen from the list', async () => {
     expect.hasAssertions()
@@ -148,5 +154,22 @@ describe('deck unfolding', () => {
 
     expect(screen.queryByText('How does eviction work?')).toBeNull()
     expect(screen.queryByText('What is LRU?')).toBeNull()
+  })
+})
+
+describe('interview toolbar', () => {
+  it('hides the clouds and shows them again', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1')
+    const user = userEvent.setup()
+    const actions = within(await findToolbar())
+
+    await user.click(actions.getByRole('button', { name: 'Masquer les nuages' }))
+    await user.click(actions.getByRole('button', { name: 'Afficher les nuages' }))
+
+    expect(actions.getByRole('button', { name: 'Masquer les nuages' })).toBeVisible()
+    expect(actions.getByRole('button', { name: 'Recentrer la carte' })).toBeVisible()
   })
 })

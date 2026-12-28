@@ -19,8 +19,10 @@
     "trigger": "New interview"
   },
   "page": {
+    "actions": "Interview actions",
     "back": "Back to interviews",
     "followUps": "Follow-ups of {{question}}",
+    "hideClouds": "Hide clouds",
     "map": "Deck map",
     "notFound": {
       "description": "It may have been deleted.",
@@ -31,7 +33,9 @@
       "good": "Good",
       "label": "Answer",
       "weak": "Weak"
-    }
+    },
+    "recenter": "Recenter the map",
+    "showClouds": "Show clouds"
   },
   "title": "My interviews"
 }
