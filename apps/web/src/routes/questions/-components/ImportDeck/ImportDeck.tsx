@@ -1,7 +1,7 @@
 import type { ChangeEvent, JSX } from 'react'
 import { startTransition, useRef } from 'react'
 import { Button } from '@trameset/canut/button'
-import { Dialog } from '@trameset/canut/dialog'
+import { ImportOutcomeDialog } from './ImportOutcomeDialog.tsx'
 import { Upload } from 'lucide-react'
 import { useDeckImport } from './use-deck-import.ts'
 import { useTranslation } from 'react-i18next'
@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next'
 export function ImportDeck(): JSX.Element {
   const { t } = useTranslation('questions')
   const input = useRef<HTMLInputElement>(null)
-  const { dismiss, importFile, isInvalid, isLoading } = useDeckImport()
+  const { dismiss, importFile, isLoading, outcome } = useDeckImport()
 
   function chooseFile(): void {
     input.current?.click()
@@ -40,9 +40,7 @@ export function ImportDeck(): JSX.Element {
         ref={input}
         type="file"
       />
-      <Dialog onOpenChange={dismiss} open={isInvalid} title={t('import.invalidTitle')}>
-        <p>{t('import.invalid')}</p>
-      </Dialog>
+      <ImportOutcomeDialog onClose={dismiss} outcome={outcome} />
     </>
   )
 }

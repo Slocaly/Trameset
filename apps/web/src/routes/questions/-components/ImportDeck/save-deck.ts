@@ -25,8 +25,20 @@ function copyDeck(deck: DeckFile, name: string): DeckFile {
 }
 
 function saveDeck(deck: DeckFile): void {
-  const { id: groupId } = deck.group
-  questionGroupCollection.insert(deck.group)
+  const { id: groupId, name } = deck.group
+  const replaced = nodeCollection.toArray.filter((node) => node.groupId === groupId)
+
+  if (replaced.length > 0) {
+    nodeCollection.delete(replaced.map((node) => node.id))
+  }
+
+  if (questionGroupCollection.has(groupId)) {
+    questionGroupCollection.update(groupId, (group) => {
+      Object.assign(group, { name })
+    })
+  } else {
+    questionGroupCollection.insert(deck.group)
+  }
 
   for (const node of withNewIds(deck, (id) => nodeCollection.has(id)).nodes) {
     nodeCollection.insert({ ...node, groupId })

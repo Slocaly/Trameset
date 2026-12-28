@@ -4,10 +4,10 @@ import type { UserEvent } from '@testing-library/user-event'
 import { routeTree } from '#src/routeTree.gen.ts'
 import userEvent from '@testing-library/user-event'
 
-function deckFile(name: string, question: string): File {
+function deckFile(name: string, question: string, id = name): File {
   const deck = {
-    group: { createdAt: 1, id: `deck-${name}`, name },
-    nodes: [{ createdAt: 1, id: `question-${name}`, text: question }],
+    group: { createdAt: 1, id: `deck-${id}`, name },
+    nodes: [{ createdAt: 1, id: `question-${id}`, text: question }],
     version: 1,
   }
 
@@ -37,12 +37,27 @@ describe('deck import', () => {
     await expect(screen.findByText('What is a closure?')).resolves.toBeVisible()
   })
 
-  it('keeps a copy of a deck that was already imported', async () => {
+  it('replaces a deck that was already imported', async () => {
+    expect.hasAssertions()
+
+    const user = await renderQuestions()
+    await importDeck(user, deckFile('Scopes', 'What is a scope?'))
+    await importDeck(user, deckFile('Scopes v2', 'What is hoisting?', 'Scopes'))
+    await user.click(await screen.findByRole('button', { name: 'Remplacer' }))
+    await user.click(await screen.findByRole('link', { name: 'Scopes v2' }))
+
+    await expect(screen.findByText('What is hoisting?')).resolves.toBeVisible()
+    expect(screen.queryByText('What is a scope?')).toBeNull()
+  })
+
+  it('keeps both decks when asked for a copy', async () => {
     expect.hasAssertions()
 
     const user = await renderQuestions()
     await importDeck(user, deckFile('Promises', 'What is a promise?'))
     await importDeck(user, deckFile('Promises', 'What is a promise?'))
+
+    await user.click(await screen.findByRole('button', { name: 'Garder une copie' }))
 
     await expect(screen.findByRole('link', { name: 'Promises (copie)' })).resolves.toBeVisible()
   })
