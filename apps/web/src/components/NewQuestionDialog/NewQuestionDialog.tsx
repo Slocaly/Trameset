@@ -22,7 +22,7 @@ export function NewQuestionDialog({ drop, onClose }: NewQuestionDialogProps): JS
     <Dialog
       onOpenChange={changeOpen}
       open
-      title={t('question.title', { parent: drop.parentLabel })}
+      title={t('question.dialogTitle', { parent: drop.parentLabel })}
     >
       <NewQuestionForm
         groupId={drop.groupId}

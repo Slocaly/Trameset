@@ -74,7 +74,7 @@ function mindmapNodes(
     id: question.id,
     initialHeight: nodeHeight,
     position: question.position,
-    type: 'question',
+    type: question.kind === 'group' ? 'section' : 'question',
     width: nodeWidth,
   }))
 

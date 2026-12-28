@@ -33,6 +33,11 @@
     "trigger": "Nouveau groupe"
   },
   "question": {
+    "dialogTitle": "Nouveau nœud sous « {{parent}} »",
+    "groupName": "Nom du groupe",
+    "kind": "Type de nœud",
+    "kindGroup": "Groupe",
+    "kindQuestion": "Question",
     "submit": "Ajouter",
     "text": "Question",
     "textRequired": "Saisissez une question",

@@ -16,7 +16,7 @@ describe('dropped question dialog', () => {
     render(<NewQuestionDialog drop={drop} onClose={vi.fn<() => void>()} />)
 
     await expect(
-      screen.findByRole('dialog', { name: 'Nouvelle question sous « Databases »' }),
+      screen.findByRole('dialog', { name: 'Nouveau nœud sous « Databases »' }),
     ).resolves.toBeVisible()
   })
 
@@ -42,5 +42,18 @@ describe('dropped question dialog', () => {
     await user.click(await screen.findByRole('button', { name: 'Ajouter' }))
 
     await expect(screen.findByText('Saisissez une question')).resolves.toBeVisible()
+  })
+})
+
+describe('dropped group node', () => {
+  it('asks for a group name once Groupe is chosen', async () => {
+    expect.hasAssertions()
+
+    render(<NewQuestionDialog drop={drop} onClose={vi.fn<() => void>()} />)
+    const user = userEvent.setup()
+
+    await user.click(await screen.findByRole('button', { name: 'Groupe' }))
+
+    await expect(screen.findByRole('textbox', { name: 'Nom du groupe' })).resolves.toBeVisible()
   })
 })

@@ -1,5 +1,7 @@
 import { createCollection, localStorageCollectionOptions } from '@tanstack/react-db'
 
+type QuestionKind = 'group' | 'question'
+
 type QuestionSide = 'bottom' | 'left' | 'right' | 'top'
 
 interface QuestionPosition {
@@ -11,6 +13,7 @@ interface Question {
   readonly createdAt: number
   readonly groupId: string
   readonly id: string
+  readonly kind?: QuestionKind | undefined
   readonly parentId?: string | undefined
   readonly position?: QuestionPosition | undefined
   readonly text: string
@@ -24,4 +27,4 @@ const questionCollection = createCollection(
 )
 
 export { questionCollection }
-export type { Question, QuestionPosition, QuestionSide }
+export type { Question, QuestionKind, QuestionPosition, QuestionSide }

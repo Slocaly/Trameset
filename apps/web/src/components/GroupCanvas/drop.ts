@@ -3,7 +3,7 @@ import type { MindmapGroup } from './mindmap.ts'
 import type { NewQuestion } from '#src/components/NewQuestionDialog/add-question.ts'
 import type { QuestionPosition } from '#src/db/question.collection.ts'
 
-type DroppedQuestion = Omit<NewQuestion, 'text'> & { readonly parentLabel: string }
+type DroppedQuestion = Omit<NewQuestion, 'kind' | 'text'> & { readonly parentLabel: string }
 
 interface DropSource {
   readonly id: string
