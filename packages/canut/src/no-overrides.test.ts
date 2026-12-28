@@ -16,6 +16,8 @@ import type * as menuItem from './components/Menu/MenuItem.tsx'
 import type * as progress from './components/Progress/Progress.tsx'
 import type * as radioGroup from './components/RadioGroup/RadioGroup.tsx'
 import type * as radioOption from './components/RadioGroup/RadioOption.tsx'
+import type * as scale from './components/Scale/Scale.tsx'
+import type * as scaleItem from './components/Scale/ScaleItem.tsx'
 import type * as segmentedControl from './components/SegmentedControl/SegmentedControl.tsx'
 import type * as segmentedControlItem from './components/SegmentedControl/SegmentedControlItem.tsx'
 import type * as select from './components/Select/Select.tsx'
@@ -45,6 +47,8 @@ type Exports =
   | (typeof menuItem)[keyof typeof menuItem]
   | (typeof radioGroup)[keyof typeof radioGroup]
   | (typeof radioOption)[keyof typeof radioOption]
+  | (typeof scale)[keyof typeof scale]
+  | (typeof scaleItem)[keyof typeof scaleItem]
   | (typeof segmentedControl)[keyof typeof segmentedControl]
   | (typeof segmentedControlItem)[keyof typeof segmentedControlItem]
   | (typeof select)[keyof typeof select]
@@ -93,6 +97,7 @@ const EXPECTED_COMPONENT_FILES = [
   './components/Menu/Menu.tsx',
   './components/Progress/Progress.tsx',
   './components/RadioGroup/RadioGroup.tsx',
+  './components/Scale/Scale.tsx',
   './components/SegmentedControl/SegmentedControl.tsx',
   './components/Select/Select.tsx',
   './components/Separator/Separator.tsx',
