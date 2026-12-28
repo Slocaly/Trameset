@@ -32,6 +32,8 @@ import type * as tabList from './components/Tabs/TabList.tsx'
 import type * as tabPanel from './components/Tabs/TabPanel.tsx'
 import type * as tabs from './components/Tabs/Tabs.tsx'
 import type * as toast from './components/Toast/Toast.tsx'
+import type * as toolbar from './components/Toolbar/Toolbar.tsx'
+import type * as toolbarButton from './components/Toolbar/ToolbarButton.tsx'
 import type * as tooltip from './components/Tooltip/Tooltip.tsx'
 
 type Overrides = 'className' | 'style'
@@ -54,6 +56,8 @@ type Exports =
   | (typeof select)[keyof typeof select]
   | (typeof switchControl)[keyof typeof switchControl]
   | (typeof tooltip)[keyof typeof tooltip]
+  | (typeof toolbar)[keyof typeof toolbar]
+  | (typeof toolbarButton)[keyof typeof toolbarButton]
   | (typeof emptyState)[keyof typeof emptyState]
   | (typeof emptyStateDescription)[keyof typeof emptyStateDescription]
   | (typeof emptyStateTitle)[keyof typeof emptyStateTitle]
@@ -106,6 +110,7 @@ const EXPECTED_COMPONENT_FILES = [
   './components/Switch/Switch.tsx',
   './components/Tabs/Tabs.tsx',
   './components/Toast/Toast.tsx',
+  './components/Toolbar/Toolbar.tsx',
   './components/Tooltip/Tooltip.tsx',
 ]
 
