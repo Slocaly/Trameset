@@ -4,18 +4,19 @@ import { useCallback } from 'react'
 
 export type TextareaProps = Omit<
   ComponentPropsWithRef<'textarea'>,
-  'children' | 'className' | 'defaultValue' | 'form' | 'onChange' | 'style' | 'value'
+  'children' | 'className' | 'defaultValue' | 'form' | 'style' | 'value'
 > & {
-  readonly onValueChange: (value: string) => void
-  readonly value: string
+  readonly onValueChange?: ((value: string) => void) | undefined
+  readonly value?: string | undefined
 }
 
-export function Textarea({ onValueChange, ...props }: TextareaProps): ReactElement {
+export function Textarea({ onChange, onValueChange, ...props }: TextareaProps): ReactElement {
   const changeValue = useCallback(
     (event: ChangeEvent<HTMLTextAreaElement>): void => {
-      onValueChange(event.target.value)
+      onChange?.(event)
+      onValueChange?.(event.target.value)
     },
-    [onValueChange],
+    [onChange, onValueChange],
   )
 
   return <textarea {...props} className={textareaStyles} onChange={changeValue} />
