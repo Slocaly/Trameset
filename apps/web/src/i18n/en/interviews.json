@@ -53,7 +53,12 @@
       "weak": "Weak"
     },
     "recenter": "Recenter the map",
-    "showClouds": "Show clouds"
+    "showClouds": "Show clouds",
+    "view": {
+      "label": "View",
+      "list": "List",
+      "map": "Mindmap"
+    }
   },
   "title": "My interviews"
 }

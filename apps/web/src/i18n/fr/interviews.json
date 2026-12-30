@@ -53,7 +53,12 @@
       "weak": "Faible"
     },
     "recenter": "Recentrer la carte",
-    "showClouds": "Afficher les nuages"
+    "showClouds": "Afficher les nuages",
+    "view": {
+      "label": "Vue",
+      "list": "Liste",
+      "map": "Mindmap"
+    }
   },
   "title": "Mes entretiens"
 }

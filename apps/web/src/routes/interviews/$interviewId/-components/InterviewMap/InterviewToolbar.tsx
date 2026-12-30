@@ -1,4 +1,4 @@
-import { FinishDialog } from './FinishDialog.tsx'
+import { FinishDialog } from '#src/routes/interviews/$interviewId/-components/FinishDialog.tsx'
 import type { JSX } from 'react'
 import { PlacedToolbarActions } from './PlacedToolbarActions.tsx'
 import { useState } from 'react'

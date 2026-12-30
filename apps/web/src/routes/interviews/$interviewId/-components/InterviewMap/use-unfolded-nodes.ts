@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 interface UnfoldedNodes {
   readonly toggle: (id: string) => void
+  readonly unfold: (ids: readonly string[]) => void
   readonly unfolded: ReadonlySet<string>
 }
 
@@ -20,7 +21,12 @@ function useUnfoldedNodes(): UnfoldedNodes {
     })
   }
 
-  return { toggle, unfolded }
+  const unfold = (ids: readonly string[]): void => {
+    setUnfolded((current) => new Set([...current, ...ids]))
+  }
+
+  return { toggle, unfold, unfolded }
 }
 
 export { useUnfoldedNodes }
+export type { UnfoldedNodes }
