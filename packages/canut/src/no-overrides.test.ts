@@ -7,6 +7,8 @@ import type * as card from './components/Card/Card.tsx'
 import type * as cardDescription from './components/Card/CardDescription.tsx'
 import type * as cardTitle from './components/Card/CardTitle.tsx'
 import type * as checkbox from './components/Checkbox/Checkbox.tsx'
+import type * as chip from './components/ChipRow/Chip.tsx'
+import type * as chipRow from './components/ChipRow/ChipRow.tsx'
 import type * as collapsible from './components/Collapsible/Collapsible.tsx'
 import type * as dialog from './components/Dialog/Dialog.tsx'
 import type * as emptyState from './components/EmptyState/EmptyState.tsx'
@@ -51,6 +53,8 @@ type Exports =
   | (typeof breadcrumbItem)[keyof typeof breadcrumbItem]
   | (typeof button)[keyof typeof button]
   | (typeof checkbox)[keyof typeof checkbox]
+  | (typeof chip)[keyof typeof chip]
+  | (typeof chipRow)[keyof typeof chipRow]
   | (typeof collapsible)[keyof typeof collapsible]
   | (typeof dialog)[keyof typeof dialog]
   | (typeof input)[keyof typeof input]
@@ -107,6 +111,7 @@ const EXPECTED_COMPONENT_FILES = [
   './components/Button/Button.tsx',
   './components/Card/Card.tsx',
   './components/Checkbox/Checkbox.tsx',
+  './components/ChipRow/ChipRow.tsx',
   './components/Collapsible/Collapsible.tsx',
   './components/Dialog/Dialog.tsx',
   './components/EmptyState/EmptyState.tsx',

@@ -13,6 +13,8 @@
     "./card-description": "./src/components/Card/CardDescription.tsx",
     "./card-title": "./src/components/Card/CardTitle.tsx",
     "./checkbox": "./src/components/Checkbox/Checkbox.tsx",
+    "./chip": "./src/components/ChipRow/Chip.tsx",
+    "./chip-row": "./src/components/ChipRow/ChipRow.tsx",
     "./collapsible": "./src/components/Collapsible/Collapsible.tsx",
     "./dialog": "./src/components/Dialog/Dialog.tsx",
     "./empty-state": "./src/components/EmptyState/EmptyState.tsx",
