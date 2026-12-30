@@ -17,6 +17,8 @@
     "./empty-state-description": "./src/components/EmptyState/EmptyStateDescription.tsx",
     "./empty-state-title": "./src/components/EmptyState/EmptyStateTitle.tsx",
     "./input": "./src/components/Input/Input.tsx",
+    "./list": "./src/components/List/List.tsx",
+    "./list-item": "./src/components/List/ListItem.tsx",
     "./loading-state": "./src/components/LoadingState/LoadingState.tsx",
     "./menu": "./src/components/Menu/Menu.tsx",
     "./menu-item": "./src/components/Menu/MenuItem.tsx",

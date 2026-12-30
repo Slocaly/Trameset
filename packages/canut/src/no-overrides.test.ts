@@ -11,6 +11,8 @@ import type * as emptyState from './components/EmptyState/EmptyState.tsx'
 import type * as emptyStateDescription from './components/EmptyState/EmptyStateDescription.tsx'
 import type * as emptyStateTitle from './components/EmptyState/EmptyStateTitle.tsx'
 import type * as input from './components/Input/Input.tsx'
+import type * as list from './components/List/List.tsx'
+import type * as listItem from './components/List/ListItem.tsx'
 import type * as loadingState from './components/LoadingState/LoadingState.tsx'
 import type * as menu from './components/Menu/Menu.tsx'
 import type * as menuItem from './components/Menu/MenuItem.tsx'
@@ -64,6 +66,8 @@ type Exports =
   | (typeof emptyState)[keyof typeof emptyState]
   | (typeof emptyStateDescription)[keyof typeof emptyStateDescription]
   | (typeof emptyStateTitle)[keyof typeof emptyStateTitle]
+  | (typeof list)[keyof typeof list]
+  | (typeof listItem)[keyof typeof listItem]
   | (typeof loadingState)[keyof typeof loadingState]
   | (typeof textarea)[keyof typeof textarea]
   | (typeof toast)[keyof typeof toast]
@@ -102,6 +106,7 @@ const EXPECTED_COMPONENT_FILES = [
   './components/Dialog/Dialog.tsx',
   './components/EmptyState/EmptyState.tsx',
   './components/Input/Input.tsx',
+  './components/List/List.tsx',
   './components/LoadingState/LoadingState.tsx',
   './components/Menu/Menu.tsx',
   './components/Progress/Progress.tsx',
