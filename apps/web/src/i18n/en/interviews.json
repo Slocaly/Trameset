@@ -31,6 +31,11 @@
     },
     "followUps": "Follow-ups of {{question}}",
     "hideClouds": "Hide clouds",
+    "list": {
+      "children": "Contents",
+      "group": "Group",
+      "path": "Path"
+    },
     "map": "Deck map",
     "notFound": {
       "description": "It may have been deleted.",

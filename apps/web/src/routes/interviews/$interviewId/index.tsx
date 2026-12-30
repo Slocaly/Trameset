@@ -1,16 +1,29 @@
-import { createFileRoute, useParams } from '@tanstack/react-router'
+import { createFileRoute, useParams, useSearch } from '@tanstack/react-router'
 import { eq, useLiveQuery } from '@tanstack/react-db'
 import { InterviewHeader } from './-components/InterviewHeader.tsx'
-import { InterviewMap } from './-components/InterviewMap/InterviewMap.tsx'
 import { InterviewNotFound } from './-components/InterviewNotFound.tsx'
+import { InterviewView } from './-components/InterviewView.tsx'
 import type { JSX } from 'react'
 import { LoadingState } from '@trameset/canut/loading-state'
 import { interviewCollection } from '#src/routes/interviews/-db/interview.collection.ts'
 import { questionGroupCollection } from '#src/routes/questions/-db/question-group.collection.ts'
 import { useTranslation } from 'react-i18next'
 
+interface InterviewSearch {
+  readonly node?: string | undefined
+  readonly view?: 'list' | 'map' | undefined
+}
+
+function readSearch({ node, view }: Record<string, unknown>): InterviewSearch {
+  return {
+    node: typeof node === 'string' ? node : undefined,
+    view: view === 'list' || view === 'map' ? view : undefined,
+  }
+}
+
 function InterviewPage(): JSX.Element {
   const { interviewId } = useParams({ from: '/interviews/$interviewId/' })
+  const { node: nodeId, view } = useSearch({ from: '/interviews/$interviewId/' })
   const { t } = useTranslation('interviews')
   const { data: result, isLoading } = useLiveQuery((query) =>
     query
@@ -38,11 +51,7 @@ function InterviewPage(): JSX.Element {
         <InterviewHeader intervieweeName={interview.intervieweeName} />
       </div>
       {deck ? (
-        <InterviewMap
-          deck={deck}
-          finished={interview.status === 'finished'}
-          interviewId={interview.id}
-        />
+        <InterviewView deck={deck} interview={interview} nodeId={nodeId} view={view} />
       ) : (
         <p className="pt-24 text-center text-fg-muted">{t('deckMissing')}</p>
       )}
@@ -52,4 +61,5 @@ function InterviewPage(): JSX.Element {
 
 export const Route = createFileRoute('/interviews/$interviewId/')({
   component: InterviewPage,
+  validateSearch: readSearch,
 })
