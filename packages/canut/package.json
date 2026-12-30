@@ -66,6 +66,8 @@
     "class-variance-authority": "^0.7.1"
   },
   "devDependencies": {
+    "@headless-tree/core": "^1.8.1",
+    "@headless-tree/react": "^1.8.1",
     "@storybook/addon-a11y": "^11.0.7",
     "@storybook/addon-docs": "^11.0.7",
     "@storybook/react-vite": "^11.0.7",

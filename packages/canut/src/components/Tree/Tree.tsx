@@ -1,15 +1,10 @@
-import type { ReactElement, ReactNode } from 'react'
+import type { HTMLAttributes, ReactElement, Ref } from 'react'
 import { treeStyles } from './Tree.styles.ts'
 
-export interface TreeProps {
-  readonly 'aria-label': string
-  readonly children: ReactNode
+export type TreeProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'style'> & {
+  readonly ref?: Ref<HTMLDivElement> | undefined
 }
 
-export function Tree({ 'aria-label': ariaLabel, children }: TreeProps): ReactElement {
-  return (
-    <ul aria-label={ariaLabel} className={treeStyles}>
-      {children}
-    </ul>
-  )
+export function Tree(props: TreeProps): ReactElement {
+  return <div role="tree" {...props} className={treeStyles} />
 }

@@ -1,60 +1,42 @@
-import type { HTMLAttributes, ReactElement, ReactNode } from 'react'
-import { treeItemActionStyles, treeItemRowStyles, treeItemSpacerStyles } from './TreeItem.styles.ts'
-import { TreeBranch } from './TreeBranch.tsx'
-import { useRender } from '@base-ui/react/use-render'
+import type { HTMLAttributes, ReactElement, Ref } from 'react'
+import { treeItemIconStyles, treeItemSpacerStyles, treeItemStyles } from './TreeItem.styles.ts'
+import { useMemo } from 'react'
 
-type TreeItemBranchProps =
-  | {
-      readonly children?: never
-      readonly onOpenChange?: never
-      readonly open?: never
-      readonly toggleLabel?: never
-    }
-  | {
-      readonly children: ReactNode
-      readonly onOpenChange: (open: boolean) => void
-      readonly open: boolean
-      readonly toggleLabel: string
-    }
+type TreeItemProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'style'> & {
+  readonly ref?: Ref<HTMLDivElement> | undefined
+}
 
-export type TreeItemProps = Omit<HTMLAttributes<HTMLElement>, 'children' | 'className' | 'style'> &
-  TreeItemBranchProps & {
-    readonly as?: ReactElement | undefined
-    readonly label: string
-  }
+const CHEVRON_PATH = <path d="M6 4l4 4-4 4" />
+const TOP_LEVEL = 1
+const BASE_STEPS = 1
+const STEPS_PER_LEVEL = 4
 
-export function TreeItem({
-  as,
-  children,
-  label,
-  onOpenChange,
-  open,
-  toggleLabel,
-  ...props
-}: TreeItemProps): ReactElement {
-  const action = useRender({
-    defaultTagName: 'button',
-    props: {
-      type: as ? undefined : 'button',
-      ...props,
-      children: label,
-      className: treeItemActionStyles,
-    },
-    render: as,
-  })
+function TreeItem({ children, ...props }: TreeItemProps): ReactElement {
+  const depth = (props['aria-level'] ?? TOP_LEVEL) - TOP_LEVEL
+  const indent = useMemo(
+    () => ({
+      paddingInlineStart: `calc(var(--spacing) * ${BASE_STEPS + depth * STEPS_PER_LEVEL})`,
+    }),
+    [depth],
+  )
 
-  if (children === undefined) {
-    return (
-      <li className={treeItemRowStyles}>
-        <span aria-hidden="true" className={treeItemSpacerStyles} />
-        {action}
-      </li>
-    )
-  }
+  const chevron = (
+    <svg aria-hidden="true" className={treeItemIconStyles} viewBox="0 0 16 16">
+      {CHEVRON_PATH}
+    </svg>
+  )
 
   return (
-    <TreeBranch action={action} onOpenChange={onOpenChange} open={open} toggleLabel={toggleLabel}>
+    <div role="treeitem" {...props} className={treeItemStyles} style={indent}>
+      {props['aria-expanded'] === undefined ? (
+        <span aria-hidden="true" className={treeItemSpacerStyles} />
+      ) : (
+        chevron
+      )}
       {children}
-    </TreeBranch>
+    </div>
   )
 }
+
+export { TreeItem }
+export type { TreeItemProps }

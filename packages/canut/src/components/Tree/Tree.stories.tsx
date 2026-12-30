@@ -1,33 +1,52 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { hotkeysCoreFeature, syncDataLoaderFeature } from '@headless-tree/core'
 import type { ReactElement } from 'react'
 import { Tree } from './Tree.tsx'
 import { TreeItem } from './TreeItem.tsx'
-import type { TreeProps } from './Tree.tsx'
-import { useState } from 'react'
+import { useTree } from '@headless-tree/react'
 
-function Render(args: TreeProps): ReactElement {
-  const [open, setOpen] = useState(true)
+const NAMES: Record<string, string> = {
+  caching: 'Caching',
+  databases: 'Databases',
+  eviction: 'How does eviction work?',
+  stampede: 'What is a cache stampede?',
+}
+
+const CHILDREN: Record<string, string[]> = {
+  caching: ['eviction', 'stampede'],
+  deck: ['caching', 'databases'],
+}
+
+function Render(): ReactElement {
+  const tree = useTree<string>({
+    dataLoader: {
+      getChildren: (itemId) => CHILDREN[itemId] ?? [],
+      getItem: (itemId) => NAMES[itemId] ?? itemId,
+    },
+    features: [syncDataLoaderFeature, hotkeysCoreFeature],
+    getItemName: (item) => item.getItemData(),
+    isItemFolder: (item) => item.getId() in CHILDREN,
+    rootItemId: 'deck',
+  })
 
   return (
-    <Tree {...args}>
-      <TreeItem label="Caching" onOpenChange={setOpen} open={open} toggleLabel="Caching branch">
-        <TreeItem aria-current="page" label="How does eviction work?" />
-        <TreeItem label="What is a cache stampede?" />
-      </TreeItem>
-      <TreeItem label="Databases" />
+    <Tree {...tree.getContainerProps('Deck')}>
+      {tree.getItems().map((item) => (
+        <TreeItem {...item.getProps()} key={item.getId()}>
+          {item.getItemName()}
+        </TreeItem>
+      ))}
     </Tree>
   )
 }
 
 const meta = {
-  argTypes: { 'aria-label': { control: 'text' } },
-  args: { 'aria-label': 'Deck' },
   component: Tree,
   parameters: {
     docs: {
       description: {
         component:
-          'A hierarchy whose branches fold. It needs an aria-label, and takes TreeItems as children, which nest. An item is a button by default, or any element passed to `as`, and is highlighted with `aria-current`. An item with children also takes open, onOpenChange and a toggleLabel naming its fold button. It is a set of nested lists, moved through with Tab, not an ARIA tree. It cannot be restyled.',
+          'The look of a foldable hierarchy. It holds no state: give Tree the container props of a Headless Tree instance, and each TreeItem the props of one item. That brings unfolding, arrow keys and ARIA. `aria-current` highlights an item. It cannot be restyled.',
       },
     },
   },
