@@ -36,6 +36,11 @@
       "description": "Il a peut-être été supprimé.",
       "title": "Entretien introuvable"
     },
+    "question": {
+      "expectedAnswer": "Réponse attendue",
+      "note": "Note",
+      "pin": "Épingler"
+    },
     "rating": {
       "average": "Moyenne",
       "good": "Bonne",

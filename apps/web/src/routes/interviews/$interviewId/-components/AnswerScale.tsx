@@ -1,9 +1,9 @@
-import { eq, useLiveQuery } from '@tanstack/react-db'
 import type { JSX } from 'react'
 import { LoadingState } from '@trameset/canut/loading-state'
 import { Scale } from '@trameset/canut/scale'
 import { ScaleItem } from '@trameset/canut/scale-item'
-import { interviewQuestionCollection } from '#src/routes/interviews/$interviewId/-db/interview-question.collection.ts'
+import { saveInterviewQuestion } from '#src/routes/interviews/$interviewId/-db/save-interview-question.ts'
+import { useInterviewQuestion } from '#src/routes/interviews/$interviewId/-db/use-interview-question.ts'
 import { useTranslation } from 'react-i18next'
 
 interface AnswerScaleProps {
@@ -13,13 +13,7 @@ interface AnswerScaleProps {
 
 export function AnswerScale({ interviewId, nodeId }: AnswerScaleProps): JSX.Element {
   const { t } = useTranslation('interviews')
-  const id = `${interviewId}:${nodeId}`
-  const { data: interviewQuestion, isLoading } = useLiveQuery((query) =>
-    query
-      .from({ interviewQuestion: interviewQuestionCollection })
-      .where(({ interviewQuestion: row }) => eq(row.id, id))
-      .findOne(),
-  )
+  const { interviewQuestion, isLoading } = useInterviewQuestion(interviewId, nodeId)
 
   if (isLoading) {
     return <LoadingState>{t('loading')}</LoadingState>
@@ -27,14 +21,7 @@ export function AnswerScale({ interviewId, nodeId }: AnswerScaleProps): JSX.Elem
 
   const rate = (chosen: string): void => {
     const rating = chosen === '' ? undefined : chosen
-
-    if (interviewQuestion) {
-      interviewQuestionCollection.update(id, (draft) => {
-        Object.assign(draft, { rating })
-      })
-    } else {
-      interviewQuestionCollection.insert({ id, interviewId, nodeId, rating })
-    }
+    saveInterviewQuestion({ interviewId, nodeId }, { rating })
   }
 
   return (

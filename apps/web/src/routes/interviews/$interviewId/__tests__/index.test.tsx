@@ -31,6 +31,7 @@ function seedInterview(): void {
   })
   nodeCollection.insert({
     createdAt: 2,
+    expectedAnswer: 'The oldest entry leaves first',
     groupId: 'deck-1',
     id: 'eviction',
     parentId: 'caching',
@@ -87,6 +88,24 @@ describe('interview page', () => {
   })
 })
 
+async function openReview(user: ReturnType<typeof userEvent.setup>): Promise<HTMLElement> {
+  const question = { name: 'How does eviction work?' }
+  await user.click(await screen.findByRole('button', question))
+
+  return screen.findByRole('dialog', question)
+}
+
+async function takeNotes(user: ReturnType<typeof userEvent.setup>): Promise<void> {
+  const dialog = await openReview(user)
+  await user.click(await within(dialog).findByRole('button', { name: 'Réponse attendue' }))
+
+  await expect(within(dialog).findByText('The oldest entry leaves first')).resolves.toBeVisible()
+
+  await user.type(within(dialog).getByRole('textbox', { name: 'Note' }), 'Mentions LRU')
+  await user.click(within(dialog).getByRole('button', { name: 'Épingler' }))
+  await user.click(within(dialog).getByRole('button', { name: 'Close' }))
+}
+
 describe('question review', () => {
   it('rates a question in a modal and shows the rating on the map', async () => {
     expect.hasAssertions()
@@ -103,6 +122,21 @@ describe('question review', () => {
     await expect(
       screen.findByRole('button', { ...question, description: 'Bonne' }),
     ).resolves.toBeVisible()
+  })
+
+  it('shows the expected answer on demand and keeps the note and the pin', async () => {
+    expect.hasAssertions()
+
+    await openUnfoldedInterview()
+    const user = userEvent.setup()
+    await takeNotes(user)
+    const dialog = await openReview(user)
+
+    expect(within(dialog).getByRole('textbox', { name: 'Note' })).toHaveProperty(
+      'value',
+      'Mentions LRU',
+    )
+    expect(within(dialog).getByRole('button', { name: 'Épingler', pressed: true })).toBeVisible()
   })
 
   it('is not offered on a group', async () => {
