@@ -6,15 +6,11 @@ const TOOLBAR_PLACEMENT =
 
 interface PlacedToolbarActionsProps {
   readonly cloudsShown: boolean
-  readonly finished: boolean
-  readonly onFinish: () => void
   readonly onToggleClouds: () => void
 }
 
 export function PlacedToolbarActions({
   cloudsShown,
-  finished,
-  onFinish,
   onToggleClouds,
 }: PlacedToolbarActionsProps): JSX.Element {
   return (
@@ -22,8 +18,6 @@ export function PlacedToolbarActions({
       <div className="md:hidden">
         <ToolbarActions
           cloudsShown={cloudsShown}
-          finished={finished}
-          onFinish={onFinish}
           onToggleClouds={onToggleClouds}
           orientation="horizontal"
         />
@@ -31,8 +25,6 @@ export function PlacedToolbarActions({
       <div className="hidden md:block">
         <ToolbarActions
           cloudsShown={cloudsShown}
-          finished={finished}
-          onFinish={onFinish}
           onToggleClouds={onToggleClouds}
           orientation="vertical"
         />

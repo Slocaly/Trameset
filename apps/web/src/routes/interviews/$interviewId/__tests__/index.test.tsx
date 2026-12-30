@@ -218,8 +218,7 @@ async function openFinishDialog(user: ReturnType<typeof userEvent.setup>): Promi
     intervieweeName: 'Grace',
   })
   await renderAt('/interviews/interview-2?view=map')
-  const actions = within(await findToolbar())
-  await user.click(actions.getByRole('button', { name: "Terminer l'entretien" }))
+  await user.click(await screen.findByRole('button', { name: "Terminer l'entretien" }))
 
   return screen.findByRole('dialog', { name: 'Terminer cet entretien ?' })
 }
