@@ -1,8 +1,8 @@
-import { ExpectedAnswerControl } from './ExpectedAnswerControl.tsx'
 import { FormField } from '#src/routes/-components/FormField/FormField.tsx'
 import { Input } from '@trameset/canut/input'
 import type { JSX } from 'react'
 import { MustAskControl } from './MustAskControl.tsx'
+import { Textarea } from '@trameset/canut/textarea'
 import { useTranslation } from 'react-i18next'
 
 export function EditNodeFields({ isGroup }: { readonly isGroup: boolean }): JSX.Element {
@@ -14,7 +14,7 @@ export function EditNodeFields({ isGroup }: { readonly isGroup: boolean }): JSX.
       </FormField>
       {!isGroup && (
         <FormField label={t('edit.expectedAnswer')} name="expectedAnswer">
-          <ExpectedAnswerControl />
+          <Textarea />
         </FormField>
       )}
       {!isGroup && (
