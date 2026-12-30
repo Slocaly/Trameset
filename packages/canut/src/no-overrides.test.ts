@@ -31,6 +31,7 @@ import type * as tab from './components/Tabs/Tab.tsx'
 import type * as tabList from './components/Tabs/TabList.tsx'
 import type * as tabPanel from './components/Tabs/TabPanel.tsx'
 import type * as tabs from './components/Tabs/Tabs.tsx'
+import type * as textarea from './components/Textarea/Textarea.tsx'
 import type * as toast from './components/Toast/Toast.tsx'
 import type * as toolbar from './components/Toolbar/Toolbar.tsx'
 import type * as toolbarButton from './components/Toolbar/ToolbarButton.tsx'
@@ -62,6 +63,7 @@ type Exports =
   | (typeof emptyStateDescription)[keyof typeof emptyStateDescription]
   | (typeof emptyStateTitle)[keyof typeof emptyStateTitle]
   | (typeof loadingState)[keyof typeof loadingState]
+  | (typeof textarea)[keyof typeof textarea]
   | (typeof toast)[keyof typeof toast]
   | (typeof progress)[keyof typeof progress]
   | (typeof spinner)[keyof typeof spinner]
@@ -109,6 +111,7 @@ const EXPECTED_COMPONENT_FILES = [
   './components/Spinner/Spinner.tsx',
   './components/Switch/Switch.tsx',
   './components/Tabs/Tabs.tsx',
+  './components/Textarea/Textarea.tsx',
   './components/Toast/Toast.tsx',
   './components/Toolbar/Toolbar.tsx',
   './components/Tooltip/Tooltip.tsx',

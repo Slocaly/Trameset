@@ -37,6 +37,7 @@
     "./tab-list": "./src/components/Tabs/TabList.tsx",
     "./tab-panel": "./src/components/Tabs/TabPanel.tsx",
     "./tabs": "./src/components/Tabs/Tabs.tsx",
+    "./textarea": "./src/components/Textarea/Textarea.tsx",
     "./theme.css": "./src/theme.css",
     "./toast": "./src/components/Toast/Toast.tsx",
     "./toolbar": "./src/components/Toolbar/Toolbar.tsx",
