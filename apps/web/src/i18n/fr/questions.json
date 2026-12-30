@@ -11,6 +11,13 @@
     "withBranches_one": "Cette question et sa sous-question seront supprimées.",
     "withBranches_other": "Cette question et ses {{count}} sous-questions seront supprimées."
   },
+  "edit": {
+    "expectedAnswer": "Réponse attendue",
+    "mustAsk": "Incontournable",
+    "submit": "Enregistrer",
+    "title": "Modifier « {{node}} »",
+    "trigger": "Modifier {{node}}"
+  },
   "empty": {
     "title": "Aucun groupe pour l’instant",
     "description": "Un groupe est une carte mentale de questions. Créez le premier pour commencer."
