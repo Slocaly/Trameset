@@ -37,6 +37,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - A story that needs children writes them in a `render` function, never in `args`, so that the code shown in the docs is the JSX a developer would write and not a fragment.
 - Keep Tailwind class strings and cva definitions in a `<Name>.styles.ts` file next to the component, never in the component file. Export one named constant per element, such as `checkboxStyles` and `checkboxIndicatorStyles`, never one object holding several.
 - A new component keeps no state its parent can hold: it takes `value` and `onValueChange` as required props, never a `defaultValue`. The text fields, Input and Textarea, take the optional native `value` and `onChange` instead, so they sit directly inside `FormField`.
+- A component that only works inside another is named after it, such as `ChipListItem` in `ChipList`. A bare name such as `Chip` is kept for a component that stands alone.
 - Canut has no barrel file. Import each component by its own path, such as `@trameset/canut/button`, and add a line to the package's `exports` for each new component.
 
 ## Web app
