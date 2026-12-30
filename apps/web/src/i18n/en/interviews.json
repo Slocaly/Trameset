@@ -36,6 +36,11 @@
       "description": "It may have been deleted.",
       "title": "Interview not found"
     },
+    "question": {
+      "expectedAnswer": "Expected answer",
+      "note": "Note",
+      "pin": "Pin"
+    },
     "rating": {
       "average": "Average",
       "good": "Good",

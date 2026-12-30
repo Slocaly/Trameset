@@ -4,6 +4,8 @@ export interface InterviewQuestion {
   readonly id: string
   readonly interviewId: string
   readonly nodeId: string
+  readonly note?: string | undefined
+  readonly pinned?: boolean | undefined
   readonly rating?: string | undefined
 }
 
