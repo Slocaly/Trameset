@@ -1,6 +1,8 @@
 interface AstNode {
   readonly type: string
   readonly alternate?: AstNode | null
+  readonly argument?: AstNode | null
+  readonly body?: AstNode
   readonly consequent?: AstNode
   readonly expression?: AstNode
   readonly id?: AstNode
@@ -58,6 +60,48 @@ const noJsxVariable = {
   },
 }
 
-const webPlugin = { meta: { name: 'web' }, rules: { 'no-jsx-variable': noJsxVariable } }
+const FUNCTIONS = new Set(['ArrowFunctionExpression', 'FunctionDeclaration', 'FunctionExpression'])
+
+const LOWERCASE_FIRST = /^[a-z]/u
+
+function enclosingFunction(node: AstNode | undefined): AstNode | undefined {
+  if (!node || FUNCTIONS.has(node.type)) {
+    return node
+  }
+
+  return enclosingFunction(node.parent)
+}
+
+const pascalCaseComponent = {
+  create(context: RuleContext): Listeners {
+    const check = (component: AstNode | undefined, returned: AstNode | null | undefined): void => {
+      const name = component?.id?.name ?? component?.parent?.id?.name
+
+      if (component && LOWERCASE_FIRST.test(name ?? '') && holdsJsx(returned)) {
+        context.report({
+          message: 'A function that returns JSX is a component: name it in PascalCase.',
+          node: component,
+        })
+      }
+    }
+
+    return {
+      ArrowFunctionExpression(node: AstNode): void {
+        check(node, node.body)
+      },
+      ReturnStatement(node: AstNode): void {
+        check(enclosingFunction(node.parent), node.argument)
+      },
+    }
+  },
+}
+
+const webPlugin = {
+  meta: { name: 'web' },
+  rules: {
+    'no-jsx-variable': noJsxVariable,
+    'pascal-case-component': pascalCaseComponent,
+  },
+}
 
 export default webPlugin

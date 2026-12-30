@@ -21,7 +21,10 @@ export default defineConfig({
     options: { denyWarnings: true, typeAware: true, typeCheck: true },
     overrides: [
       { files: ['apps/web/src/routes/**'], rules: { 'react/only-export-components': 'off' } },
-      { files: ['apps/web/**'], rules: { 'web/no-jsx-variable': 'error' } },
+      {
+        files: ['apps/web/**'],
+        rules: { 'web/no-jsx-variable': 'error', 'web/pascal-case-component': 'error' },
+      },
       { files: ['lint/**'], rules: { 'import/no-default-export': 'off' } },
       {
         env: { node: true },
