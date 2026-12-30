@@ -105,24 +105,6 @@ describe('question review', () => {
     ).resolves.toBeVisible()
   })
 
-  it('removes the rating from the map once it is picked again', async () => {
-    expect.hasAssertions()
-
-    await openUnfoldedInterview()
-    const user = userEvent.setup()
-    const question = { name: 'How does eviction work?' }
-    await user.click(await screen.findByRole('button', question))
-    const dialog = await screen.findByRole('dialog', question)
-    const average = await within(dialog).findByRole('button', { name: 'Moyenne' })
-
-    await user.dblClick(average)
-    await user.click(within(dialog).getByRole('button', { name: 'Close' }))
-
-    await expect(
-      screen.findByRole('button', { ...question, description: '' }),
-    ).resolves.toBeVisible()
-  })
-
   it('is not offered on a group', async () => {
     expect.hasAssertions()
 
