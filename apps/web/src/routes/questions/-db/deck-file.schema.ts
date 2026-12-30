@@ -12,8 +12,10 @@ const deckGroup = z.object({ createdAt: z.number(), id: requiredText, name: requ
 
 const deckNode = z.object({
   createdAt: z.number(),
+  expectedAnswer: z.string().optional(),
   id: requiredText,
   kind: nodeKind.optional(),
+  mustAsk: z.boolean().optional(),
   parentId: z.string().optional(),
   position: position.optional(),
   text: requiredText,

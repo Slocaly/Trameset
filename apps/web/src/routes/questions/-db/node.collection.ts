@@ -11,9 +11,11 @@ interface NodePosition {
 
 interface NodeRecord {
   readonly createdAt: number
+  readonly expectedAnswer?: string | undefined
   readonly groupId: string
   readonly id: string
   readonly kind?: NodeKind | undefined
+  readonly mustAsk?: boolean | undefined
   readonly parentId?: string | undefined
   readonly position?: NodePosition | undefined
   readonly text: string
