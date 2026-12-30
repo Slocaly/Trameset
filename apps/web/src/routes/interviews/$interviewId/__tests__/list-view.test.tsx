@@ -132,3 +132,19 @@ describe('question navigation', () => {
     ).resolves.toBeVisible()
   })
 })
+
+describe('keys behind a dialog', () => {
+  it('does not rate the question behind the finish dialog', async () => {
+    expect.hasAssertions()
+
+    await openList('&node=eviction')
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: "Terminer l'entretien" }))
+    await screen.findByRole('dialog')
+    await user.keyboard('3')
+    await user.click(screen.getByRole('button', { name: 'Annuler' }))
+    const weak = await screen.findByRole('button', { name: 'Faible' })
+
+    expect(weak.getAttribute('aria-pressed')).toBe('false')
+  })
+})
