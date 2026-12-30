@@ -1,12 +1,12 @@
 import { eq, useLiveQuery } from '@tanstack/react-db'
-import { answerRatingCollection } from './answer-rating.collection.ts'
+import { interviewQuestionCollection } from './interview-question.collection.ts'
 
-export function useAnswerRatings(interviewId: string): ReadonlyMap<string, string> {
-  const { data: answerRatings } = useLiveQuery((query) =>
+export function useAnswerRatings(interviewId: string): ReadonlyMap<string, string | undefined> {
+  const { data: interviewQuestions } = useLiveQuery((query) =>
     query
-      .from({ answerRating: answerRatingCollection })
-      .where(({ answerRating }) => eq(answerRating.interviewId, interviewId)),
+      .from({ interviewQuestion: interviewQuestionCollection })
+      .where(({ interviewQuestion }) => eq(interviewQuestion.interviewId, interviewId)),
   )
 
-  return new Map(answerRatings.map((row) => [row.nodeId, row.rating]))
+  return new Map(interviewQuestions.map(({ nodeId, rating }) => [nodeId, rating]))
 }

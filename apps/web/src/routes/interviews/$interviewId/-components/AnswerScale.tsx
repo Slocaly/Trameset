@@ -3,7 +3,7 @@ import type { JSX } from 'react'
 import { LoadingState } from '@trameset/canut/loading-state'
 import { Scale } from '@trameset/canut/scale'
 import { ScaleItem } from '@trameset/canut/scale-item'
-import { answerRatingCollection } from '#src/routes/interviews/$interviewId/-db/answer-rating.collection.ts'
+import { interviewQuestionCollection } from '#src/routes/interviews/$interviewId/-db/interview-question.collection.ts'
 import { useTranslation } from 'react-i18next'
 
 interface AnswerScaleProps {
@@ -14,10 +14,10 @@ interface AnswerScaleProps {
 export function AnswerScale({ interviewId, nodeId }: AnswerScaleProps): JSX.Element {
   const { t } = useTranslation('interviews')
   const id = `${interviewId}:${nodeId}`
-  const { data: answerRating, isLoading } = useLiveQuery((query) =>
+  const { data: interviewQuestion, isLoading } = useLiveQuery((query) =>
     query
-      .from({ answerRating: answerRatingCollection })
-      .where(({ answerRating: row }) => eq(row.id, id))
+      .from({ interviewQuestion: interviewQuestionCollection })
+      .where(({ interviewQuestion: row }) => eq(row.id, id))
       .findOne(),
   )
 
@@ -25,15 +25,15 @@ export function AnswerScale({ interviewId, nodeId }: AnswerScaleProps): JSX.Elem
     return <LoadingState>{t('loading')}</LoadingState>
   }
 
-  const rate = (rating: string): void => {
-    if (rating === '') {
-      answerRatingCollection.delete(id)
-    } else if (answerRating) {
-      answerRatingCollection.update(id, (draft) => {
+  const rate = (chosen: string): void => {
+    const rating = chosen === '' ? undefined : chosen
+
+    if (interviewQuestion) {
+      interviewQuestionCollection.update(id, (draft) => {
         Object.assign(draft, { rating })
       })
     } else {
-      answerRatingCollection.insert({ id, interviewId, nodeId, rating })
+      interviewQuestionCollection.insert({ id, interviewId, nodeId, rating })
     }
   }
 
@@ -41,7 +41,7 @@ export function AnswerScale({ interviewId, nodeId }: AnswerScaleProps): JSX.Elem
     <Scale
       aria-label={t('page.rating.label')}
       onValueChange={rate}
-      value={answerRating?.rating ?? ''}
+      value={interviewQuestion?.rating ?? ''}
       variant="horizontal"
     >
       <ScaleItem value="good" variant="success">
