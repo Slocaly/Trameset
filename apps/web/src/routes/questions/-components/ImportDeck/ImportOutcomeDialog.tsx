@@ -11,20 +11,17 @@ interface ImportOutcomeDialogProps {
 
 export function ImportOutcomeDialog({ onClose, outcome }: ImportOutcomeDialogProps): JSX.Element {
   const { t } = useTranslation('questions')
-  const content =
-    typeof outcome === 'object' ? (
-      <DeckConflict deck={outcome.conflict} onDone={onClose} />
-    ) : (
-      <p>{t('import.invalid')}</p>
-    )
-
   return (
     <Dialog
       onOpenChange={onClose}
       open={outcome !== undefined}
       title={outcome === 'invalid' ? t('import.invalidTitle') : t('import.conflictTitle')}
     >
-      {content}
+      {typeof outcome === 'object' ? (
+        <DeckConflict deck={outcome.conflict} onDone={onClose} />
+      ) : (
+        <p>{t('import.invalid')}</p>
+      )}
     </Dialog>
   )
 }

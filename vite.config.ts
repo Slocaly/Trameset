@@ -14,10 +14,15 @@ export default defineConfig({
     },
     env: { browser: true },
     ignorePatterns: ['**/routeTree.gen.ts'],
-    jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
+    jsPlugins: [
+      { name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' },
+      { name: 'web', specifier: './lint/web-plugin.ts' },
+    ],
     options: { denyWarnings: true, typeAware: true, typeCheck: true },
     overrides: [
       { files: ['apps/web/src/routes/**'], rules: { 'react/only-export-components': 'off' } },
+      { files: ['apps/web/**'], rules: { 'web/no-jsx-variable': 'error' } },
+      { files: ['lint/**'], rules: { 'import/no-default-export': 'off' } },
       {
         env: { node: true },
         files: ['.claude/scripts/**', '.claude/hooks/**', '.github/scripts/**'],
