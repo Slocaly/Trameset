@@ -34,7 +34,9 @@
     "list": {
       "children": "Contenu",
       "group": "Groupe",
-      "path": "Chemin"
+      "next": "Question suivante",
+      "path": "Chemin",
+      "siblings": "Questions voisines"
     },
     "map": "Plan du deck",
     "notFound": {
