@@ -1,21 +1,21 @@
 import { render, screen } from '@testing-library/react'
-import { Chip } from './Chip.tsx'
-import { ChipRow } from './ChipRow.tsx'
+import { ChipList } from './ChipList.tsx'
+import { ChipListItem } from './ChipListItem.tsx'
 import userEvent from '@testing-library/user-event'
 
 const CHIP_OFFSET = 500
 
-describe('chip row', () => {
-  it('goes to the chosen chip and marks the current one', async () => {
+describe('chip list', () => {
+  it('goes to the chosen item and marks the current one', async () => {
     expect.hasAssertions()
 
     const user = userEvent.setup()
     const onClick = vi.fn<() => void>()
     render(
-      <ChipRow aria-label="Questions">
-        <Chip onClick={onClick}>Eviction</Chip>
-        <Chip aria-current="page">Sharding</Chip>
-      </ChipRow>,
+      <ChipList aria-label="Questions">
+        <ChipListItem onClick={onClick}>Eviction</ChipListItem>
+        <ChipListItem aria-current="page">Sharding</ChipListItem>
+      </ChipList>,
     )
     await user.click(screen.getByRole('button', { name: 'Eviction' }))
 
@@ -23,14 +23,14 @@ describe('chip row', () => {
     expect(onClick).toHaveBeenCalledWith(expect.anything())
   })
 
-  it('scrolls a long row to the current chip', () => {
+  it('scrolls a long list to the current item', () => {
     expect.hasAssertions()
 
     vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(CHIP_OFFSET)
     render(
-      <ChipRow aria-label="Questions">
-        <Chip aria-current="page">Sharding</Chip>
-      </ChipRow>,
+      <ChipList aria-label="Questions">
+        <ChipListItem aria-current="page">Sharding</ChipListItem>
+      </ChipList>,
     )
 
     expect(screen.getByRole('list', { name: 'Questions' }).scrollLeft).toBe(CHIP_OFFSET)

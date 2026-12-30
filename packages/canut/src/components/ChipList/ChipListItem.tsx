@@ -1,5 +1,9 @@
 import type { HTMLAttributes, ReactElement } from 'react'
-import { chipItemStyles, chipLabelStyles, chipStyles } from './Chip.styles.ts'
+import {
+  chipListItemLabelStyles,
+  chipListItemStyles,
+  chipListItemWrapperStyles,
+} from './ChipListItem.styles.ts'
 import { useRender } from '@base-ui/react/use-render'
 
 const HALF = 2
@@ -12,26 +16,26 @@ function scrollToCenter(item: HTMLLIElement | null): void {
   }
 }
 
-export type ChipProps = Omit<HTMLAttributes<HTMLElement>, 'className' | 'style'> & {
+export type ChipListItemProps = Omit<HTMLAttributes<HTMLElement>, 'className' | 'style'> & {
   readonly as?: ReactElement | undefined
 }
 
-export function Chip({ as, children, ...props }: ChipProps): ReactElement {
-  const label = <span className={chipLabelStyles}>{children}</span>
+export function ChipListItem({ as, children, ...props }: ChipListItemProps): ReactElement {
+  const label = <span className={chipListItemLabelStyles}>{children}</span>
   const action = useRender({
     defaultTagName: 'button',
     props: {
       type: as ? undefined : 'button',
       ...props,
       children: label,
-      className: chipStyles,
+      className: chipListItemStyles,
     },
     render: as,
   })
 
   return (
     <li
-      className={chipItemStyles}
+      className={chipListItemWrapperStyles}
       ref={props['aria-current'] === undefined ? undefined : scrollToCenter}
     >
       {action}
