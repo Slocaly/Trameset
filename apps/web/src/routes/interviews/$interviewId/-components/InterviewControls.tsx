@@ -28,7 +28,7 @@ export function InterviewControls({
         <SegmentedControlItem value="list">{t('page.view.list')}</SegmentedControlItem>
         <SegmentedControlItem value="map">{t('page.view.map')}</SegmentedControlItem>
       </SegmentedControl>
-      {view === 'list' && <FinishInterview finished={finished} interviewId={interviewId} />}
+      <FinishInterview finished={finished} interviewId={interviewId} />
     </div>
   )
 }

@@ -2,8 +2,8 @@ import '@xyflow/react/dist/style.css'
 import { ConnectionMode, ReactFlow } from '@xyflow/react'
 import { FIT_VIEW } from './fit-view.ts'
 import type { InterviewGraphSource } from './use-interview-graph.ts'
-import { InterviewToolbar } from './InterviewToolbar.tsx'
 import type { JSX } from 'react'
+import { PlacedToolbarActions } from './PlacedToolbarActions.tsx'
 import { RatingClouds } from './RatingClouds.tsx'
 import { ReviewDialog } from './ReviewDialog.tsx'
 import { interviewNodeTypes } from './interview-node-types.ts'
@@ -12,14 +12,12 @@ import { useMapState } from './use-map-state.ts'
 import { useTranslation } from 'react-i18next'
 
 interface InterviewMapProps extends InterviewGraphSource {
-  readonly finished: boolean
   readonly nodeId?: string | undefined
   readonly onSelect: (nodeId: string) => void
 }
 
 export function InterviewMap({
   deck,
-  finished,
   interviewId,
   nodeId,
   onSelect,
@@ -46,12 +44,7 @@ export function InterviewMap({
         onNodeClick={review}
       >
         {cloudsShown ? <RatingClouds nodes={nodes} /> : undefined}
-        <InterviewToolbar
-          finished={finished}
-          interviewId={interviewId}
-          cloudsShown={cloudsShown}
-          onToggleClouds={toggleClouds}
-        />
+        <PlacedToolbarActions cloudsShown={cloudsShown} onToggleClouds={toggleClouds} />
       </ReactFlow>
       <ReviewDialog interviewId={interviewId} onClose={closeReview} question={reviewed} />
     </section>

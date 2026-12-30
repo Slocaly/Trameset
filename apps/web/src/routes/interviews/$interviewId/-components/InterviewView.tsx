@@ -54,7 +54,6 @@ export function InterviewView({
       ) : (
         <InterviewMap
           deck={deck}
-          finished={finished}
           interviewId={interview.id}
           nodeId={nodeId}
           onSelect={select}
