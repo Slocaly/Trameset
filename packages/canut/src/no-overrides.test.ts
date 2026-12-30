@@ -1,5 +1,7 @@
 import type * as bottomNav from './components/BottomNav/BottomNav.tsx'
 import type * as bottomNavItem from './components/BottomNav/BottomNavItem.tsx'
+import type * as breadcrumb from './components/Breadcrumb/Breadcrumb.tsx'
+import type * as breadcrumbItem from './components/Breadcrumb/BreadcrumbItem.tsx'
 import type * as button from './components/Button/Button.tsx'
 import type * as card from './components/Card/Card.tsx'
 import type * as cardDescription from './components/Card/CardDescription.tsx'
@@ -45,6 +47,8 @@ type Overrides = 'className' | 'style'
 type Exports =
   | (typeof bottomNav)[keyof typeof bottomNav]
   | (typeof bottomNavItem)[keyof typeof bottomNavItem]
+  | (typeof breadcrumb)[keyof typeof breadcrumb]
+  | (typeof breadcrumbItem)[keyof typeof breadcrumbItem]
   | (typeof button)[keyof typeof button]
   | (typeof checkbox)[keyof typeof checkbox]
   | (typeof collapsible)[keyof typeof collapsible]
@@ -99,6 +103,7 @@ const componentFiles = Object.keys(import.meta.glob('./components/*/*.tsx'))
 
 const EXPECTED_COMPONENT_FILES = [
   './components/BottomNav/BottomNav.tsx',
+  './components/Breadcrumb/Breadcrumb.tsx',
   './components/Button/Button.tsx',
   './components/Card/Card.tsx',
   './components/Checkbox/Checkbox.tsx',

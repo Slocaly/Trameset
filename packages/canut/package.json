@@ -6,6 +6,8 @@
   "exports": {
     "./bottom-nav": "./src/components/BottomNav/BottomNav.tsx",
     "./bottom-nav-item": "./src/components/BottomNav/BottomNavItem.tsx",
+    "./breadcrumb": "./src/components/Breadcrumb/Breadcrumb.tsx",
+    "./breadcrumb-item": "./src/components/Breadcrumb/BreadcrumbItem.tsx",
     "./button": "./src/components/Button/Button.tsx",
     "./card": "./src/components/Card/Card.tsx",
     "./card-description": "./src/components/Card/CardDescription.tsx",
