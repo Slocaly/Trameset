@@ -3,17 +3,27 @@ import { eq, useLiveQuery } from '@tanstack/react-db'
 import { mindmapEdges, mindmapNodes } from '#src/routes/-components/Mindmap/mindmap.ts'
 import type { InterviewNodeData } from './interview-node-data.ts'
 import type { MindmapGroup } from '#src/routes/-components/Mindmap/mindmap.ts'
+import type { UnfoldedNodes } from './use-unfolded-nodes.ts'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { shownRecords } from './shown-records.ts'
 import { useAnswerRatings } from '#src/routes/interviews/$interviewId/-db/use-answer-ratings.ts'
-import { useUnfoldedNodes } from './use-unfolded-nodes.ts'
 
 interface InterviewGraph {
   readonly edges: Edge[]
   readonly nodes: Node<InterviewNodeData>[]
 }
 
-function useInterviewGraph(deck: MindmapGroup, interviewId: string): InterviewGraph {
+interface InterviewGraphSource {
+  readonly deck: MindmapGroup
+  readonly interviewId: string
+  readonly unfolding: UnfoldedNodes
+}
+
+function useInterviewGraph({
+  deck,
+  interviewId,
+  unfolding: { toggle, unfolded },
+}: InterviewGraphSource): InterviewGraph {
   const { data: questions } = useLiveQuery((query) =>
     query
       .from({ question: nodeCollection })
@@ -21,7 +31,6 @@ function useInterviewGraph(deck: MindmapGroup, interviewId: string): InterviewGr
       .orderBy(({ question }) => question.createdAt, 'asc'),
   )
   const ratings = useAnswerRatings(interviewId)
-  const { toggle, unfolded } = useUnfoldedNodes()
   const parentIds = new Set(questions.map(({ parentId }) => parentId))
   const shownIds = new Set([deck.id, ...shownRecords(questions, unfolded).map(({ id }) => id)])
   const nodes = mindmapNodes(deck, questions)
@@ -44,3 +53,4 @@ function useInterviewGraph(deck: MindmapGroup, interviewId: string): InterviewGr
 }
 
 export { useInterviewGraph }
+export type { InterviewGraphSource }

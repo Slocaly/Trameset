@@ -55,7 +55,7 @@ function seedInterview(): void {
 
 async function openUnfoldedInterview(): Promise<void> {
   seedInterview()
-  await renderAt('/interviews/interview-1')
+  await renderAt('/interviews/interview-1?view=map')
   await userEvent.click(await screen.findByRole('button', CACHING))
 }
 
@@ -75,8 +75,8 @@ describe('interview page', () => {
     await userEvent.click(await screen.findByRole('link', { name: /Ada/u }))
 
     await expect(screen.findByRole('heading', { name: 'System design' })).resolves.toBeVisible()
-    await expect(screen.findByRole('button', { name: 'Caching' })).resolves.toBeVisible()
-    expect(screen.queryByRole('navigation')).toBeNull()
+    await expect(screen.findByRole('link', { name: /Caching/u })).resolves.toBeVisible()
+    expect(screen.queryByRole('region', { name: 'Plan du deck' })).toBeNull()
   })
 
   it('says when the interview does not exist', async () => {
@@ -143,7 +143,7 @@ describe('question review', () => {
     expect.hasAssertions()
 
     seedInterview()
-    await renderAt('/interviews/interview-1')
+    await renderAt('/interviews/interview-1?view=map')
 
     await userEvent.click(await screen.findByRole('button', { name: 'Caching' }))
 
@@ -156,7 +156,7 @@ describe('deck unfolding', () => {
     expect.hasAssertions()
 
     seedInterview()
-    await renderAt('/interviews/interview-1')
+    await renderAt('/interviews/interview-1?view=map')
 
     await expect(screen.findByRole('button', CACHING)).resolves.toBeVisible()
     expect(screen.queryByText('How does eviction work?')).toBeNull()
@@ -166,7 +166,7 @@ describe('deck unfolding', () => {
     expect.hasAssertions()
 
     seedInterview()
-    await renderAt('/interviews/interview-1')
+    await renderAt('/interviews/interview-1?view=map')
     await userEvent.click(await screen.findByRole('button', CACHING))
 
     expect(screen.queryByText('What is LRU?')).toBeNull()
@@ -181,7 +181,7 @@ describe('deck unfolding', () => {
     expect.hasAssertions()
 
     seedInterview()
-    await renderAt('/interviews/interview-1')
+    await renderAt('/interviews/interview-1?view=map')
     await userEvent.click(await screen.findByRole('button', CACHING))
     await userEvent.click(screen.getByRole('button', FOLLOW_UPS))
     await userEvent.click(screen.getByRole('button', CACHING))
@@ -196,7 +196,7 @@ describe('interview toolbar', () => {
     expect.hasAssertions()
 
     seedInterview()
-    await renderAt('/interviews/interview-1')
+    await renderAt('/interviews/interview-1?view=map')
     const user = userEvent.setup()
     const actions = within(await findToolbar())
 
@@ -217,7 +217,7 @@ async function openFinishDialog(user: ReturnType<typeof userEvent.setup>): Promi
     id: 'interview-2',
     intervieweeName: 'Grace',
   })
-  await renderAt('/interviews/interview-2')
+  await renderAt('/interviews/interview-2?view=map')
   const actions = within(await findToolbar())
   await user.click(actions.getByRole('button', { name: "Terminer l'entretien" }))
 
@@ -234,5 +234,38 @@ describe('finishing an interview', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Terminer' }))
 
     await expect(screen.findByRole('link', { name: /Grace.*Terminé/u })).resolves.toBeVisible()
+  })
+})
+
+describe('switching views', () => {
+  it('keeps the current question, unfolded on the map, and back', async () => {
+    expect.hasAssertions()
+
+    seedInterview()
+    await renderAt('/interviews/interview-1?node=lru')
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: 'Mindmap' }))
+
+    await expect(screen.findByRole('button', { name: 'What is LRU?' })).resolves.toBeVisible()
+
+    await user.click(screen.getByRole('button', { name: 'Liste' }))
+
+    await expect(
+      screen.findByRole('heading', { level: 2, name: 'What is LRU?' }),
+    ).resolves.toBeVisible()
+  })
+
+  it('opens in the list the node last chosen on the map', async () => {
+    expect.hasAssertions()
+
+    await openUnfoldedInterview()
+    const user = userEvent.setup()
+    const dialog = await openReview(user)
+    await user.click(within(dialog).getByRole('button', { name: 'Close' }))
+    await user.click(screen.getByRole('button', { name: 'Liste' }))
+
+    await expect(
+      screen.findByRole('heading', { level: 2, name: 'How does eviction work?' }),
+    ).resolves.toBeVisible()
   })
 })
