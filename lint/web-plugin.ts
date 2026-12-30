@@ -2,7 +2,9 @@ interface AstNode {
   readonly type: string
   readonly alternate?: AstNode | null
   readonly argument?: AstNode | null
+  readonly arguments?: readonly AstNode[]
   readonly body?: AstNode
+  readonly callee?: AstNode
   readonly consequent?: AstNode
   readonly expression?: AstNode
   readonly id?: AstNode
@@ -10,7 +12,9 @@ interface AstNode {
   readonly left?: AstNode
   readonly name?: string
   readonly parent?: AstNode
+  readonly property?: AstNode
   readonly right?: AstNode
+  readonly value?: unknown
 }
 
 interface RuleContext {
@@ -96,10 +100,27 @@ const pascalCaseComponent = {
   },
 }
 
+const KEY_EVENTS = new Set<unknown>(['keydown', 'keypress', 'keyup'])
+
+const noKeyListener = {
+  create(context: RuleContext): Listeners {
+    return {
+      CallExpression(node: AstNode): void {
+        const method = node.callee?.property?.name ?? node.callee?.name
+
+        if (method === 'addEventListener' && KEY_EVENTS.has(node.arguments?.[0]?.value)) {
+          context.report({ message: 'Listen for keys with @tanstack/react-hotkeys.', node })
+        }
+      },
+    }
+  },
+}
+
 const webPlugin = {
   meta: { name: 'web' },
   rules: {
     'no-jsx-variable': noJsxVariable,
+    'no-key-listener': noKeyListener,
     'pascal-case-component': pascalCaseComponent,
   },
 }

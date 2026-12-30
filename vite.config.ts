@@ -23,7 +23,11 @@ export default defineConfig({
       { files: ['apps/web/src/routes/**'], rules: { 'react/only-export-components': 'off' } },
       {
         files: ['apps/web/**'],
-        rules: { 'web/no-jsx-variable': 'error', 'web/pascal-case-component': 'error' },
+        rules: {
+          'web/no-jsx-variable': 'error',
+          'web/no-key-listener': 'error',
+          'web/pascal-case-component': 'error',
+        },
       },
       { files: ['lint/**'], rules: { 'import/no-default-export': 'off' } },
       {
