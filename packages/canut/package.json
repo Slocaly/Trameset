@@ -50,6 +50,8 @@
     "./toolbar": "./src/components/Toolbar/Toolbar.tsx",
     "./toolbar-button": "./src/components/Toolbar/ToolbarButton.tsx",
     "./tooltip": "./src/components/Tooltip/Tooltip.tsx",
+    "./tree": "./src/components/Tree/Tree.tsx",
+    "./tree-item": "./src/components/Tree/TreeItem.tsx",
     "./use-toast": "./src/components/Toast/use-toast.ts"
   },
   "scripts": {
