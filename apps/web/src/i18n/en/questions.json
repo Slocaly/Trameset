@@ -11,6 +11,13 @@
     "withBranches_one": "This question and its sub-question will be deleted.",
     "withBranches_other": "This question and its {{count}} sub-questions will be deleted."
   },
+  "edit": {
+    "expectedAnswer": "Expected answer",
+    "mustAsk": "Must ask",
+    "submit": "Save",
+    "title": "Edit “{{node}}”",
+    "trigger": "Edit {{node}}"
+  },
   "empty": {
     "title": "No groups yet",
     "description": "A group is a mindmap of questions. Create your first one to get started."
