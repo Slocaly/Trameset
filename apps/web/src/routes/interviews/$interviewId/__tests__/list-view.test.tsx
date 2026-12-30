@@ -1,0 +1,84 @@
+import { RouterProvider, createMemoryHistory, createRouter } from '@tanstack/react-router'
+import { render, screen, within } from '@testing-library/react'
+import { interviewCollection } from '#src/routes/interviews/-db/interview.collection.ts'
+import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
+import { questionGroupCollection } from '#src/routes/questions/-db/question-group.collection.ts'
+import { routeTree } from '#src/routeTree.gen.ts'
+import userEvent from '@testing-library/user-event'
+
+function seed(): void {
+  if (questionGroupCollection.has('deck')) {
+    return
+  }
+
+  const node = { createdAt: 1, groupId: 'deck' }
+  questionGroupCollection.insert({ createdAt: 1, id: 'deck', name: 'System design' })
+  nodeCollection.insert({ ...node, id: 'caching', kind: 'group', text: 'Caching' })
+  nodeCollection.insert({ ...node, id: 'eviction', parentId: 'caching', text: 'Eviction?' })
+  nodeCollection.insert({ ...node, id: 'lru', parentId: 'eviction', text: 'What is LRU?' })
+  interviewCollection.insert({
+    createdAt: 1,
+    date: '2026-03-14',
+    deckId: 'deck',
+    id: 'interview',
+    intervieweeName: 'Ada',
+  })
+}
+
+async function openList(search = ''): Promise<void> {
+  seed()
+  const history = createMemoryHistory({
+    initialEntries: [`/interviews/interview?view=list${search}`],
+  })
+  const router = createRouter({ history, routeTree })
+  await router.load()
+  render(<RouterProvider router={router} />)
+}
+
+async function follow(user: ReturnType<typeof userEvent.setup>, name: string): Promise<void> {
+  const children = await screen.findByRole('list', { name: 'Contenu' })
+  await user.click(within(children).getByRole('link', { name: new RegExp(name, 'u') }))
+  await screen.findByRole('heading', { level: 2, name })
+}
+
+describe('list view', () => {
+  it('goes down the tree one node at a time, with the question panel on questions', async () => {
+    expect.hasAssertions()
+
+    await openList()
+    const user = userEvent.setup()
+    await follow(user, 'Caching')
+
+    expect(screen.queryByRole('textbox', { name: 'Note' })).toBeNull()
+
+    await follow(user, 'Eviction?')
+
+    await expect(screen.findByRole('textbox', { name: 'Note' })).resolves.toBeVisible()
+    await expect(screen.findByRole('link', { name: 'What is LRU?' })).resolves.toBeVisible()
+  })
+
+  it('goes back up through the breadcrumb, which marks the current level', async () => {
+    expect.hasAssertions()
+
+    await openList('&node=lru')
+    const path = within(await screen.findByRole('navigation', { name: 'Chemin' }))
+
+    expect(path.getByRole('link', { current: 'page' }).textContent).toBe('What is LRU?')
+
+    await userEvent.click(path.getByRole('link', { name: 'System design' }))
+
+    await expect(
+      screen.findByRole('heading', { level: 2, name: 'System design' }),
+    ).resolves.toBeVisible()
+  })
+
+  it('starts at the root when the node no longer exists', async () => {
+    expect.hasAssertions()
+
+    await openList('&node=gone')
+
+    await expect(
+      screen.findByRole('heading', { level: 2, name: 'System design' }),
+    ).resolves.toBeVisible()
+  })
+})

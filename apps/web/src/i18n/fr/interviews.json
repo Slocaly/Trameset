@@ -31,6 +31,11 @@
     },
     "followUps": "Relances de {{question}}",
     "hideClouds": "Masquer les nuages",
+    "list": {
+      "children": "Contenu",
+      "group": "Groupe",
+      "path": "Chemin"
+    },
     "map": "Plan du deck",
     "notFound": {
       "description": "Il a peut-être été supprimé.",
