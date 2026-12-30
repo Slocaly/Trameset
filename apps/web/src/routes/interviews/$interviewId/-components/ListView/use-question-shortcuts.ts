@@ -1,13 +1,10 @@
 import type { NodeRecord } from '#src/routes/questions/-db/node.collection.ts'
 import { saveInterviewQuestion } from '#src/routes/interviews/$interviewId/-db/save-interview-question.ts'
-import { useEffect } from 'react'
+import { useHotkeys } from '@tanstack/react-hotkeys'
 import { useNavigate } from '@tanstack/react-router'
 
-const RATINGS: Record<string, string> = { '1': 'good', '2': 'average', '3': 'weak' }
-
-const STEPS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 }
-
-const IGNORED = 'input, textarea, [contenteditable], [role="dialog"]'
+const PREVIOUS = -1
+const NEXT = 1
 
 interface Shortcuts {
   readonly interviewId: string
@@ -15,44 +12,42 @@ interface Shortcuts {
   readonly siblings: readonly NodeRecord[]
 }
 
-function isTaken(event: KeyboardEvent): boolean {
-  const target = event.target instanceof Element ? event.target : undefined
-  const modified = event.altKey || event.ctrlKey || event.metaKey
-
-  return event.defaultPrevented || modified || Boolean(target?.closest(IGNORED))
+function outsideDialogs(action: () => void): (event: KeyboardEvent) => void {
+  return (event): void => {
+    if (!(event.target instanceof Element && event.target.closest('[role="dialog"]'))) {
+      action()
+    }
+  }
 }
 
 function useQuestionShortcuts({ interviewId, nodeId, siblings }: Shortcuts): void {
   const navigate = useNavigate()
+  const current = siblings.findIndex(({ id }) => id === nodeId)
 
-  useEffect(() => {
-    const press = (event: KeyboardEvent): void => {
-      if (isTaken(event)) {
-        return
-      }
+  const rate = (rating: string) => (): void => {
+    saveInterviewQuestion({ interviewId, nodeId }, { rating })
+  }
 
-      const rating = RATINGS[event.key]
-      const step = STEPS[event.key]
-      const current = siblings.findIndex(({ id }) => id === nodeId)
-      const sibling = step === undefined ? undefined : siblings[current + step]
-
-      if (rating !== undefined) {
-        saveInterviewQuestion({ interviewId, nodeId }, { rating })
-      } else if (sibling) {
-        void navigate({
-          params: { interviewId },
-          search: { node: sibling.id, view: 'list' },
-          to: '/interviews/$interviewId',
-        })
-      }
+  const move = (sibling: NodeRecord | undefined) => (): void => {
+    if (sibling) {
+      void navigate({
+        params: { interviewId },
+        search: { node: sibling.id, view: 'list' },
+        to: '/interviews/$interviewId',
+      })
     }
+  }
 
-    globalThis.addEventListener('keydown', press)
-
-    return (): void => {
-      globalThis.removeEventListener('keydown', press)
-    }
-  }, [interviewId, navigate, nodeId, siblings])
+  useHotkeys(
+    [
+      { callback: outsideDialogs(rate('good')), hotkey: '1' },
+      { callback: outsideDialogs(rate('average')), hotkey: '2' },
+      { callback: outsideDialogs(rate('weak')), hotkey: '3' },
+      { callback: outsideDialogs(move(siblings[current + PREVIOUS])), hotkey: 'ArrowLeft' },
+      { callback: outsideDialogs(move(siblings[current + NEXT])), hotkey: 'ArrowRight' },
+    ],
+    { ignoreDefaultPrevented: true, ignoreInputs: true },
+  )
 }
 
 export { useQuestionShortcuts }

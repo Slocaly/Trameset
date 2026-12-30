@@ -111,6 +111,8 @@ describe('question navigation', () => {
     await userEvent.click(await screen.findByRole('link', { name: 'Question suivante' }))
 
     await expectTitle('What is LRU?')
+
+    expect(screen.queryByRole('list', { name: 'Questions voisines' })).toBeNull()
   })
 
   it('rates with the number keys, but not while a note is typed', async () => {

@@ -6,6 +6,7 @@ import { QuestionPanel } from '#src/routes/interviews/$interviewId/-components/Q
 import { SiblingQuestions } from './SiblingQuestions.tsx'
 import { nextQuestion } from './question-order.ts'
 import { useQuestionShortcuts } from './use-question-shortcuts.ts'
+import { useSiblingQuestions } from './use-sibling-questions.ts'
 import { useTranslation } from 'react-i18next'
 
 interface QuestionViewProps {
@@ -16,9 +17,7 @@ interface QuestionViewProps {
 
 export function QuestionView({ interviewId, node, nodes }: QuestionViewProps): JSX.Element {
   const { t } = useTranslation('interviews')
-  const siblings = nodes.filter(
-    ({ kind, parentId }) => kind !== 'group' && parentId === node.parentId,
-  )
+  const siblings = useSiblingQuestions(node)
   const next = nextQuestion(nodes, node.id)
   useQuestionShortcuts({ interviewId, nodeId: node.id, siblings })
 
