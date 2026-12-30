@@ -1,6 +1,6 @@
+import type { ChangeEvent, ReactElement } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useCallback, useState } from 'react'
-import type { ReactElement } from 'react'
 import { Textarea } from './Textarea.tsx'
 import type { TextareaProps } from './Textarea.tsx'
 
@@ -8,13 +8,13 @@ function Render({ value: typedValue, ...args }: TextareaProps): ReactElement {
   const [edited, setEdited] = useState({ from: typedValue, value: typedValue })
   const value = edited.from === typedValue ? edited.value : typedValue
   const editValue = useCallback(
-    (nextValue: string): void => {
-      setEdited({ from: typedValue, value: nextValue })
+    (event: ChangeEvent<HTMLTextAreaElement>): void => {
+      setEdited({ from: typedValue, value: event.target.value })
     },
     [typedValue],
   )
 
-  return <Textarea {...args} onValueChange={editValue} value={value} />
+  return <Textarea {...args} onChange={editValue} value={value} />
 }
 
 const meta = {
@@ -35,7 +35,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A multi-line text field that grows with what is typed. It shows the danger border when aria-invalid is set, and always needs a label or an aria-label. It takes a value and reports each change through onValueChange. It cannot be restyled.',
+          'A multi-line text field that grows with what is typed. It shows the danger border when aria-invalid is set, and always needs a label or an aria-label. It takes the value and onChange of a native textarea, so it sits directly inside a form field. It cannot be restyled.',
       },
     },
   },
