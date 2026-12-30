@@ -4,7 +4,7 @@ Interview companion app: a local-first React single-page app in a pnpm and Turbo
 
 ## Workflow
 
-- Work on a branch, never on `main`. Every change goes through a pull request that the owner reviews and merges. Never merge, approve or enable auto-merge.
+- Work on a branch, never on `main`. Every change goes through a pull request that the owner reviews and merges. Never merge, approve or enable auto-merge yourself: `.github/workflows/auto-merge.yml` turns on squash auto-merge for pull requests into `main`, so the owner's approval merges them.
 - Run every `gh` command and every git command that talks to GitHub (fetch, push, commit) through `node .claude/scripts/as-agent.ts <command>`, so they run as the GitHub App and never as the owner. A bare `gh` is blocked.
 - To wait for a review or a merge, run `node .claude/scripts/wait-for-pr.ts <number>` in the background. It prints one line when the state, the reviews or the comments change.
 - Keep a pull request under 300 changed lines. Before a larger feature, propose how to split it.
@@ -26,7 +26,7 @@ Interview companion app: a local-first React single-page app in a pnpm and Turbo
 
 Canut is the design system. It lives in `packages/canut`, as the package `@trameset/canut`.
 
-- Every change under `packages/canut` needs the owner's direct approval, permanently. Never turn on auto-merge for it, and never remove it from `.github/CODEOWNERS`.
+- Every change under `packages/canut` needs the owner's direct approval, permanently. Never remove it from `.github/CODEOWNERS`.
 - Canut cannot be overridden. No component accepts a `className` or `style` prop.
 - Canut has no layout components, such as a grid or flex container, for now. `apps/web` lays itself out with Tailwind classes that use Canut's tokens.
 - Variants are built with cva and exposed as a `variant` prop, never as a boolean such as `destructive`. Components are styled with Tailwind from Canut's own tokens, on top of Base UI primitives.
