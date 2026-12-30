@@ -34,7 +34,6 @@
     "list": {
       "children": "Contents",
       "group": "Group",
-      "next": "Next question",
       "path": "Path",
       "siblings": "Neighbouring questions"
     },

@@ -36,7 +36,7 @@ export function ListView({ deck, interviewId, nodeId }: ListViewProps): JSX.Elem
       <NodeBreadcrumb deck={deck} interviewId={interviewId} path={path} />
       <h2 className="text-xl font-semibold">{current?.text ?? deck.name}</h2>
       {current && current.kind !== 'group' && (
-        <QuestionView interviewId={interviewId} node={current} nodes={nodes} />
+        <QuestionView interviewId={interviewId} node={current} />
       )}
       <ChildNodes
         interviewId={interviewId}

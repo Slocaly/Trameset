@@ -104,12 +104,11 @@ describe('question navigation', () => {
     await expectTitle('Eviction?')
   })
 
-  it('goes to the next question down the tree', async () => {
+  it('replaces the row of neighbours one level down', async () => {
     expect.hasAssertions()
 
     await openList('&node=eviction')
-    await userEvent.click(await screen.findByRole('link', { name: 'Question suivante' }))
-
+    await userEvent.click(await screen.findByRole('link', { name: 'What is LRU?' }))
     await expectTitle('What is LRU?')
 
     expect(screen.queryByRole('list', { name: 'Questions voisines' })).toBeNull()
