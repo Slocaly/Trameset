@@ -29,19 +29,17 @@ export function FormField({ children, label, name }: FormFieldProps): JSX.Elemen
     id,
   })
 
-  const errorMessage = invalid ? (
-    <p className="text-sm text-danger" id={errorId} role="alert">
-      {error}
-    </p>
-  ) : undefined
-
   return (
     <div className="grid gap-1.5">
       <label className="text-sm font-medium text-fg" htmlFor={id}>
         {label}
       </label>
       {control}
-      {errorMessage}
+      {invalid && (
+        <p className="text-sm text-danger" id={errorId} role="alert">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

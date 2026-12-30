@@ -42,7 +42,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 ## Web app
 
 - Routing is file-based with TanStack Router, and `apps/web/src/routes` holds everything a route uses. Every route is a folder with an `index.tsx` holding its page component, never a `$id.tsx` or `name.tsx` file. What a route uses lives in its private `-components/` and `-db/` folders next to its `index.tsx`. What two routes share lives in those folders at their closest common parent route. Only app bootstrap (`main.tsx`, `router.ts`, `i18n`, `theme`, `index.css`) stays outside `routes`. `routeTree.gen.ts` is generated and committed: never edit it.
-- In `apps/web`, split a component into files instead of holding JSX in variables above the `return`. Several components in one file are not a fix for lint's JSX depth limit.
+- In `apps/web`, split a component into files instead of holding JSX in variables above the `return`; lint's `web/no-jsx-variable` rule, in `lint/`, checks it. Several components in one file are not a fix for lint's JSX depth limit.
 - In `apps/web`, adapt a layout to the screen size with Tailwind breakpoints, never `matchMedia` or a hook. When a component takes the difference as a prop, render it once per size and hide one with CSS.
 - Never wrap a call to a library's imperative method, such as React Flow's `fitView`, in a transition to satisfy lint: it can hold back the update the call waits for. Check such a call in a real browser.
 - In `apps/web`, import across folders with `#src/...`, never with `../`.
