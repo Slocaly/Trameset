@@ -16,6 +16,7 @@ function seed(): void {
   nodeCollection.insert({ ...node, id: 'caching', kind: 'group', text: 'Caching' })
   nodeCollection.insert({ ...node, id: 'eviction', parentId: 'caching', text: 'Eviction?' })
   nodeCollection.insert({ ...node, id: 'lru', parentId: 'eviction', text: 'What is LRU?' })
+  nodeCollection.insert({ ...node, createdAt: 2, id: 'ttl', parentId: 'caching', text: 'TTL?' })
   interviewCollection.insert({
     createdAt: 1,
     date: '2026-03-14',
@@ -80,5 +81,70 @@ describe('list view', () => {
     await expect(
       screen.findByRole('heading', { level: 2, name: 'System design' }),
     ).resolves.toBeVisible()
+  })
+})
+
+async function expectTitle(name: string): Promise<void> {
+  await expect(screen.findByRole('heading', { level: 2, name })).resolves.toBeVisible()
+}
+
+describe('question navigation', () => {
+  it('moves between neighbouring questions with the row and the arrow keys', async () => {
+    expect.hasAssertions()
+
+    await openList('&node=eviction')
+    const user = userEvent.setup()
+    const row = within(await screen.findByRole('list', { name: 'Questions voisines' }))
+    await user.click(row.getByRole('link', { name: 'TTL?' }))
+
+    await expectTitle('TTL?')
+
+    await user.keyboard('{ArrowLeft}')
+
+    await expectTitle('Eviction?')
+  })
+
+  it('replaces the row of neighbours one level down', async () => {
+    expect.hasAssertions()
+
+    await openList('&node=eviction')
+    await userEvent.click(await screen.findByRole('link', { name: 'What is LRU?' }))
+    await expectTitle('What is LRU?')
+
+    expect(screen.queryByRole('list', { name: 'Questions voisines' })).toBeNull()
+  })
+
+  it('rates with the number keys, but not while a note is typed', async () => {
+    expect.hasAssertions()
+
+    await openList('&node=ttl')
+    const user = userEvent.setup()
+    await user.type(await screen.findByRole('textbox', { name: 'Note' }), '3')
+    const weak = await screen.findByRole('button', { name: 'Faible' })
+
+    expect(weak.getAttribute('aria-pressed')).toBe('false')
+
+    await user.click(document.body)
+    await user.keyboard('1')
+
+    await expect(
+      screen.findByRole('button', { name: 'Bonne', pressed: true }),
+    ).resolves.toBeVisible()
+  })
+})
+
+describe('keys behind a dialog', () => {
+  it('does not rate the question behind the finish dialog', async () => {
+    expect.hasAssertions()
+
+    await openList('&node=eviction')
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: "Terminer l'entretien" }))
+    await screen.findByRole('dialog')
+    await user.keyboard('3')
+    await user.click(screen.getByRole('button', { name: 'Annuler' }))
+    const weak = await screen.findByRole('button', { name: 'Faible' })
+
+    expect(weak.getAttribute('aria-pressed')).toBe('false')
   })
 })

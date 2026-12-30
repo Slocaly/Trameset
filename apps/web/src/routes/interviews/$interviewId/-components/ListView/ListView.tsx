@@ -4,7 +4,7 @@ import type { JSX } from 'react'
 import { LoadingState } from '@trameset/canut/loading-state'
 import type { MindmapGroup } from '#src/routes/-components/Mindmap/mindmap.ts'
 import { NodeBreadcrumb } from './NodeBreadcrumb.tsx'
-import { QuestionPanel } from '#src/routes/interviews/$interviewId/-components/QuestionPanel/QuestionPanel.tsx'
+import { QuestionView } from './QuestionView.tsx'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { nodePath } from './node-path.ts'
 import { useTranslation } from 'react-i18next'
@@ -36,7 +36,7 @@ export function ListView({ deck, interviewId, nodeId }: ListViewProps): JSX.Elem
       <NodeBreadcrumb deck={deck} interviewId={interviewId} path={path} />
       <h2 className="text-xl font-semibold">{current?.text ?? deck.name}</h2>
       {current && current.kind !== 'group' && (
-        <QuestionPanel interviewId={interviewId} key={current.id} nodeId={current.id} />
+        <QuestionView interviewId={interviewId} node={current} />
       )}
       <ChildNodes
         interviewId={interviewId}

@@ -34,7 +34,8 @@
     "list": {
       "children": "Contents",
       "group": "Group",
-      "path": "Path"
+      "path": "Path",
+      "siblings": "Neighbouring questions"
     },
     "map": "Deck map",
     "notFound": {

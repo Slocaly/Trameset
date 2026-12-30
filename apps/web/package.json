@@ -17,6 +17,7 @@
   "dependencies": {
     "@hookform/resolvers": "^7.0.29",
     "@tanstack/react-db": "1.0.0-rc.1.10",
+    "@tanstack/react-hotkeys": "^1.1.0",
     "@tanstack/react-router": "^1.171.0",
     "@xyflow/react": "^13.1.0",
     "i18next": "^27.2.16",
