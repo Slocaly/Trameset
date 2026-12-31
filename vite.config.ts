@@ -48,6 +48,11 @@ export default defineConfig({
         rules: { 'import/no-nodejs-modules': 'off' },
       },
       {
+        env: { node: true },
+        files: ['apps/web/vite.config.ts'],
+        rules: { 'node/no-process-env': 'off' },
+      },
+      {
         files: ['apps/web/**'],
         rules: {
           'eslint/no-restricted-globals': [
@@ -118,6 +123,11 @@ export default defineConfig({
         files: ['apps/web/src/theme/theme.ts'],
         rules: { 'eslint/no-restricted-globals': 'off' },
       },
+      {
+        files: ['apps/web/src/routes/-components/AppDevtools/ViteDevtools.tsx'],
+        rules: { 'react/iframe-missing-sandbox': 'off' },
+      },
+      { files: ['apps/web/src/env.d.ts'], rules: { 'import/unambiguous': 'off' } },
       { files: ['**/*.config.ts'], rules: { 'import/no-default-export': 'off' } },
       {
         env: { vitest: true },

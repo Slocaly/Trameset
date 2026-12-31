@@ -11,7 +11,8 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**"]
+      "outputs": ["dist/**"],
+      "env": ["WORKERS_CI_BRANCH"]
     },
     "dev": {
       "cache": false,
