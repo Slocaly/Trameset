@@ -219,3 +219,36 @@ describe('unfolded nodes', () => {
     await expect(reopened.findByRole('treeitem', { name: 'What is LRU?' })).resolves.toBeVisible()
   })
 })
+
+describe('deck tree search', () => {
+  beforeEach(foldEverything)
+
+  it('shows the matches under their parents, then folds back', async () => {
+    expect.hasAssertions()
+
+    await openList()
+    const user = userEvent.setup()
+    const search = await screen.findByRole('searchbox', { name: 'Rechercher dans le plan' })
+    const outline = within(screen.getByRole('tree', { name: 'Plan' }))
+    await user.type(search, 'LRU')
+
+    await expect(outline.findByRole('treeitem', { name: 'What is LRU?' })).resolves.toBeVisible()
+    expect(outline.queryByRole('treeitem', { name: 'TTL?' })).toBeNull()
+
+    await user.clear(search)
+
+    expect(outline.queryByRole('treeitem', { name: 'What is LRU?' })).toBeNull()
+  })
+
+  it('says when nothing matches', async () => {
+    expect.hasAssertions()
+
+    await openList()
+    await userEvent.type(
+      await screen.findByRole('searchbox', { name: 'Rechercher dans le plan' }),
+      'kafka',
+    )
+
+    await expect(screen.findByText('Aucun résultat')).resolves.toBeVisible()
+  })
+})
