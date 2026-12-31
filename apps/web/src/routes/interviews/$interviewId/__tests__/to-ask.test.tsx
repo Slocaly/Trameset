@@ -53,20 +53,20 @@ describe('questions to ask', () => {
 })
 
 describe('interview report', () => {
-  it('lists the rated questions, the notes and the forgotten must-asks', async () => {
+  it('lists the answered questions with their rating and note', async () => {
     expect.hasAssertions()
 
     await openInterview()
     const user = userEvent.setup()
     await user.type(await screen.findByRole('textbox', { name: 'Note' }), 'Knows LRU')
+    await user.click(screen.getByRole('button', { name: 'Faible' }))
     await user.click(screen.getByRole('tab', { name: 'Bilan' }))
 
-    const notes = within(await screen.findByRole('list', { name: 'Notes' }))
+    const list = within(await screen.findByRole('list', { name: 'Questions répondues' }))
 
-    await expect(notes.findByRole('link', { name: /Knows LRU/u })).resolves.toBeVisible()
-
-    const forgotten = within(screen.getByRole('list', { name: 'Incontournables oubliés' }))
-
-    expect(forgotten.getByRole('link', { name: 'TTL?' })).toBeVisible()
+    await expect(
+      list.findByRole('link', { name: /Eviction\?.*Faible.*Knows LRU/u }),
+    ).resolves.toBeVisible()
+    expect(list.queryByRole('link', { name: /TTL/u })).toBeNull()
   })
 })

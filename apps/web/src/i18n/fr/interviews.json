@@ -59,10 +59,8 @@
     },
     "recenter": "Recentrer la carte",
     "report": {
-      "forgotten": "Incontournables oubliés",
-      "none": "Aucune",
-      "notes": "Notes",
-      "rated": "Questions notées",
+      "empty": "Aucune question répondue",
+      "label": "Questions répondues",
       "tab": "Bilan"
     },
     "showClouds": "Afficher les nuages",

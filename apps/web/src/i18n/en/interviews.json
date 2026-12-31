@@ -59,10 +59,8 @@
     },
     "recenter": "Recenter the map",
     "report": {
-      "forgotten": "Forgotten must-asks",
-      "none": "None",
-      "notes": "Notes",
-      "rated": "Rated questions",
+      "empty": "No answered question",
+      "label": "Answered questions",
       "tab": "Report"
     },
     "showClouds": "Show clouds",
