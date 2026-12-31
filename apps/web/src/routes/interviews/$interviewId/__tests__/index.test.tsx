@@ -1,5 +1,6 @@
 import { RouterProvider, createMemoryHistory, createRouter } from '@tanstack/react-router'
 import { render, screen, within } from '@testing-library/react'
+import { foldEverything } from './fold-everything.ts'
 import { interviewCollection } from '#src/routes/interviews/-db/interview.collection.ts'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { questionGroupCollection } from '#src/routes/questions/-db/question-group.collection.ts'
@@ -66,6 +67,8 @@ async function findToolbar(): Promise<HTMLElement> {
 }
 
 describe('interview page', () => {
+  beforeEach(foldEverything)
+
   it('opens on the root when an interview is chosen from the list', async () => {
     expect.hasAssertions()
 
@@ -107,6 +110,8 @@ async function takeNotes(user: ReturnType<typeof userEvent.setup>): Promise<void
 }
 
 describe('question review', () => {
+  beforeEach(foldEverything)
+
   it('rates a question in a modal and shows the rating on the map', async () => {
     expect.hasAssertions()
 
@@ -152,6 +157,8 @@ describe('question review', () => {
 })
 
 describe('deck unfolding', () => {
+  beforeEach(foldEverything)
+
   it('shows only the direct children of the deck at first', async () => {
     expect.hasAssertions()
 
@@ -192,6 +199,8 @@ describe('deck unfolding', () => {
 })
 
 describe('interview toolbar', () => {
+  beforeEach(foldEverything)
+
   it('shows the clouds on demand and hides them again', async () => {
     expect.hasAssertions()
 
@@ -224,6 +233,8 @@ async function openFinishDialog(user: ReturnType<typeof userEvent.setup>): Promi
 }
 
 describe('finishing an interview', () => {
+  beforeEach(foldEverything)
+
   it('goes back to the list, where it shows as finished, once confirmed', async () => {
     expect.hasAssertions()
 
@@ -237,6 +248,8 @@ describe('finishing an interview', () => {
 })
 
 describe('switching views', () => {
+  beforeEach(foldEverything)
+
   it('keeps the current question, unfolded on the map, and back', async () => {
     expect.hasAssertions()
 

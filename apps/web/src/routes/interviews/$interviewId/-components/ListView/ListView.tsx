@@ -4,7 +4,7 @@ import { DeckTreePanel } from './DeckTreePanel.tsx'
 import type { JSX } from 'react'
 import { LoadingState } from '@trameset/canut/loading-state'
 import type { MindmapGroup } from '#src/routes/-components/Mindmap/mindmap.ts'
-import type { UnfoldedNodes } from '#src/routes/interviews/$interviewId/-components/InterviewMap/use-unfolded-nodes.ts'
+import type { UnfoldedNodes } from '#src/routes/interviews/$interviewId/-db/use-unfolded-nodes.ts'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { useTranslation } from 'react-i18next'
 

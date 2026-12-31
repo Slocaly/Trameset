@@ -1,5 +1,6 @@
 import { RouterProvider, createMemoryHistory, createRouter } from '@tanstack/react-router'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { foldEverything } from './fold-everything.ts'
 import { interviewCollection } from '#src/routes/interviews/-db/interview.collection.ts'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { questionGroupCollection } from '#src/routes/questions/-db/question-group.collection.ts'
@@ -43,6 +44,8 @@ async function follow(user: ReturnType<typeof userEvent.setup>, name: string): P
 }
 
 describe('list view', () => {
+  beforeEach(foldEverything)
+
   it('goes down the tree one node at a time, with the question panel on questions', async () => {
     expect.hasAssertions()
 
@@ -89,6 +92,8 @@ async function expectTitle(name: string): Promise<void> {
 }
 
 describe('question navigation', () => {
+  beforeEach(foldEverything)
+
   it('moves between neighbouring questions with the row and the arrow keys', async () => {
     expect.hasAssertions()
 
@@ -134,6 +139,8 @@ describe('question navigation', () => {
 })
 
 describe('keys behind a dialog', () => {
+  beforeEach(foldEverything)
+
   it('does not rate the question behind the finish dialog', async () => {
     expect.hasAssertions()
 
@@ -150,6 +157,8 @@ describe('keys behind a dialog', () => {
 })
 
 describe('deck tree', () => {
+  beforeEach(foldEverything)
+
   it('reveals the current node and goes to the chosen one', async () => {
     expect.hasAssertions()
 
@@ -188,5 +197,25 @@ describe('deck tree', () => {
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).toBeNull()
     })
+  })
+})
+
+describe('unfolded nodes', () => {
+  beforeEach(foldEverything)
+
+  it('stays unfolded when the interview is opened again', async () => {
+    expect.hasAssertions()
+
+    await openList('&node=eviction')
+    const outline = within(await screen.findByRole('tree', { name: 'Plan' }))
+    await userEvent.click(outline.getByRole('treeitem', { name: 'Eviction?' }))
+
+    await expect(outline.findByRole('treeitem', { name: 'What is LRU?' })).resolves.toBeVisible()
+
+    cleanup()
+    await openList()
+    const reopened = within(await screen.findByRole('tree', { name: 'Plan' }))
+
+    await expect(reopened.findByRole('treeitem', { name: 'What is LRU?' })).resolves.toBeVisible()
   })
 })
