@@ -11,13 +11,14 @@ function serviceWorkerSource(version: string, urls: readonly string[]): string {
 const urls = ${JSON.stringify(urls)}
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting()
   event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(urls)))
 })
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((names) =>
-      Promise.all(names.filter((name) => name !== cacheName).map((name) => caches.delete(name))),
+      Promise.all(names.slice(0, -2).map((name) => caches.delete(name))),
     ),
   )
 })
@@ -25,14 +26,21 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event
 
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) {
+  const { origin, pathname } = new URL(request.url)
+
+  if (request.method !== 'GET' || origin !== self.location.origin) {
+    return
+  }
+
+  if (pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.match(request, { ignoreVary: true }).then((cached) => cached ?? fetch(request)),
+    )
     return
   }
 
   const wanted = request.mode === 'navigate' ? '/' : request
-  event.respondWith(
-    caches.match(wanted, { cacheName, ignoreVary: true }).then((cached) => cached ?? fetch(request)),
-  )
+  event.respondWith(fetch(request).catch(() => caches.match(wanted, { cacheName, ignoreVary: true })))
 })
 `
 }
