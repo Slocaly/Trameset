@@ -112,7 +112,7 @@ async function takeNotes(user: ReturnType<typeof userEvent.setup>): Promise<void
 describe('question review', () => {
   beforeEach(foldEverything)
 
-  it('rates a question in a modal and shows the rating on the map', async () => {
+  it('rates a question in a drawer and shows the rating on the map', async () => {
     expect.hasAssertions()
 
     await openUnfoldedInterview()

@@ -5,7 +5,7 @@ import type { InterviewGraphSource } from './use-interview-graph.ts'
 import type { JSX } from 'react'
 import { PlacedToolbarActions } from './PlacedToolbarActions.tsx'
 import { RatingClouds } from './RatingClouds.tsx'
-import { ReviewDialog } from './ReviewDialog.tsx'
+import { ReviewDrawer } from './ReviewDrawer.tsx'
 import { interviewNodeTypes } from './interview-node-types.ts'
 import { useInterviewGraph } from './use-interview-graph.ts'
 import { useMapState } from './use-map-state.ts'
@@ -25,7 +25,8 @@ export function InterviewMap({
 }: InterviewMapProps): JSX.Element {
   const { t } = useTranslation('interviews')
   const { edges, nodes } = useInterviewGraph({ deck, interviewId, unfolding })
-  const { closeReview, cloudsShown, review, reviewed, toggleClouds } = useMapState(onSelect)
+  const { cloudsShown, review, reviewed, reviewing, setReviewing, toggleClouds } =
+    useMapState(onSelect)
   const focused = nodes.filter(({ id }) => id === nodeId)
 
   return (
@@ -46,7 +47,12 @@ export function InterviewMap({
         {cloudsShown ? <RatingClouds nodes={nodes} /> : undefined}
         <PlacedToolbarActions cloudsShown={cloudsShown} onToggleClouds={toggleClouds} />
       </ReactFlow>
-      <ReviewDialog interviewId={interviewId} onClose={closeReview} question={reviewed} />
+      <ReviewDrawer
+        interviewId={interviewId}
+        onOpenChange={setReviewing}
+        open={reviewing}
+        question={reviewed}
+      />
     </section>
   )
 }
