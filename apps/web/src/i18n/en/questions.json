@@ -33,22 +33,23 @@
   },
   "import": {
     "cancel": "Cancel",
+    "choose": "Choose a deck file",
     "conflict": "You already have this deck. Replacing it overwrites its questions.",
-    "conflictTitle": "Deck already imported",
     "copy": "Keep a copy",
     "copyName": "{{name}} (copy)",
     "file": "Deck file",
     "invalid": "This file is not a valid Trameset deck.",
-    "invalidTitle": "Import failed",
     "replace": "Replace",
-    "trigger": "Import"
+    "tab": "Import"
   },
   "listLabel": "Question groups",
   "loading": "Loading groups",
   "new": {
+    "createTab": "Create",
     "name": "Group name",
     "nameRequired": "Enter a group name",
     "submit": "Create",
+    "tabs": "New group source",
     "title": "New group",
     "trigger": "New group"
   },
