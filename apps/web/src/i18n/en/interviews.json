@@ -59,6 +59,15 @@
     },
     "recenter": "Recenter the map",
     "showClouds": "Show clouds",
+    "toAsk": {
+      "asked": "Asked",
+      "empty": "Nothing to ask first",
+      "label": "Questions to ask",
+      "mustAsk": "Must ask",
+      "pinned": "Pinned",
+      "tab": "To ask {{asked}}/{{total}}",
+      "tabs": "Outline and questions to ask"
+    },
     "view": {
       "label": "View",
       "list": "List",
