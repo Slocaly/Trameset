@@ -59,6 +59,15 @@
     },
     "recenter": "Recentrer la carte",
     "showClouds": "Afficher les nuages",
+    "toAsk": {
+      "asked": "Posée",
+      "empty": "Rien à poser en priorité",
+      "label": "Questions à poser",
+      "mustAsk": "Incontournable",
+      "pinned": "Épinglée",
+      "tab": "À poser {{asked}}/{{total}}",
+      "tabs": "Plan et questions à poser"
+    },
     "view": {
       "label": "Vue",
       "list": "Liste",

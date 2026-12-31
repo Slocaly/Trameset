@@ -1,6 +1,6 @@
 import { Button } from '@trameset/canut/button'
-import { DeckTree } from './DeckTree.tsx'
 import type { DeckTreeSource } from './use-deck-tree.ts'
+import { DeckTreeTabs } from './DeckTreeTabs.tsx'
 import { Drawer } from '@trameset/canut/drawer'
 import type { JSX } from 'react'
 import { useState } from 'react'
@@ -17,7 +17,7 @@ export function DeckTreeDrawer(props: DeckTreeSource): JSX.Element {
 
   return (
     <Drawer onOpenChange={setOpen} open={open} title={t('page.list.deckTree')} trigger={trigger}>
-      <DeckTree
+      <DeckTreeTabs
         deck={deck}
         interviewId={interviewId}
         nodeId={nodeId}
