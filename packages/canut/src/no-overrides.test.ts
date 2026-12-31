@@ -43,6 +43,8 @@ import type * as toast from './components/Toast/Toast.tsx'
 import type * as toolbar from './components/Toolbar/Toolbar.tsx'
 import type * as toolbarButton from './components/Toolbar/ToolbarButton.tsx'
 import type * as tooltip from './components/Tooltip/Tooltip.tsx'
+import type * as tree from './components/Tree/Tree.tsx'
+import type * as treeItem from './components/Tree/TreeItem.tsx'
 
 type Overrides = 'className' | 'style'
 
@@ -69,6 +71,8 @@ type Exports =
   | (typeof select)[keyof typeof select]
   | (typeof switchControl)[keyof typeof switchControl]
   | (typeof tooltip)[keyof typeof tooltip]
+  | (typeof tree)[keyof typeof tree]
+  | (typeof treeItem)[keyof typeof treeItem]
   | (typeof toolbar)[keyof typeof toolbar]
   | (typeof toolbarButton)[keyof typeof toolbarButton]
   | (typeof emptyState)[keyof typeof emptyState]
@@ -133,6 +137,7 @@ const EXPECTED_COMPONENT_FILES = [
   './components/Toast/Toast.tsx',
   './components/Toolbar/Toolbar.tsx',
   './components/Tooltip/Tooltip.tsx',
+  './components/Tree/Tree.tsx',
 ]
 
 describe('canut components', () => {
