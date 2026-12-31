@@ -17,6 +17,7 @@
     "./chip-list": "./src/components/ChipList/ChipList.tsx",
     "./collapsible": "./src/components/Collapsible/Collapsible.tsx",
     "./dialog": "./src/components/Dialog/Dialog.tsx",
+    "./drawer": "./src/components/Drawer/Drawer.tsx",
     "./empty-state": "./src/components/EmptyState/EmptyState.tsx",
     "./empty-state-description": "./src/components/EmptyState/EmptyStateDescription.tsx",
     "./empty-state-title": "./src/components/EmptyState/EmptyStateTitle.tsx",
