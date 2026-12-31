@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./badge": "./src/components/Badge/Badge.tsx",
     "./bottom-nav": "./src/components/BottomNav/BottomNav.tsx",
     "./bottom-nav-item": "./src/components/BottomNav/BottomNavItem.tsx",
     "./breadcrumb": "./src/components/Breadcrumb/Breadcrumb.tsx",
