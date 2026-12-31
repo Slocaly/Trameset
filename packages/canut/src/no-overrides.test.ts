@@ -11,6 +11,7 @@ import type * as chipList from './components/ChipList/ChipList.tsx'
 import type * as chipListItem from './components/ChipList/ChipListItem.tsx'
 import type * as collapsible from './components/Collapsible/Collapsible.tsx'
 import type * as dialog from './components/Dialog/Dialog.tsx'
+import type * as drawer from './components/Drawer/Drawer.tsx'
 import type * as emptyState from './components/EmptyState/EmptyState.tsx'
 import type * as emptyStateDescription from './components/EmptyState/EmptyStateDescription.tsx'
 import type * as emptyStateTitle from './components/EmptyState/EmptyStateTitle.tsx'
@@ -75,6 +76,7 @@ type Exports =
   | (typeof treeItem)[keyof typeof treeItem]
   | (typeof toolbar)[keyof typeof toolbar]
   | (typeof toolbarButton)[keyof typeof toolbarButton]
+  | (typeof drawer)[keyof typeof drawer]
   | (typeof emptyState)[keyof typeof emptyState]
   | (typeof emptyStateDescription)[keyof typeof emptyStateDescription]
   | (typeof emptyStateTitle)[keyof typeof emptyStateTitle]
@@ -118,6 +120,7 @@ const EXPECTED_COMPONENT_FILES = [
   './components/ChipList/ChipList.tsx',
   './components/Collapsible/Collapsible.tsx',
   './components/Dialog/Dialog.tsx',
+  './components/Drawer/Drawer.tsx',
   './components/EmptyState/EmptyState.tsx',
   './components/Input/Input.tsx',
   './components/List/List.tsx',
