@@ -1,21 +1,21 @@
 import { eq, useLiveQuery } from '@tanstack/react-db'
-import { ChildNodes } from './ChildNodes.tsx'
 import type { JSX } from 'react'
 import { LoadingState } from '@trameset/canut/loading-state'
 import type { MindmapGroup } from '#src/routes/-components/Mindmap/mindmap.ts'
-import { NodeBreadcrumb } from './NodeBreadcrumb.tsx'
-import { QuestionView } from './QuestionView.tsx'
+import { NodeView } from './NodeView.tsx'
+import { Outline } from './Outline.tsx'
+import type { UnfoldedNodes } from '#src/routes/interviews/$interviewId/-components/InterviewMap/use-unfolded-nodes.ts'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
-import { nodePath } from './node-path.ts'
 import { useTranslation } from 'react-i18next'
 
 interface ListViewProps {
   readonly deck: MindmapGroup
   readonly interviewId: string
   readonly nodeId?: string | undefined
+  readonly unfolding: UnfoldedNodes
 }
 
-export function ListView({ deck, interviewId, nodeId }: ListViewProps): JSX.Element {
+export function ListView({ deck, interviewId, nodeId, unfolding }: ListViewProps): JSX.Element {
   const { t } = useTranslation('interviews')
   const { data: nodes, isLoading } = useLiveQuery((query) =>
     query
@@ -28,20 +28,16 @@ export function ListView({ deck, interviewId, nodeId }: ListViewProps): JSX.Elem
     return <LoadingState>{t('loading')}</LoadingState>
   }
 
-  const path = nodePath(nodes, nodeId)
-  const [current] = path.toReversed()
-
   return (
-    <div className="mx-auto grid h-full max-w-2xl content-start gap-4 overflow-y-auto px-4 pt-16 pb-4">
-      <NodeBreadcrumb deck={deck} interviewId={interviewId} path={path} />
-      <h2 className="text-xl font-semibold">{current?.text ?? deck.name}</h2>
-      {current && current.kind !== 'group' && (
-        <QuestionView interviewId={interviewId} node={current} />
-      )}
-      <ChildNodes
+    <div className="grid h-full grid-rows-[auto_1fr] md:grid-cols-[18rem_1fr] md:grid-rows-1">
+      <Outline
+        deck={deck}
         interviewId={interviewId}
-        nodes={nodes.filter(({ parentId }) => parentId === current?.id)}
+        nodeId={nodeId}
+        nodes={nodes}
+        unfolding={unfolding}
       />
+      <NodeView deck={deck} interviewId={interviewId} nodeId={nodeId} nodes={nodes} />
     </div>
   )
 }

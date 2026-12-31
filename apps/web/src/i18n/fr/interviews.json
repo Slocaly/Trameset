@@ -34,6 +34,7 @@
     "list": {
       "children": "Contenu",
       "group": "Groupe",
+      "outline": "Plan",
       "path": "Chemin",
       "siblings": "Questions voisines"
     },
