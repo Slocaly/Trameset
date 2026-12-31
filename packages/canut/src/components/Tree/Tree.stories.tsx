@@ -49,6 +49,7 @@ const meta = {
           'The look of a foldable hierarchy. It holds no state: give Tree the container props of a Headless Tree instance, and each TreeItem the props of one item. That brings unfolding, arrow keys and ARIA. `aria-current` highlights an item. It cannot be restyled.',
       },
     },
+    layout: 'padded',
   },
   render: Render,
   title: 'Navigation/Tree',
