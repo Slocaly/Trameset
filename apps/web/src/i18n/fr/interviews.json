@@ -35,7 +35,9 @@
       "children": "Contenu",
       "deckTree": "Plan",
       "group": "Groupe",
+      "noMatch": "Aucun résultat",
       "path": "Chemin",
+      "search": "Rechercher dans le plan",
       "siblings": "Questions voisines"
     },
     "map": "Plan du deck",

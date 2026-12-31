@@ -35,7 +35,9 @@
       "children": "Contents",
       "deckTree": "Outline",
       "group": "Group",
+      "noMatch": "No match",
       "path": "Path",
+      "search": "Search the outline",
       "siblings": "Neighbouring questions"
     },
     "map": "Deck map",
