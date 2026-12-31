@@ -25,7 +25,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'A panel that rises from the bottom of the screen, for content that does not fit beside the page on a phone. It takes `open`, `onOpenChange` and a required title. It closes with its button, Escape, a press outside or a swipe down, and focus stays inside it while open. It cannot be restyled.',
+          'A panel over the page, for content that does not fit beside it. On a phone it rises from the bottom; on a wider screen it comes from the left, the full height. It takes `open`, `onOpenChange` and a required title. It closes with its button, Escape, a press outside or a swipe back, and focus stays inside it while open. It cannot be restyled.',
       },
     },
   },

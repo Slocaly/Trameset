@@ -1,5 +1,5 @@
 const drawerPanelStyles =
-  'relative flex max-h-[85dvh] w-full max-w-2xl translate-y-[var(--drawer-swipe-movement-y)] flex-col rounded-t-lg border border-line bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-fg shadow-lg outline-none transition-transform duration-200 ease-out data-[ending-style]:translate-y-full data-[starting-style]:translate-y-full data-[swiping]:transition-none motion-reduce:transition-none'
+  'relative flex max-h-[85dvh] w-full max-w-2xl translate-y-[var(--drawer-swipe-movement-y)] flex-col rounded-t-lg border border-line bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-fg shadow-lg outline-none transition-transform duration-200 ease-out data-[ending-style]:translate-y-full data-[starting-style]:translate-y-full data-[swiping]:transition-none motion-reduce:transition-none md:max-h-none md:w-80 md:translate-x-[var(--drawer-swipe-movement-x)] md:translate-y-0 md:rounded-none md:border-y-0 md:border-l-0 md:data-[ending-style]:-translate-x-full md:data-[ending-style]:translate-y-0 md:data-[starting-style]:-translate-x-full md:data-[starting-style]:translate-y-0'
 
 const drawerTitleStyles = 'pr-10 text-lg font-semibold text-fg'
 
