@@ -5,12 +5,13 @@ import { DrawerClose } from './DrawerClose.tsx'
 
 interface DrawerPanelProps {
   readonly children: ReactNode
+  readonly side: 'left' | 'right'
   readonly title: string
 }
 
-function DrawerPanel({ children, title }: DrawerPanelProps): ReactElement {
+function DrawerPanel({ children, side, title }: DrawerPanelProps): ReactElement {
   return (
-    <BaseDrawer.Popup className={drawerPanelStyles}>
+    <BaseDrawer.Popup className={drawerPanelStyles({ side })}>
       <BaseDrawer.Title className={drawerTitleStyles}>{title}</BaseDrawer.Title>
       <BaseDrawer.Content className={drawerContentStyles}>{children}</BaseDrawer.Content>
       <DrawerClose />

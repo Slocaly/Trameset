@@ -5,15 +5,18 @@ import { DrawerPanel } from './DrawerPanel.tsx'
 
 interface DrawerPopupProps {
   readonly children: ReactNode
+  readonly side: 'left' | 'right'
   readonly title: string
 }
 
-function DrawerPopup({ children, title }: DrawerPopupProps): ReactElement {
+function DrawerPopup({ children, side, title }: DrawerPopupProps): ReactElement {
   return (
     <BaseDrawer.Portal>
       <BaseDrawer.Backdrop className={drawerBackdropStyles} />
-      <BaseDrawer.Viewport className={drawerViewportStyles}>
-        <DrawerPanel title={title}>{children}</DrawerPanel>
+      <BaseDrawer.Viewport className={drawerViewportStyles({ side })}>
+        <DrawerPanel side={side} title={title}>
+          {children}
+        </DrawerPanel>
       </BaseDrawer.Viewport>
     </BaseDrawer.Portal>
   )
