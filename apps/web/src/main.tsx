@@ -1,4 +1,5 @@
 import './index.css'
+import { AppDevtools } from './routes/-components/AppDevtools/AppDevtools.tsx'
 import { I18nextProvider } from 'react-i18next'
 import { RouterProvider } from '@tanstack/react-router'
 import { StrictMode } from 'react'
@@ -19,6 +20,7 @@ createRoot(root).render(
   <StrictMode>
     <I18nextProvider i18n={i18n}>
       <RouterProvider router={router} />
+      <AppDevtools />
     </I18nextProvider>
   </StrictMode>,
 )
