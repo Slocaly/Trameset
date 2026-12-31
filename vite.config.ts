@@ -123,6 +123,10 @@ export default defineConfig({
         files: ['apps/web/src/theme/theme.ts'],
         rules: { 'eslint/no-restricted-globals': 'off' },
       },
+      {
+        files: ['apps/web/src/routes/-components/AppDevtools/ViteDevtools.tsx'],
+        rules: { 'react/iframe-missing-sandbox': 'off' },
+      },
       { files: ['apps/web/src/env.d.ts'], rules: { 'import/unambiguous': 'off' } },
       { files: ['**/*.config.ts'], rules: { 'import/no-default-export': 'off' } },
       {

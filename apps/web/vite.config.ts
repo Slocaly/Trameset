@@ -13,6 +13,7 @@ export default defineConfig({
   define: { 'import.meta.env.VITE_IS_PREVIEW': JSON.stringify(isPreview) },
   devtools: {
     apply: 'serve',
+    embeddedVisibility: 'hidden',
   },
   plugins: lazyPlugins(() => [
     tanstackRouter({ target: 'react' }),
