@@ -51,6 +51,8 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - In `apps/web`, import across folders with `#src/...`, never with `../`.
 - An accessible name says what the element is, never how or where it is displayed: no "mobile" or "desktop" in it.
 - Write the items of a Canut list as JSX, one `<Item>` after another, never with `.map` over a constant array, and give each icon its own component file instead of a lookup of paths.
+- Name a component after what the user sees in it, in the app's words, such as `DeckTree` or `CurrentLevel`, never a generic word such as `Outline` or `NodeView`.
+- Write a `t(...)` call where its text goes, not in a variable above.
 - When a type, a field or a component starts serving more than one kind of thing, rename it after the general concept in the same change, such as `node` and not `question` once groups are nodes too.
 - Do not create a component whose only job is to wrap one `FormField` and its control. Put the `FormField` in the form or fields component that uses it.
 - Do not create a component that only renders one item of a list by passing its props to Canut components. Write the item in the list component.

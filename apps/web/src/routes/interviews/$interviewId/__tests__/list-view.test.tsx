@@ -1,5 +1,5 @@
 import { RouterProvider, createMemoryHistory, createRouter } from '@tanstack/react-router'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { interviewCollection } from '#src/routes/interviews/-db/interview.collection.ts'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { questionGroupCollection } from '#src/routes/questions/-db/question-group.collection.ts'
@@ -146,5 +146,47 @@ describe('keys behind a dialog', () => {
     const weak = await screen.findByRole('button', { name: 'Faible' })
 
     expect(weak.getAttribute('aria-pressed')).toBe('false')
+  })
+})
+
+describe('deck tree', () => {
+  it('reveals the current node and goes to the chosen one', async () => {
+    expect.hasAssertions()
+
+    await openList('&node=lru')
+    const outline = within(await screen.findByRole('tree', { name: 'Plan' }))
+
+    await expect(outline.findByRole('treeitem', { current: 'page' })).resolves.toBeVisible()
+
+    await userEvent.click(outline.getByRole('treeitem', { name: 'TTL?' }))
+
+    await expectTitle('TTL?')
+  })
+
+  it('keeps its arrow keys to itself', async () => {
+    expect.hasAssertions()
+
+    await openList('&node=eviction')
+    const outline = within(await screen.findByRole('tree', { name: 'Plan' }))
+    const user = userEvent.setup()
+    await user.click(outline.getByRole('treeitem', { name: 'Eviction?' }))
+    await user.keyboard('{ArrowRight}{ArrowRight}')
+
+    await expectTitle('Eviction?')
+  })
+
+  it('opens in a panel that closes once a node is chosen', async () => {
+    expect.hasAssertions()
+
+    await openList('&node=eviction')
+    const user = userEvent.setup()
+    await user.click(await screen.findByRole('button', { name: 'Plan' }))
+    const panel = within(await screen.findByRole('dialog', { name: 'Plan' }))
+    await user.click(panel.getByRole('treeitem', { name: 'TTL?' }))
+
+    await expectTitle('TTL?')
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).toBeNull()
+    })
   })
 })

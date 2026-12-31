@@ -50,7 +50,7 @@ export function InterviewView({
         view={view}
       />
       {view === 'list' ? (
-        <ListView deck={deck} interviewId={interview.id} nodeId={nodeId} />
+        <ListView deck={deck} interviewId={interview.id} nodeId={nodeId} unfolding={unfolding} />
       ) : (
         <InterviewMap
           deck={deck}

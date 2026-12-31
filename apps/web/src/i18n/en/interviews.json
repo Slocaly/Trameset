@@ -33,6 +33,7 @@
     "hideClouds": "Hide clouds",
     "list": {
       "children": "Contents",
+      "deckTree": "Outline",
       "group": "Group",
       "path": "Path",
       "siblings": "Neighbouring questions"
