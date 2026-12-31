@@ -96,6 +96,12 @@ describe('theme', () => {
       expect(contrast(palette, 'on-accent', fill)).toBeGreaterThanOrEqual(TEXT_MINIMUM)
     })
 
+    it('keeps surface readable on danger', () => {
+      expect.hasAssertions()
+
+      expect(contrast(palette, 'surface', 'danger')).toBeGreaterThanOrEqual(TEXT_MINIMUM)
+    })
+
     it.each(GRAPHIC_COLORS)('keeps %s visible on surface', (graphic) => {
       expect.hasAssertions()
 

@@ -1,3 +1,4 @@
+import type * as badge from './components/Badge/Badge.tsx'
 import type * as bottomNav from './components/BottomNav/BottomNav.tsx'
 import type * as bottomNavItem from './components/BottomNav/BottomNavItem.tsx'
 import type * as breadcrumb from './components/Breadcrumb/Breadcrumb.tsx'
@@ -50,6 +51,7 @@ import type * as treeItem from './components/Tree/TreeItem.tsx'
 type Overrides = 'className' | 'style'
 
 type Exports =
+  | (typeof badge)[keyof typeof badge]
   | (typeof bottomNav)[keyof typeof bottomNav]
   | (typeof bottomNavItem)[keyof typeof bottomNavItem]
   | (typeof breadcrumb)[keyof typeof breadcrumb]
@@ -112,6 +114,7 @@ const componentFiles = Object.keys(import.meta.glob('./components/*/*.tsx'))
   .toSorted()
 
 const EXPECTED_COMPONENT_FILES = [
+  './components/Badge/Badge.tsx',
   './components/BottomNav/BottomNav.tsx',
   './components/Breadcrumb/Breadcrumb.tsx',
   './components/Button/Button.tsx',
