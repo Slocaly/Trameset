@@ -1,5 +1,6 @@
 import { RouterProvider, createMemoryHistory, createRouter } from '@tanstack/react-router'
 import { render, screen, within } from '@testing-library/react'
+import type { UserEvent } from '@testing-library/user-event'
 import { interviewCollection } from '#src/routes/interviews/-db/interview.collection.ts'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { questionGroupCollection } from '#src/routes/questions/-db/question-group.collection.ts'
@@ -33,17 +34,22 @@ async function openInterview(): Promise<void> {
   render(<RouterProvider router={router} />)
 }
 
+async function pinAndRate(user: UserEvent): Promise<void> {
+  await user.click(await screen.findByRole('button', { name: 'Épingler' }))
+  await user.click(await screen.findByRole('button', { name: 'Bonne' }))
+}
+
 describe('questions to ask', () => {
-  it('gathers the must-asks and the pins, and counts the rated ones', async () => {
+  it('gathers the must-asks and the pins, and counts what is left', async () => {
     expect.hasAssertions()
 
     await openInterview()
     const user = userEvent.setup()
-    await user.click(await screen.findByRole('tab', { name: 'À poser 0/1' }))
-    await user.click(await screen.findByRole('button', { name: 'Épingler' }))
-    await user.click(await screen.findByRole('button', { name: 'Bonne' }))
+    await user.click(await screen.findByRole('tab', { name: 'À poser 1' }))
+    await pinAndRate(user)
 
-    await expect(screen.findByRole('tab', { name: 'À poser 1/2' })).resolves.toBeVisible()
+    await expect(screen.findByText('1 posée sur 2')).resolves.toBeVisible()
+    expect(screen.getByRole('tab', { name: 'À poser 1' })).toBeVisible()
 
     const list = within(screen.getByRole('list', { name: 'Questions à poser' }))
     await user.click(list.getByRole('link', { name: /TTL\?/u }))
