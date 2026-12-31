@@ -6,8 +6,13 @@ import type { JSX } from 'react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-export function DeckTreeDrawer(props: DeckTreeSource): JSX.Element {
-  const { deck, interviewId, nodeId, nodes, unfolding } = props
+export function DeckTreeDrawer({
+  deck,
+  interviewId,
+  nodeId,
+  nodes,
+  unfolding,
+}: DeckTreeSource): JSX.Element {
   const { t } = useTranslation('interviews')
   const [open, setOpen] = useState(false)
   const trigger = <Button variant="secondary">{t('page.list.deckTree')}</Button>

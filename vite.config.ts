@@ -26,6 +26,7 @@ export default defineConfig({
         rules: {
           'web/no-jsx-variable': 'error',
           'web/no-key-listener': 'error',
+          'web/no-props-destructure-in-body': 'error',
           'web/pascal-case-component': 'error',
         },
       },
