@@ -6,8 +6,8 @@ import { Tab } from '@trameset/canut/tab'
 import { TabList } from '@trameset/canut/tab-list'
 import { TabPanel } from '@trameset/canut/tab-panel'
 import { Tabs } from '@trameset/canut/tabs'
-import { ToAskList } from './ToAskList.tsx'
-import { useQuestionsToAsk } from '#src/routes/interviews/$interviewId/-db/use-questions-to-ask.ts'
+import { ToAskPanel } from './ToAskPanel.tsx'
+import { ToAskTab } from './ToAskTab.tsx'
 import { useTranslation } from 'react-i18next'
 
 export function DeckTreeTabs({
@@ -19,14 +19,12 @@ export function DeckTreeTabs({
   unfolding,
 }: DeckTreeProps): JSX.Element {
   const { t } = useTranslation('interviews')
-  const questions = useQuestionsToAsk(interviewId, deck.id)
-  const asked = questions.filter(({ rating }) => rating !== undefined).length
 
   return (
     <Tabs defaultValue="tree">
       <TabList aria-label={t('page.toAsk.tabs')}>
         <Tab value="tree">{t('page.list.deckTree')}</Tab>
-        <Tab value="toAsk">{t('page.toAsk.tab', { asked, total: questions.length })}</Tab>
+        <ToAskTab deckId={deck.id} interviewId={interviewId} />
         <Tab value="report">{t('page.report.tab')}</Tab>
       </TabList>
       <TabPanel value="tree">
@@ -40,7 +38,7 @@ export function DeckTreeTabs({
         />
       </TabPanel>
       <TabPanel value="toAsk">
-        <ToAskList interviewId={interviewId} onSelect={onSelect} questions={questions} />
+        <ToAskPanel deckId={deck.id} interviewId={interviewId} onSelect={onSelect} />
       </TabPanel>
       <TabPanel value="report">
         <InterviewReport deckId={deck.id} interviewId={interviewId} onSelect={onSelect} />

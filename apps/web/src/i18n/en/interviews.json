@@ -66,11 +66,13 @@
     "showClouds": "Show clouds",
     "toAsk": {
       "asked": "Asked",
+      "asked_count_one": "{{count}} of {{total}} asked",
+      "asked_count_other": "{{count}} of {{total}} asked",
       "empty": "Nothing to ask first",
       "label": "Questions to ask",
       "mustAsk": "Must ask",
       "pinned": "Pinned",
-      "tab": "To ask {{asked}}/{{total}}",
+      "tab": "To ask",
       "tabs": "Outline, questions to ask and report"
     },
     "view": {

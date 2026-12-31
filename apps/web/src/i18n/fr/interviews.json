@@ -66,11 +66,13 @@
     "showClouds": "Afficher les nuages",
     "toAsk": {
       "asked": "Posée",
+      "asked_count_one": "{{count}} posée sur {{total}}",
+      "asked_count_other": "{{count}} posées sur {{total}}",
       "empty": "Rien à poser en priorité",
       "label": "Questions à poser",
       "mustAsk": "Incontournable",
       "pinned": "Épinglée",
-      "tab": "À poser {{asked}}/{{total}}",
+      "tab": "À poser",
       "tabs": "Plan, questions à poser et bilan"
     },
     "view": {
