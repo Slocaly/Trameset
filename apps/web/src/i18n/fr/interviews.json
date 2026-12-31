@@ -33,8 +33,8 @@
     "hideClouds": "Masquer les nuages",
     "list": {
       "children": "Contenu",
+      "deckTree": "Plan",
       "group": "Groupe",
-      "outline": "Plan",
       "path": "Chemin",
       "siblings": "Questions voisines"
     },

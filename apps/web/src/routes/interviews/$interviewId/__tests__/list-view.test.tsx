@@ -149,7 +149,7 @@ describe('keys behind a dialog', () => {
   })
 })
 
-describe('deck outline', () => {
+describe('deck tree', () => {
   it('reveals the current node and goes to the chosen one', async () => {
     expect.hasAssertions()
 

@@ -1,15 +1,15 @@
+import { DeckTree } from './DeckTree.tsx'
+import { DeckTreeDrawer } from './DeckTreeDrawer.tsx'
+import type { DeckTreeSource } from './use-deck-tree.ts'
 import type { JSX } from 'react'
-import { OutlineDrawer } from './OutlineDrawer.tsx'
-import type { OutlineProps } from './use-outline-tree.ts'
-import { OutlineTree } from './OutlineTree.tsx'
 
-export function Outline(props: OutlineProps): JSX.Element {
+export function DeckTreePanel(props: DeckTreeSource): JSX.Element {
   const { deck, interviewId, nodeId, nodes, unfolding } = props
 
   return (
     <aside className="px-4 pt-16 md:overflow-y-auto md:border-r md:border-line md:px-2 md:pb-4">
       <div className="md:hidden">
-        <OutlineDrawer
+        <DeckTreeDrawer
           deck={deck}
           interviewId={interviewId}
           nodeId={nodeId}
@@ -18,7 +18,7 @@ export function Outline(props: OutlineProps): JSX.Element {
         />
       </div>
       <div className="hidden md:block">
-        <OutlineTree
+        <DeckTree
           deck={deck}
           interviewId={interviewId}
           nodeId={nodeId}

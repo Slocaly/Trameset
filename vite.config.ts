@@ -100,7 +100,7 @@ export default defineConfig({
           'apps/web/src/routes/-components/Form/Form.tsx',
           'apps/web/src/routes/interviews/*/-components/FinishDialog.tsx',
           'apps/web/src/routes/interviews/*/-components/InterviewView.tsx',
-          'apps/web/src/routes/interviews/*/-components/ListView/use-outline-tree.ts',
+          'apps/web/src/routes/interviews/*/-components/ListView/use-deck-tree.ts',
           'apps/web/src/routes/interviews/*/-components/ListView/use-question-shortcuts.ts',
           'apps/web/src/routes/interviews/*/-components/InterviewMap/RecenterButton.tsx',
         ],

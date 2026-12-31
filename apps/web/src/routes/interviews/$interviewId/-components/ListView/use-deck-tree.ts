@@ -1,28 +1,28 @@
+import type { DeckTreeRoot } from './deck-tree-nodes.ts'
 import type { NodeRecord } from '#src/routes/questions/-db/node.collection.ts'
-import type { OutlineRoot } from './outline-nodes.ts'
 import type { TreeHandle } from '@trameset/canut/use-tree'
 import type { UnfoldedNodes } from '#src/routes/interviews/$interviewId/-components/InterviewMap/use-unfolded-nodes.ts'
-import { outlineNodes } from './outline-nodes.ts'
+import { deckTreeNodes } from './deck-tree-nodes.ts'
 import { useNavigate } from '@tanstack/react-router'
 import { useRevealNode } from './use-reveal-node.ts'
 import { useTree } from '@trameset/canut/use-tree'
 
-interface OutlineProps {
-  readonly deck: OutlineRoot
+interface DeckTreeSource {
+  readonly deck: DeckTreeRoot
   readonly interviewId: string
   readonly nodeId?: string | undefined
   readonly nodes: readonly NodeRecord[]
   readonly unfolding: UnfoldedNodes
 }
 
-function useOutlineTree(props: OutlineProps, onSelect?: () => void): TreeHandle {
+function useDeckTree(props: DeckTreeSource, onSelect?: () => void): TreeHandle {
   const { deck, interviewId, nodeId, nodes, unfolding } = props
   const navigate = useNavigate()
   useRevealNode(nodes, nodeId, unfolding.unfold)
 
   return useTree({
     expanded: unfolding.unfolded,
-    nodes: outlineNodes(deck, nodes),
+    nodes: deckTreeNodes(deck, nodes),
     onAction: (id) => {
       onSelect?.()
       void navigate({
@@ -36,5 +36,5 @@ function useOutlineTree(props: OutlineProps, onSelect?: () => void): TreeHandle 
   })
 }
 
-export { useOutlineTree }
-export type { OutlineProps }
+export { useDeckTree }
+export type { DeckTreeSource }

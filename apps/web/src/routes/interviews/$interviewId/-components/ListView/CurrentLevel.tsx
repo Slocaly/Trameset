@@ -6,14 +6,14 @@ import type { NodeRecord } from '#src/routes/questions/-db/node.collection.ts'
 import { QuestionView } from './QuestionView.tsx'
 import { nodePath } from './node-path.ts'
 
-interface NodeViewProps {
+interface CurrentLevelProps {
   readonly deck: MindmapGroup
   readonly interviewId: string
   readonly nodeId?: string | undefined
   readonly nodes: readonly NodeRecord[]
 }
 
-export function NodeView({ deck, interviewId, nodeId, nodes }: NodeViewProps): JSX.Element {
+export function CurrentLevel({ deck, interviewId, nodeId, nodes }: CurrentLevelProps): JSX.Element {
   const path = nodePath(nodes, nodeId)
   const [current] = path.toReversed()
 
