@@ -6,7 +6,7 @@ import { questionGroupCollection } from '#src/routes/questions/-db/question-grou
 import { routeTree } from '#src/routeTree.gen.ts'
 import userEvent from '@testing-library/user-event'
 
-async function openInterview(): Promise<void> {
+function seed(): void {
   const node = { createdAt: 1, groupId: 'deck' }
   questionGroupCollection.insert({ createdAt: 1, id: 'deck', name: 'System design' })
   nodeCollection.insert({ ...node, id: 'eviction', text: 'Eviction?' })
@@ -18,6 +18,13 @@ async function openInterview(): Promise<void> {
     id: 'interview',
     intervieweeName: 'Ada',
   })
+}
+
+async function openInterview(): Promise<void> {
+  if (!questionGroupCollection.has('deck')) {
+    seed()
+  }
+
   const history = createMemoryHistory({
     initialEntries: ['/interviews/interview?view=list&node=eviction'],
   })
@@ -42,5 +49,24 @@ describe('questions to ask', () => {
     await user.click(list.getByRole('link', { name: /TTL\?/u }))
 
     await expect(screen.findByRole('heading', { level: 2, name: 'TTL?' })).resolves.toBeVisible()
+  })
+})
+
+describe('interview report', () => {
+  it('lists the rated questions, the notes and the forgotten must-asks', async () => {
+    expect.hasAssertions()
+
+    await openInterview()
+    const user = userEvent.setup()
+    await user.type(await screen.findByRole('textbox', { name: 'Note' }), 'Knows LRU')
+    await user.click(screen.getByRole('tab', { name: 'Bilan' }))
+
+    const notes = within(await screen.findByRole('list', { name: 'Notes' }))
+
+    await expect(notes.findByRole('link', { name: /Knows LRU/u })).resolves.toBeVisible()
+
+    const forgotten = within(screen.getByRole('list', { name: 'Incontournables oubliés' }))
+
+    expect(forgotten.getByRole('link', { name: 'TTL?' })).toBeVisible()
   })
 })

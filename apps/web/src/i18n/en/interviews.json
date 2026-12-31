@@ -58,6 +58,13 @@
       "weak": "Weak"
     },
     "recenter": "Recenter the map",
+    "report": {
+      "forgotten": "Forgotten must-asks",
+      "none": "None",
+      "notes": "Notes",
+      "rated": "Rated questions",
+      "tab": "Report"
+    },
     "showClouds": "Show clouds",
     "toAsk": {
       "asked": "Asked",
@@ -66,7 +73,7 @@
       "mustAsk": "Must ask",
       "pinned": "Pinned",
       "tab": "To ask {{asked}}/{{total}}",
-      "tabs": "Outline and questions to ask"
+      "tabs": "Outline, questions to ask and report"
     },
     "view": {
       "label": "View",

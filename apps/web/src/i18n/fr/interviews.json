@@ -58,6 +58,13 @@
       "weak": "Faible"
     },
     "recenter": "Recentrer la carte",
+    "report": {
+      "forgotten": "Incontournables oubliés",
+      "none": "Aucune",
+      "notes": "Notes",
+      "rated": "Questions notées",
+      "tab": "Bilan"
+    },
     "showClouds": "Afficher les nuages",
     "toAsk": {
       "asked": "Posée",
@@ -66,7 +73,7 @@
       "mustAsk": "Incontournable",
       "pinned": "Épinglée",
       "tab": "À poser {{asked}}/{{total}}",
-      "tabs": "Plan et questions à poser"
+      "tabs": "Plan, questions à poser et bilan"
     },
     "view": {
       "label": "Vue",
