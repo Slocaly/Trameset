@@ -20,7 +20,8 @@ export function AnswerScale({ interviewId, nodeId }: AnswerScaleProps): JSX.Elem
   }
 
   const rate = (chosen: string): void => {
-    const rating = chosen === '' ? undefined : chosen
+    const rating =
+      chosen === 'good' || chosen === 'average' || chosen === 'weak' ? chosen : undefined
     saveInterviewQuestion({ interviewId, nodeId }, { rating })
   }
 

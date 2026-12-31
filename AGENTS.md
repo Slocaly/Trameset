@@ -55,6 +55,8 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - Write a `t(...)` call where its text goes, not in a variable above.
 - When a type, a field or a component starts serving more than one kind of thing, rename it after the general concept in the same change, such as `node` and not `question` once groups are nodes too.
 - Do not create a component whose only job is to wrap one `FormField` and its control. Put the `FormField` in the form or fields component that uses it.
+- Do not create a component that only arranges Canut parts and is rendered once, such as a tab list: write it in the component that uses it, and split elsewhere when a lint limit is in the way.
+- Build a translation key from its value with a template string, such as ``t(`page.rating.${rating}`)``, after narrowing the value's type, never through a lookup map.
 - Do not create a component that only renders one item of a list by passing its props to Canut components. Write the item in the list component.
 - Name a variable or a prop after what it holds, never `data`: use the name of the thing, such as `label` or `groupId`. A name a library imposes is fine, and you can rename it when you destructure it.
 - Name each TanStack DB collection after its domain, such as `questionGroupCollection`, in a `-db/` folder, as `<domain>.collection.ts`, at the route that owns it. Whoever reads a collection handles its loading state, so a local collection can become a remote one without touching the components.

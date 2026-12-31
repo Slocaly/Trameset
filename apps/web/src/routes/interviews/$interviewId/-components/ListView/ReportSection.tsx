@@ -11,8 +11,13 @@ interface ReportSectionProps {
   readonly title: string
 }
 
-export function ReportSection(props: ReportSectionProps): JSX.Element {
-  const { describe, interviewId, onSelect, questions, title } = props
+export function ReportSection({
+  describe,
+  interviewId,
+  onSelect,
+  questions,
+  title,
+}: ReportSectionProps): JSX.Element {
   const { t } = useTranslation('interviews')
 
   return (

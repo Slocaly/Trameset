@@ -1,4 +1,5 @@
 import type { NodeRecord } from '#src/routes/questions/-db/node.collection.ts'
+import type { Rating } from '#src/routes/interviews/$interviewId/-db/interview-question.collection.ts'
 import { saveInterviewQuestion } from '#src/routes/interviews/$interviewId/-db/save-interview-question.ts'
 import { useHotkeys } from '@tanstack/react-hotkeys'
 import { useNavigate } from '@tanstack/react-router'
@@ -24,7 +25,7 @@ function useQuestionShortcuts({ interviewId, nodeId, siblings }: Shortcuts): voi
   const navigate = useNavigate()
   const current = siblings.findIndex(({ id }) => id === nodeId)
 
-  const rate = (rating: string) => (): void => {
+  const rate = (rating: Rating) => (): void => {
     saveInterviewQuestion({ interviewId, nodeId }, { rating })
   }
 

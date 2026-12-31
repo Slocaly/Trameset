@@ -12,9 +12,13 @@ interface ReportListProps {
   readonly questions: readonly ReportedQuestion[]
 }
 
-export function ReportList(props: ReportListProps): JSX.Element {
-  const { describe, interviewId, label, onSelect, questions } = props
-
+export function ReportList({
+  describe,
+  interviewId,
+  label,
+  onSelect,
+  questions,
+}: ReportListProps): JSX.Element {
   return (
     <List aria-label={label}>
       {questions.map((question) => (

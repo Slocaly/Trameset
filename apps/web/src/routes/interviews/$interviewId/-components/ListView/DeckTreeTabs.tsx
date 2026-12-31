@@ -1,25 +1,34 @@
 import { DeckTree } from './DeckTree.tsx'
-import type { DeckTreeSource } from './use-deck-tree.ts'
-import { DeckTreeTabList } from './DeckTreeTabList.tsx'
+import type { DeckTreeProps } from './DeckTree.tsx'
 import { InterviewReport } from './InterviewReport.tsx'
 import type { JSX } from 'react'
+import { Tab } from '@trameset/canut/tab'
+import { TabList } from '@trameset/canut/tab-list'
 import { TabPanel } from '@trameset/canut/tab-panel'
 import { Tabs } from '@trameset/canut/tabs'
 import { ToAskList } from './ToAskList.tsx'
 import { useQuestionsToAsk } from '#src/routes/interviews/$interviewId/-db/use-questions-to-ask.ts'
+import { useTranslation } from 'react-i18next'
 
-interface DeckTreeTabsProps extends DeckTreeSource {
-  readonly onSelect?: (() => void) | undefined
-}
-
-export function DeckTreeTabs(props: DeckTreeTabsProps): JSX.Element {
-  const { deck, interviewId, nodeId, nodes, onSelect, unfolding } = props
+export function DeckTreeTabs({
+  deck,
+  interviewId,
+  nodeId,
+  nodes,
+  onSelect,
+  unfolding,
+}: DeckTreeProps): JSX.Element {
+  const { t } = useTranslation('interviews')
   const questions = useQuestionsToAsk(interviewId, deck.id)
   const asked = questions.filter(({ rating }) => rating !== undefined).length
 
   return (
     <Tabs defaultValue="tree">
-      <DeckTreeTabList asked={asked} total={questions.length} />
+      <TabList aria-label={t('page.toAsk.tabs')}>
+        <Tab value="tree">{t('page.list.deckTree')}</Tab>
+        <Tab value="toAsk">{t('page.toAsk.tab', { asked, total: questions.length })}</Tab>
+        <Tab value="report">{t('page.report.tab')}</Tab>
+      </TabList>
       <TabPanel value="tree">
         <DeckTree
           deck={deck}

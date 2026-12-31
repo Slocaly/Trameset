@@ -1,11 +1,12 @@
 import { and, eq, isUndefined, not, useLiveQuery } from '@tanstack/react-db'
+import type { Rating } from './interview-question.collection.ts'
 import { interviewQuestionCollection } from './interview-question.collection.ts'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 
 interface ReportedQuestion {
   readonly id: string
   readonly note?: string | undefined
-  readonly rating?: string | undefined
+  readonly rating?: Rating | undefined
   readonly text: string
 }
 
