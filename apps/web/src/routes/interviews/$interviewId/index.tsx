@@ -1,12 +1,11 @@
 import { createFileRoute, useParams, useSearch } from '@tanstack/react-router'
-import { eq, useLiveQuery } from '@tanstack/react-db'
 import { InterviewHeader } from './-components/InterviewHeader.tsx'
 import { InterviewNotFound } from './-components/InterviewNotFound.tsx'
 import { InterviewView } from './-components/InterviewView.tsx'
 import type { JSX } from 'react'
 import { LoadingState } from '@trameset/canut/loading-state'
-import { interviewCollection } from '#src/routes/interviews/-db/interview.collection.ts'
-import { questionGroupCollection } from '#src/routes/questions/-db/question-group.collection.ts'
+import { unfoldAncestors } from './-db/unfold-ancestors.ts'
+import { useInterview } from './-db/use-interview.ts'
 import { useTranslation } from 'react-i18next'
 
 interface InterviewSearch {
@@ -25,15 +24,7 @@ function InterviewPage(): JSX.Element {
   const { interviewId } = useParams({ from: '/interviews/$interviewId/' })
   const { node: nodeId, view } = useSearch({ from: '/interviews/$interviewId/' })
   const { t } = useTranslation('interviews')
-  const { data: result, isLoading } = useLiveQuery((query) =>
-    query
-      .from({ interview: interviewCollection })
-      .leftJoin({ deck: questionGroupCollection }, ({ deck, interview }) =>
-        eq(interview.deckId, deck.id),
-      )
-      .where(({ interview }) => eq(interview.id, interviewId))
-      .findOne(),
-  )
+  const { isLoading, result } = useInterview(interviewId)
 
   if (isLoading) {
     return <LoadingState>{t('loading')}</LoadingState>
@@ -61,5 +52,15 @@ function InterviewPage(): JSX.Element {
 
 export const Route = createFileRoute('/interviews/$interviewId/')({
   component: InterviewPage,
+  loader: async ({
+    deps,
+    params,
+  }: {
+    deps: { readonly node?: string | undefined }
+    params: { readonly interviewId: string }
+  }) => {
+    await unfoldAncestors(params.interviewId, deps.node)
+  },
+  loaderDeps: ({ search }: { search: InterviewSearch }) => ({ node: search.node }),
   validateSearch: readSearch,
 })

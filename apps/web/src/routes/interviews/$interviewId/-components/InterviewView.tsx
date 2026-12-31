@@ -7,7 +7,7 @@ import type { MindmapGroup } from '#src/routes/-components/Mindmap/mindmap.ts'
 import { nodeCollection } from '#src/routes/questions/-db/node.collection.ts'
 import { nodePath } from './ListView/node-path.ts'
 import { useNavigate } from '@tanstack/react-router'
-import { useUnfoldedNodes } from './InterviewMap/use-unfolded-nodes.ts'
+import { useUnfoldedNodes } from '#src/routes/interviews/$interviewId/-db/use-unfolded-nodes.ts'
 
 interface InterviewViewProps {
   readonly deck: MindmapGroup
@@ -23,7 +23,7 @@ export function InterviewView({
   view = 'list',
 }: InterviewViewProps): JSX.Element {
   const navigate = useNavigate()
-  const unfolding = useUnfoldedNodes()
+  const unfolding = useUnfoldedNodes(interview)
   const finished = interview.status === 'finished'
   const show = (next: 'list' | 'map', node: string | undefined, replace: boolean): void => {
     void navigate({

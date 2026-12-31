@@ -1,10 +1,9 @@
 import type { DeckTreeRoot } from './deck-tree-nodes.ts'
 import type { NodeRecord } from '#src/routes/questions/-db/node.collection.ts'
 import type { TreeHandle } from '@trameset/canut/use-tree'
-import type { UnfoldedNodes } from '#src/routes/interviews/$interviewId/-components/InterviewMap/use-unfolded-nodes.ts'
+import type { UnfoldedNodes } from '#src/routes/interviews/$interviewId/-db/use-unfolded-nodes.ts'
 import { deckTreeNodes } from './deck-tree-nodes.ts'
 import { useNavigate } from '@tanstack/react-router'
-import { useRevealNode } from './use-reveal-node.ts'
 import { useTree } from '@trameset/canut/use-tree'
 
 interface DeckTreeSource {
@@ -16,9 +15,8 @@ interface DeckTreeSource {
 }
 
 function useDeckTree(props: DeckTreeSource, onSelect?: () => void): TreeHandle {
-  const { deck, interviewId, nodeId, nodes, unfolding } = props
+  const { deck, interviewId, nodes, unfolding } = props
   const navigate = useNavigate()
-  useRevealNode(nodes, nodeId, unfolding.unfold)
 
   return useTree({
     expanded: unfolding.unfolded,
