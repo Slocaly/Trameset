@@ -58,6 +58,7 @@ Canut is the design system. It lives in `packages/canut`, as the package `@trame
 - Do not create a component that only renders one item of a list by passing its props to Canut components. Write the item in the list component.
 - Name a variable or a prop after what it holds, never `data`: use the name of the thing, such as `label` or `groupId`. A name a library imposes is fine, and you can rename it when you destructure it.
 - Name each TanStack DB collection after its domain, such as `questionGroupCollection`, in a `-db/` folder, as `<domain>.collection.ts`, at the route that owns it. Whoever reads a collection handles its loading state, so a local collection can become a remote one without touching the components.
+- A field has a visible `<label>`, never only an `aria-label`.
 - Every form uses react-hook-form with a zod schema through `zodResolver`: `<Form form onSubmit>` wraps `<FormField label name>`, which registers its Canut control. Never hold form values in `useState`.
 - Translations live in `apps/web/src/i18n/<language>/<domain>.json`, one file per domain, loaded on demand. A component calls `useTranslation("<domain>")` and uses `t` as it comes, never renamed. Every visible string goes through them.
 

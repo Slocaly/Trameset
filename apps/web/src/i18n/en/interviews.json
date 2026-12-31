@@ -38,6 +38,7 @@
       "noMatch": "No match",
       "path": "Path",
       "search": "Search the outline",
+      "searchPlaceholder": "A question or a group",
       "siblings": "Neighbouring questions"
     },
     "map": "Deck map",
