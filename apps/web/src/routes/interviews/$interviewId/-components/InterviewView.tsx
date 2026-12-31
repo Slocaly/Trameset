@@ -23,7 +23,7 @@ export function InterviewView({
   view = 'list',
 }: InterviewViewProps): JSX.Element {
   const navigate = useNavigate()
-  const unfolding = useUnfoldedNodes(interview.id)
+  const unfolding = useUnfoldedNodes(interview)
   const finished = interview.status === 'finished'
   const show = (next: 'list' | 'map', node: string | undefined, replace: boolean): void => {
     void navigate({

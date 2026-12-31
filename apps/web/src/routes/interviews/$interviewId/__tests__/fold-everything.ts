@@ -1,8 +1,10 @@
-import { unfoldedNodeCollection } from '#src/routes/interviews/$interviewId/-db/unfolded-node.collection.ts'
+import { interviewCollection } from '#src/routes/interviews/-db/interview.collection.ts'
 
 function foldEverything(): void {
-  for (const id of unfoldedNodeCollection.keys()) {
-    unfoldedNodeCollection.delete(id)
+  for (const id of interviewCollection.keys()) {
+    interviewCollection.update(id, (interview) => {
+      interview.unfoldedNodeIds = []
+    })
   }
 }
 

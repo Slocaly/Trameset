@@ -7,6 +7,7 @@ export interface Interview {
   readonly id: string
   readonly intervieweeName: string
   readonly status?: 'finished' | undefined
+  readonly unfoldedNodeIds?: readonly string[] | undefined
 }
 
 export const interviewCollection = createCollection(

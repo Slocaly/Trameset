@@ -1,6 +1,5 @@
-import { eq, useLiveQuery } from '@tanstack/react-db'
-import { foldNode, unfoldNodes } from './unfold-nodes.ts'
-import { unfoldedNodeCollection } from './unfolded-node.collection.ts'
+import { saveUnfoldedNodes, unfoldNodes } from './save-unfolded-nodes.ts'
+import type { Interview } from '#src/routes/interviews/-db/interview.collection.ts'
 
 interface UnfoldedNodes {
   readonly change: (unfolded: ReadonlySet<string>) => void
@@ -9,34 +8,25 @@ interface UnfoldedNodes {
   readonly unfolded: ReadonlySet<string>
 }
 
-function useUnfoldedNodes(interviewId: string): UnfoldedNodes {
-  const { data: records } = useLiveQuery((query) =>
-    query
-      .from({ unfoldedNode: unfoldedNodeCollection })
-      .where(({ unfoldedNode }) => eq(unfoldedNode.interviewId, interviewId)),
-  )
-  const unfolded = new Set(records.map(({ nodeId }) => nodeId))
+function useUnfoldedNodes({ id: interviewId, unfoldedNodeIds }: Interview): UnfoldedNodes {
+  const unfolded = new Set(unfoldedNodeIds)
 
-  const unfold = (ids: readonly string[]): void => {
-    unfoldNodes(interviewId, ids)
+  const change = (next: ReadonlySet<string>): void => {
+    saveUnfoldedNodes(interviewId, next)
   }
 
   const toggle = (id: string): void => {
-    if (unfolded.has(id)) {
-      foldNode(interviewId, id)
-    } else {
-      unfold([id])
+    const next = new Set(unfolded)
+
+    if (!next.delete(id)) {
+      next.add(id)
     }
+
+    change(next)
   }
 
-  const change = (next: ReadonlySet<string>): void => {
-    for (const id of unfolded) {
-      if (!next.has(id)) {
-        foldNode(interviewId, id)
-      }
-    }
-
-    unfoldNodes(interviewId, next)
+  const unfold = (ids: readonly string[]): void => {
+    unfoldNodes(interviewId, ids)
   }
 
   return { change, toggle, unfold, unfolded }
