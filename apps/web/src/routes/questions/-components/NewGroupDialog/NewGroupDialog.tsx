@@ -1,7 +1,7 @@
 import { Button } from '@trameset/canut/button'
 import { Dialog } from '@trameset/canut/dialog'
 import type { JSX } from 'react'
-import { NewGroupForm } from './NewGroupForm.tsx'
+import { NewGroupTabs } from './NewGroupTabs.tsx'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -21,7 +21,7 @@ export function NewGroupDialog(): JSX.Element {
     <>
       <Button onClick={openDialog}>{t('new.trigger')}</Button>
       <Dialog onOpenChange={setOpen} open={open} title={t('new.title')}>
-        <NewGroupForm onCreated={closeDialog} />
+        <NewGroupTabs onDone={closeDialog} />
       </Dialog>
     </>
   )

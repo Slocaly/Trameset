@@ -1,15 +1,19 @@
 import type { ChangeEvent, JSX } from 'react'
 import { startTransition, useRef } from 'react'
 import { Button } from '@trameset/canut/button'
-import { ImportOutcomeDialog } from './ImportOutcomeDialog.tsx'
+import { DeckConflict } from './DeckConflict.tsx'
 import { Upload } from 'lucide-react'
 import { useDeckImport } from './use-deck-import.ts'
 import { useTranslation } from 'react-i18next'
 
-export function ImportDeck(): JSX.Element {
+interface ImportDeckProps {
+  readonly onDone: () => void
+}
+
+export function ImportDeck({ onDone }: ImportDeckProps): JSX.Element {
   const { t } = useTranslation('questions')
   const input = useRef<HTMLInputElement>(null)
-  const { dismiss, importFile, isLoading, outcome } = useDeckImport()
+  const { importFile, isLoading, outcome } = useDeckImport(onDone)
 
   function chooseFile(): void {
     input.current?.click()
@@ -26,11 +30,16 @@ export function ImportDeck(): JSX.Element {
     }
   }
 
+  if (typeof outcome === 'object') {
+    return <DeckConflict deck={outcome.conflict} onDone={onDone} />
+  }
+
   return (
-    <>
-      <Button disabled={isLoading} onClick={chooseFile} variant="secondary">
+    <div className="grid gap-4">
+      {outcome === 'invalid' && <p role="alert">{t('import.invalid')}</p>}
+      <Button disabled={isLoading} onClick={chooseFile}>
         <Upload aria-hidden="true" size={16} />
-        {t('import.trigger')}
+        {t('import.choose')}
       </Button>
       <input
         accept=".trameset"
@@ -40,7 +49,6 @@ export function ImportDeck(): JSX.Element {
         ref={input}
         type="file"
       />
-      <ImportOutcomeDialog onClose={dismiss} outcome={outcome} />
-    </>
+    </div>
   )
 }

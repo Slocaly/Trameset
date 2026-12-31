@@ -33,22 +33,23 @@
   },
   "import": {
     "cancel": "Annuler",
+    "choose": "Choisir un fichier",
     "conflict": "Vous avez déjà ce paquet. Le remplacer écrase ses questions.",
-    "conflictTitle": "Paquet déjà importé",
     "copy": "Garder une copie",
     "copyName": "{{name}} (copie)",
     "file": "Fichier du paquet",
     "invalid": "Ce fichier n’est pas un paquet Trameset valide.",
-    "invalidTitle": "Import impossible",
     "replace": "Remplacer",
-    "trigger": "Importer"
+    "tab": "Importer"
   },
   "listLabel": "Groupes de questions",
   "loading": "Chargement des groupes",
   "new": {
+    "createTab": "Créer",
     "name": "Nom du groupe",
     "nameRequired": "Saisissez un nom de groupe",
     "submit": "Créer",
+    "tabs": "Origine du groupe",
     "title": "Nouveau groupe",
     "trigger": "Nouveau groupe"
   },

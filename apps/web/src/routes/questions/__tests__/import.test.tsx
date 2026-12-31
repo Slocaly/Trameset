@@ -23,6 +23,8 @@ async function renderQuestions(): Promise<UserEvent> {
 }
 
 async function importDeck(user: UserEvent, file: File): Promise<void> {
+  await user.click(await screen.findByRole('button', { name: 'Nouveau groupe' }))
+  await user.click(await screen.findByRole('tab', { name: 'Importer' }))
   await user.upload(await screen.findByLabelText('Fichier du paquet'), file)
 }
 

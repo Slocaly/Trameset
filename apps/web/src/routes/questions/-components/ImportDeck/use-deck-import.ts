@@ -9,20 +9,15 @@ import { useState } from 'react'
 type Outcome = { readonly conflict: DeckFile } | 'invalid' | undefined
 
 interface DeckImport {
-  readonly dismiss: () => void
   readonly importFile: (file: File) => Promise<void>
   readonly isLoading: boolean
   readonly outcome: Outcome
 }
 
-function useDeckImport(): DeckImport {
+function useDeckImport(onImported: () => void): DeckImport {
   const [outcome, setOutcome] = useState<Outcome>()
   const groups = useLiveQuery((query) => query.from({ group: questionGroupCollection }))
   const nodes = useLiveQuery((query) => query.from({ node: nodeCollection }))
-
-  function dismiss(): void {
-    setOutcome(undefined)
-  }
 
   async function importFile(file: File): Promise<void> {
     const deck = await readDeckFile(file)
@@ -33,11 +28,11 @@ function useDeckImport(): DeckImport {
       setOutcome({ conflict: deck })
     } else {
       saveDeck(deck)
+      onImported()
     }
   }
 
-  return { dismiss, importFile, isLoading: groups.isLoading || nodes.isLoading, outcome }
+  return { importFile, isLoading: groups.isLoading || nodes.isLoading, outcome }
 }
 
 export { useDeckImport }
-export type { Outcome }
