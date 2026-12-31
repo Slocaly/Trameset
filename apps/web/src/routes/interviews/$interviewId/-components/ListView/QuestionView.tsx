@@ -17,7 +17,12 @@ export function QuestionView({ interviewId, node }: QuestionViewProps): JSX.Elem
   return (
     <>
       <SiblingQuestions interviewId={interviewId} nodeId={node.id} siblings={siblings} />
-      <QuestionPanel interviewId={interviewId} key={node.id} nodeId={node.id} />
+      <QuestionPanel
+        interviewId={interviewId}
+        key={node.id}
+        nodeId={node.id}
+        ratingPlacement="docked"
+      />
     </>
   )
 }

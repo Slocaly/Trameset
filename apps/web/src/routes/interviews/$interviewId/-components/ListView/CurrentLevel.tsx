@@ -18,7 +18,7 @@ export function CurrentLevel({ deck, interviewId, nodeId, nodes }: CurrentLevelP
   const [current] = path.toReversed()
 
   return (
-    <div className="mx-auto grid min-h-0 w-full max-w-2xl content-start gap-4 overflow-y-auto px-4 pt-4 pb-4 md:pt-16">
+    <div className="mx-auto grid min-h-0 w-full max-w-2xl content-start gap-4 overflow-y-auto px-4 pt-4 pb-32 md:pt-16 md:pb-4">
       <NodeBreadcrumb deck={deck} interviewId={interviewId} path={path} />
       <h2 className="text-xl font-semibold">{current?.text ?? deck.name}</h2>
       {current && current.kind !== 'group' && (
