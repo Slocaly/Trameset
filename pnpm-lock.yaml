@@ -337,16 +337,16 @@ importers:
       '@base-ui/react':
         specifier: ^1.9.0
         version: 1.9.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
-    devDependencies:
       '@headless-tree/core':
         specifier: ^1.8.1
         version: 1.8.1
       '@headless-tree/react':
         specifier: ^1.8.1
         version: 1.8.1(@headless-tree/core@1.8.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      class-variance-authority:
+        specifier: ^0.7.1
+        version: 0.7.1
+    devDependencies:
       '@storybook/addon-a11y':
         specifier: ^11.0.7
         version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))

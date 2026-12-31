@@ -52,6 +52,7 @@
     "./tooltip": "./src/components/Tooltip/Tooltip.tsx",
     "./tree": "./src/components/Tree/Tree.tsx",
     "./tree-item": "./src/components/Tree/TreeItem.tsx",
+    "./use-tree": "./src/components/Tree/use-tree.ts",
     "./use-toast": "./src/components/Toast/use-toast.ts"
   },
   "scripts": {
@@ -63,11 +64,11 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@headless-tree/core": "^1.8.1",
+    "@headless-tree/react": "^1.8.1",
     "class-variance-authority": "^0.7.1"
   },
   "devDependencies": {
-    "@headless-tree/core": "^1.8.1",
-    "@headless-tree/react": "^1.8.1",
     "@storybook/addon-a11y": "^11.0.7",
     "@storybook/addon-docs": "^11.0.7",
     "@storybook/react-vite": "^11.0.7",

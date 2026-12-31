@@ -1,9 +1,12 @@
-import type { HTMLAttributes, ReactElement, Ref } from 'react'
+import type { ReactElement, ReactNode } from 'react'
 import { treeItemIconStyles, treeItemSpacerStyles, treeItemStyles } from './TreeItem.styles.ts'
+import type { TreeRow } from './use-tree.ts'
 import { useMemo } from 'react'
 
-type TreeItemProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'style'> & {
-  readonly ref?: Ref<HTMLDivElement> | undefined
+interface TreeItemProps {
+  readonly 'aria-current'?: 'page' | 'true' | undefined
+  readonly children: ReactNode
+  readonly item: TreeRow
 }
 
 const CHEVRON_PATH = <path d="M6 4l4 4-4 4" />
@@ -11,7 +14,8 @@ const TOP_LEVEL = 1
 const BASE_STEPS = 1
 const STEPS_PER_LEVEL = 4
 
-function TreeItem({ children, ...props }: TreeItemProps): ReactElement {
+function TreeItem({ 'aria-current': ariaCurrent, children, item }: TreeItemProps): ReactElement {
+  const { props } = item
   const depth = (props['aria-level'] ?? TOP_LEVEL) - TOP_LEVEL
   const indent = useMemo(
     () => ({
@@ -27,7 +31,13 @@ function TreeItem({ children, ...props }: TreeItemProps): ReactElement {
   )
 
   return (
-    <div role="treeitem" {...props} className={treeItemStyles} style={indent}>
+    <div
+      role="treeitem"
+      {...props}
+      aria-current={ariaCurrent}
+      className={treeItemStyles}
+      style={indent}
+    >
       {props['aria-expanded'] === undefined ? (
         <span aria-hidden="true" className={treeItemSpacerStyles} />
       ) : (
