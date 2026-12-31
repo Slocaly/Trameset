@@ -32,7 +32,7 @@ export function GroupCanvas({ group }: GroupCanvasProps): JSX.Element {
   return (
     <section
       aria-label={t('canvas.label')}
-      className="h-[calc(100vh-14rem)] rounded-lg border border-line"
+      className="h-[calc(100vh-14rem)] rounded-lg border border-line [&_.react-flow\\_\\_handle]:after:absolute [&_.react-flow\\_\\_handle]:after:-inset-5"
     >
       <ReactFlow
         connectionMode={ConnectionMode.Loose}

@@ -12,7 +12,7 @@ export function NodeHeader({ id, label }: QuestionNodeHeaderProps): JSX.Element 
   return (
     <div className="flex items-center justify-between gap-2">
       <CardTitle level="h3">{label}</CardTitle>
-      <div className="flex shrink-0">
+      <div className="relative z-10 flex shrink-0">
         <EditNodeDialog label={label} nodeId={id} />
         <DeleteNodeDialog label={label} nodeId={id} />
       </div>
