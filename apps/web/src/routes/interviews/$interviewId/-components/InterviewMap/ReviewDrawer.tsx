@@ -1,21 +1,27 @@
-import { Dialog } from '@trameset/canut/dialog'
+import { Drawer } from '@trameset/canut/drawer'
 import type { JSX } from 'react'
 import type { MindmapLabel } from '#src/routes/-components/Mindmap/mindmap.ts'
 import type { Node } from '@xyflow/react'
 import { QuestionPanel } from '#src/routes/interviews/$interviewId/-components/QuestionPanel/QuestionPanel.tsx'
 
-interface ReviewDialogProps {
+interface ReviewDrawerProps {
   readonly interviewId: string
-  readonly onClose: () => void
+  readonly onOpenChange: (open: boolean) => void
+  readonly open: boolean
   readonly question?: Node<MindmapLabel> | undefined
 }
 
-export function ReviewDialog({ interviewId, onClose, question }: ReviewDialogProps): JSX.Element {
+export function ReviewDrawer({
+  interviewId,
+  onOpenChange,
+  open,
+  question,
+}: ReviewDrawerProps): JSX.Element {
   return (
-    <Dialog onOpenChange={onClose} open={question !== undefined} title={question?.data.label ?? ''}>
+    <Drawer onOpenChange={onOpenChange} open={open} side="right" title={question?.data.label ?? ''}>
       {question && (
         <QuestionPanel interviewId={interviewId} key={question.id} nodeId={question.id} />
       )}
-    </Dialog>
+    </Drawer>
   )
 }
