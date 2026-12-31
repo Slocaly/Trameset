@@ -11,6 +11,7 @@ interface AstNode {
   readonly init?: AstNode | null
   readonly left?: AstNode
   readonly name?: string
+  readonly params?: readonly AstNode[]
   readonly parent?: AstNode
   readonly property?: AstNode
   readonly right?: AstNode
@@ -116,11 +117,44 @@ const noKeyListener = {
   },
 }
 
+const noPropsDestructureInBody = {
+  create(context: RuleContext): Listeners {
+    const destructured = new Map<AstNode, AstNode>()
+    const usedWhole = new Set<AstNode>()
+
+    return {
+      Identifier(node: AstNode): void {
+        const owner = enclosingFunction(node.parent)
+        const isDestructured = node.parent?.type === 'VariableDeclarator'
+
+        if (node.name === 'props' && owner && node.parent !== owner && !isDestructured) {
+          usedWhole.add(owner)
+        }
+      },
+      'Program:exit'(): void {
+        for (const [owner, node] of destructured) {
+          if (!usedWhole.has(owner)) {
+            context.report({ message: 'Destructure the props in the parameters.', node })
+          }
+        }
+      },
+      VariableDeclarator(node: AstNode): void {
+        const owner = enclosingFunction(node.parent)
+
+        if (owner && node.id?.type === 'ObjectPattern' && node.init?.name === 'props') {
+          destructured.set(owner, node)
+        }
+      },
+    }
+  },
+}
+
 const webPlugin = {
   meta: { name: 'web' },
   rules: {
     'no-jsx-variable': noJsxVariable,
     'no-key-listener': noKeyListener,
+    'no-props-destructure-in-body': noPropsDestructureInBody,
     'pascal-case-component': pascalCaseComponent,
   },
 }

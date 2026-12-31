@@ -20,8 +20,10 @@ interface DeckTreeOptions {
   readonly query: string
 }
 
-function useDeckTree(props: DeckTreeSource, { onSelect, query }: DeckTreeOptions): TreeHandle {
-  const { deck, interviewId, nodes, unfolding } = props
+function useDeckTree(
+  { deck, interviewId, nodes, unfolding }: DeckTreeSource,
+  { onSelect, query }: DeckTreeOptions,
+): TreeHandle {
   const navigate = useNavigate()
 
   const searching = query.trim() !== ''
