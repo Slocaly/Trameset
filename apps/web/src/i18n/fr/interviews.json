@@ -58,6 +58,11 @@
       "weak": "Faible"
     },
     "recenter": "Recentrer la carte",
+    "report": {
+      "empty": "Aucune question répondue",
+      "label": "Questions répondues",
+      "tab": "Bilan"
+    },
     "showClouds": "Afficher les nuages",
     "toAsk": {
       "asked": "Posée",
@@ -66,7 +71,7 @@
       "mustAsk": "Incontournable",
       "pinned": "Épinglée",
       "tab": "À poser {{asked}}/{{total}}",
-      "tabs": "Plan et questions à poser"
+      "tabs": "Plan, questions à poser et bilan"
     },
     "view": {
       "label": "Vue",

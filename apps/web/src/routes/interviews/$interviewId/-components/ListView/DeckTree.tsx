@@ -7,7 +7,7 @@ import { TreeItem } from '@trameset/canut/tree-item'
 import { useDeckTree } from './use-deck-tree.ts'
 import { useTranslation } from 'react-i18next'
 
-interface DeckTreeProps extends DeckTreeSource {
+export interface DeckTreeProps extends DeckTreeSource {
   readonly onSelect?: (() => void) | undefined
 }
 
